@@ -119,9 +119,9 @@ export default class Menu {
                 <div class="modal-body">
                   <div id="menu-main" class="menu-panel text-center">
                     <button id="main-information-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Information</button>
-                    <button id="main-options-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Options</button>
                     <button id="main-start-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">New Game</button>
                     <button id="main-load-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Load Game</button>
+                    <button id="main-options-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Options</button>
                     <button id="main-save-button" class="menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto" style="display:none;">Save Game</button>
                     <button id="main-end-button" class="menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto" style="display:none;">End Game</button>
                   </div>
@@ -180,24 +180,94 @@ export default class Menu {
                   </div>
 
                   <div id="menu-information" class="menu-panel menu-text-font-2 p-1" style="display:none;">
+
+                    <h5 class="menu-text-title mb-0 text-center w-100">Information</h5>
+
                     <div class="nav nav-tabs border-0" role="tablist">
-                        <button class="nav-link menu-top-button menu-text-font menu-nav-item me-2 rounded active" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-selected="true">Game Info</button>
-                        <button class="nav-link menu-top-button menu-text-font menu-nav-item me-2 rounded" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-selected="false">Képek</button>
+                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 me-2 rounded active" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-selected="true">Game Info</button>
+                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 me-2 rounded" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-selected="false">Képek</button>
                     </div>                   
 
-                    <div class="tab-content p-3">
-                        <div class="tab-pane fade show active" id="tab1" role="tabpanel">
-                          <h5 class="menu-text-title mb-4 text-center w-100">Information</h5>
-                          <div class="papper-bg p-5 my-4">
-                            <div class="papper-bg-top"></div>
-                            <div class="papper-bg-bottom"></div>
+                    <div class="tab-content p-0 m-0 py-1">
+                      <div class="tab-pane fade show active" id="tab1" role="tabpanel">
+                        <div class="papper-bg p-5 pt-3 pb-0 m-0 my-4">
+                          <div class="papper-bg-top"></div>
+                          <div class="papper-bg-bottom"></div>
                             <div class="papper-text">
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
+                              <div class="row g-2 align-items-start">
+                                <div class="col-6 pe-3">
+                                  <div class="d-flex align-items-center justify-content-center keyboard-info-text fs-4 mb-3">
+                                    <span class="key-text fw-bold menu-text-green1 text-uppercase">KeyMap</span>
+                                  </div>
+                                  <div class="keyboard-img"></div>
+
+                                  <div class="text-center mt-4">
+                                    <div class="menu-info-text text-uppercase text-center hand-font fs-4">Game Creator:</div>
+                                    <a href="mailto:tuccmann@gmail.com" class="p-0 m-0">
+                                      <div class="tuccmann-logo"></div>
+                                    </a>
+                                  </div>
+
+                                  <div class="menu-info-text text-center hand-font fs-4">
+                                    <span class="title-width text-uppercase">Game Code:</span>
+                                    <a class="link-colors text-uppercase" href="https://github.com/MikiDani/ancientlaw" target="_blank">https://github.com</a>
+                                  </div>
+
+                                </div>
+                                <div class="col-6 keyboard-info-text fs-4">
+                                  <div class="d-flex flex-column gap-1 small">
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box green flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Movement keys:</span>
+                                    </div>
+                                    <div class="row g-1 ps-4 mt-1 mb-3 key-text">
+                                      <div class="col-5 key-text"><strong class="menu-text-red1">W</strong> : Forward</div>
+                                      <div class="col-7 key-text"><strong class="menu-text-red1">A</strong> : Left</div>
+                                      <div class="col-5 key-text"><strong class="menu-text-red1">S</strong> : Backward</div>
+                                      <div class="col-7 key-text"><strong class="menu-text-red1">D</strong> : Right</div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box lightgreen flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Movement Actions Keys:</span>
+                                    </div>
+                                    <div class="row g-1 ps-4 mt-1 mb-3 key-text">
+                                      <div class="col-5 key-text"><strong class="menu-text-red1">C</strong> : Crouch</div>
+                                      <div class="col-7 key-text"><strong class="menu-text-red1">SPACE</strong> : Jump</div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box gold flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Shift key modes</span>
+                                    </div>
+                                    <div class="row g-1 ps-4 mt-1 mb-3 key-text">
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">SHIFT</strong> : Attack with knife</div>
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">SHIFT</strong> : Run - when not holding a knife</div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box red flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Mode keys</span>
+                                    </div>
+                                    <div class="row g-1 ps-4 mt-1 mb-3 key-text">
+                                      <div class="col-5 key-text"><strong class="menu-text-red1">Q</strong> : LOOK mode</div>
+                                      <div class="col-7 key-text"><strong class="menu-text-red1">E</strong> : USE mode</div>
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">F</strong> : Toggle CLICK or FREE LOOK mode</div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box lightred flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Use Object key</span>
+                                    </div>
+                                    <div class="row g-1 ps-4 mt-1 mb-3 key-text">
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">0</strong> : Empty hands</div>
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">1</strong> : Lamp (limited vertical head movement)</div>
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">2</strong> : Knife</div>
+                                      <div class="col-12 key-text"><strong class="menu-text-red1">3</strong> : Cigarette</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
                             </div>
                           </div>
                         </div>
-
                         <div class="tab-pane fade" id="tab2" role="tabpanel">
                           <h5 class="menu-text-title mb-4 text-center w-100">My inspiration</h5>
                           <div class="papper-bg p-5 pe-3 my-4">

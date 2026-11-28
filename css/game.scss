@@ -16,6 +16,18 @@
   font-display: block;
 }
 
+.hand-font {
+  font-family: 'Hand', sans-serif;
+}
+
+.carlito-font {
+  font-family: 'Carlito', sans-serif;
+}
+
+.absolute-font {
+  font-family: 'Absolute', sans-serif;
+}
+
 // Alap felbontás
 $base-width: 1920;
 $base-height: 1080;
@@ -44,6 +56,21 @@ $brown-light: #a36209;
 $brown-dark: #a0410d;
 $yellow-gold: #ffdd00;
 $yellow-light: #ffff00;
+$red-light: #e80808;
+$red-dark: #7e0909;
+
+.link-colors {
+  color: $primary-dark !important;
+  text-decoration: none;
+
+  &:visited {
+    color: $primary-dark !important;
+  }
+
+  &:hover {
+    color: $third !important;
+  }
+}
 
 #menu-container {
   .menu-nav-item {
@@ -70,6 +97,23 @@ $yellow-light: #ffff00;
       box-shadow: none !important;
     }
   }
+}
+
+.menu-text-green1 {
+  color: $fourth !important;
+}
+
+.menu-text-green2 {
+  color: $primary-dark !important;
+}
+
+.menu-text-red1 {
+  color: $red-dark !important;
+}
+
+.menu-text-red2 {
+  color: $red-light !important;
+
 }
 
 //--
@@ -2199,4 +2243,62 @@ $cornersize: calc(var(--frame-size) * 1.85);
   max-height: 350px;
   overflow-y: auto;
   overflow-x: hidden;
+}
+
+.color-box {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	padding: 0;
+	margin: 0;
+	border-radius: 2px;
+	margin-right: 5px;
+  box-shadow: 1px 1px 2.5px rgba(0, 0, 0, 0.88);
+
+  &.green {
+    background-color: #49854A;
+  }
+
+  &.lightgreen {
+    background-color: #91AB70;
+  }
+
+  &.gold {
+    background-color: #e4a33c;
+  }
+
+  &.red {
+    background-color: #A63C38;
+  }
+
+  &.lightred {
+    background-color: #D17A6C;
+  }
+}
+
+.tuccmann-logo {
+	display: inline-block;
+	width: 205px;
+	height: 45px;
+	background-image: url("../img/menu/tuccmann-logo.png");
+}
+
+.info-title1 {
+  letter-spacing: 6px;
+  color: #054011 !important;
+}
+
+.keyboard-info-text {
+  font-family: 'Hand', sans-serif;
+  line-height: 16px !important;
+  letter-spacing: 2px;
+}
+
+.keyboard-img {
+  width: 100%;
+  aspect-ratio: 1024 / 614;
+  background-image: url('../img/menu/keyboard.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }

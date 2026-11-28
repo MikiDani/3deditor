@@ -13,6 +13,29 @@
   src: url("./fonts/absolute.ttf") format("truetype");
   font-display: block;
 }
+.hand-font {
+  font-family: "Hand", sans-serif;
+}
+
+.carlito-font {
+  font-family: "Carlito", sans-serif;
+}
+
+.absolute-font {
+  font-family: "Absolute", sans-serif;
+}
+
+.link-colors {
+  color: #4c724c !important;
+  text-decoration: none;
+}
+.link-colors:visited {
+  color: #4c724c !important;
+}
+.link-colors:hover {
+  color: #32ad0c !important;
+}
+
 #menu-container .menu-nav-item {
   color: #8eb28e;
 }
@@ -27,6 +50,22 @@
 #menu-options input:focus, #menu-options input:focus-visible, #menu-options input:active {
   outline: none !important;
   box-shadow: none !important;
+}
+
+.menu-text-green1 {
+  color: #274223 !important;
+}
+
+.menu-text-green2 {
+  color: #4c724c !important;
+}
+
+.menu-text-red1 {
+  color: #7e0909 !important;
+}
+
+.menu-text-red2 {
+  color: #e80808 !important;
 }
 
 #preload-images {
@@ -2016,4 +2055,57 @@ a:hover, button:hover, input:hover, textarea:hover {
   max-height: 350px;
   overflow-y: auto;
   overflow-x: hidden;
+}
+
+.color-box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  margin: 0;
+  border-radius: 2px;
+  margin-right: 5px;
+  box-shadow: 1px 1px 2.5px rgba(0, 0, 0, 0.88);
+}
+.color-box.green {
+  background-color: #49854A;
+}
+.color-box.lightgreen {
+  background-color: #91AB70;
+}
+.color-box.gold {
+  background-color: #e4a33c;
+}
+.color-box.red {
+  background-color: #A63C38;
+}
+.color-box.lightred {
+  background-color: #D17A6C;
+}
+
+.tuccmann-logo {
+  display: inline-block;
+  width: 205px;
+  height: 45px;
+  background-image: url("../img/menu/tuccmann-logo.png");
+}
+
+.info-title1 {
+  letter-spacing: 6px;
+  color: #054011 !important;
+}
+
+.keyboard-info-text {
+  font-family: "Hand", sans-serif;
+  line-height: 16px !important;
+  letter-spacing: 2px;
+}
+
+.keyboard-img {
+  width: 100%;
+  aspect-ratio: 1024/614;
+  background-image: url("../img/menu/keyboard.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }/*# sourceMappingURL=game.css.map */

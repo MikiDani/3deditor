@@ -20,6 +20,9 @@ export default class Input {
     this.lastActionCursorActive = false
     this.cursorOverGameUi = false
 
+    this.lastWeaponSwitchTime = -Infinity
+    this.weaponSwitchDelay = 800
+
     // MOUSE MOVE
     $(document).on('mousemove', event => {
       this.checkMousePositionOptions(event)
@@ -171,22 +174,22 @@ export default class Input {
     // MOUSE INVENTORY BUTTON
     $(document).on('mousedown', e => {
       if (e.button == 0 && $(e.target).attr('id') == 'weapon0-selector') {
-        $(document).trigger($.Event('keydown', { key: '0', which: 48, keyCode: 48 }))
+        $(document).trigger($.Event('keydown', { key: '0', which: 48, keyCode: 48, manualWeaponSwitch: true }))
         return;
       }
 
       if (e.button == 0 && $(e.target).attr('id') == 'weapon1-selector') {
-        $(document).trigger($.Event('keydown', { key: '1', which: 49, keyCode: 49 }))
+        $(document).trigger($.Event('keydown', { key: '1', which: 49, keyCode: 49, manualWeaponSwitch: true }))
         return;
       }
 
       if (e.button == 0 && $(e.target).attr('id') == 'weapon2-selector') {
-        $(document).trigger($.Event('keydown', { key: '2', which: 50, keyCode: 50 }))
+        $(document).trigger($.Event('keydown', { key: '2', which: 50, keyCode: 50, manualWeaponSwitch: true }))
         return;
       }
 
       if (e.button == 0 && $(e.target).attr('id') == 'weapon3-selector') {
-        $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51 }))
+        $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51, manualWeaponSwitch: true }))
         return;
       }
 
@@ -436,6 +439,30 @@ export default class Input {
 
       // GAME KEYS
       if (this.game.currentState == 'game') {
+        if (['0', '1', '2', '3'].includes(e.key)) {
+          e.preventDefault()
+          e.stopPropagation()
+
+          const weapon = Number(e.key)
+
+          if (this.game.finishGameInfoText) return;
+          if (weapon == Number(this.game.playerMouse.selectedHeand)) return;
+
+          if (weapon == 1 && !this.game.playerMouse.lamp) return;
+          if (weapon == 2 && !this.game.playerMouse.knife) return;
+          if (weapon == 3 && !this.game.playerMouse.cigarette) return;
+
+          if (e.originalEvent || e.manualWeaponSwitch) {
+            if (e.originalEvent?.repeat) return;
+
+            const now = performance.now()
+
+            if (now - this.lastWeaponSwitchTime < this.weaponSwitchDelay) return;
+
+            this.lastWeaponSwitchTime = now
+          }
+        }
+
         if(e.key =='0') {
           e.preventDefault(); e.stopPropagation()
         if (this.game.finishGameInfoText) return;
@@ -453,14 +480,18 @@ export default class Input {
 
           // CHECK OIL
           const oil = Number(this.game.map?.player?.oil ?? 0)
+
           if (oil <= 0) {
-            if (this.game.playerMouse.selectedHeand != 0) {
-              $(document).trigger($.Event('keydown', {
-                key: '0',
-                which: 48,
-                keyCode: 48
-              }))
-            }
+            this.lastWeaponSwitchTime = performance.now()
+
+            $('#text-box-text').html("I've run out of oil.")
+            $('#text-box').removeClass('text-box-centered').show()
+
+            setTimeout(() => {
+              $('#text-box').hide()
+              $('#text-box-text').html('')
+            }, 3000)
+
             return;
           }
 
