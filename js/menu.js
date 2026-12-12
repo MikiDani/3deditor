@@ -72,17 +72,13 @@ export default class Menu {
 
     this.game.$menu = $(`
       <div id="menu-container">
-
         <div class="menu-container-bg"></div>
-
         <div class="full-size d-flex justify-content-center align-items-center">
           <div class="delta-time-menu text-white"></div>
-
           <div id="first-interaction-container">
             <button id="first-interaction-button" class="btn btn-success text-white rounded-0">Start Game</button>
             <div id="spider"></div>
           </div>
-
           <div class="modal" id="topLayer" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
               <div id="menu-bg" class="modal-content">
@@ -113,81 +109,87 @@ export default class Menu {
                     <div class="frame-center"></div>
                   </div>
                 </div>
-                <div class="modal-header border-0 pt-0 mt-0">
+                <div class="modal-header border-0 p-0 m-0">
                   <div id="menu-logo" class="mt-0 pt-0"></div>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body p-0 m-0">
                   <div id="menu-main" class="menu-panel text-center">
-                    <button id="main-information-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Information</button>
                     <button id="main-start-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">New Game</button>
-                    <button id="main-load-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Load Game</button>
                     <button id="main-options-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Options</button>
+                    <button id="main-fullscreen-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Full Screen</button>
+                    <button id="main-information-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Information</button>
+                    <button id="main-load-button" class="d-block menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto">Load Game</button>
                     <button id="main-save-button" class="menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto" style="display:none;">Save Game</button>
                     <button id="main-end-button" class="menu-button-bg menu-text-font menu-nav-item mb-2 p-0 rounded-0 mx-auto" style="display:none;">End Game</button>
+                    <a href="https://tuccmann.donably.com/" target="_blank">
+                      <div id="donably-button" class="">
+                        <div class="d-inline-block icon-donably"></div>
+                      </div>
+                    </a>
                   </div>
-
                   <div id="menu-load" class="menu-panel menu-text-font-2" style="display:none;">
-                    <h5 class="menu-text-title text-center w-100">Load Game</h5>
+                    <div class="menu-text-title text-center w-100 mb-3">Load Game</div>
                     <div id="menu-load-slot-list" class="d-flex flex-column justify-content-start align-items-center mb-3">${loadSlots}</div>
                     <button id="local-loadgame-button" class="btn menu-load-button menu-text-font menu-nav-item text-uppercase w-100 mb-2">Load</button>
-                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark w-100">Back</button>
+                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark mt-3">Back</button>
                   </div>
-
                   <div id="menu-save" class="menu-panel menu-text-font-2" style="display:none;">
-                    <h5 class="menu-text-title text-center w-100">Save Game</h5>
+                    <div class="menu-text-title text-center w-100 mb-3">Save Game</div>
                     <div id="local-savegame-save-list" class="d-flex flex-column justify-content-start align-items-center mb-3">${saveSlots}</div>
                     <button id="local-savegame-button" class="btn menu-save-button menu-text-font menu-nav-item text-uppercase w-100 mb-2">Save</button>
-                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark w-100">Back</button>
+                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark mt-3">Back</button>
                   </div>
-
                   <div id="menu-options" class="menu-panel menu-text-font-2" style="display:none;">
-                    <h5 class="menu-text-title text-center w-100">Options</h5>
-                    <div class="papper-bg p-5 my-4">
+                    <div class="menu-text-title text-center w-100">Options</div>
+                    <div class="papper-bg p-0 py-1 my-4 text-center">
                       <div class="papper-bg-top"></div>
                       <div class="papper-bg-bottom"></div>
-                      <div class="menu-option-row menu-nav-item my-3" data-option="hints">
-                        <input type="checkbox" id="hints-button">
-                        <span>Hints</span>
+                      <div class="papper-text">
+                        <div class="menu-option-row menu-nav-item my-3" data-option="hints">
+                          <input type="checkbox" id="hints-button">
+                          <span>Hints</span>
+                        </div>
+                        <div class="menu-option-row menu-nav-item my-3" data-option="autohide">
+                          <div class="mb-2">Auto-hide messages</div>
+                          <label class="me-2"><input type="radio" name="auto-hide-messages" value="0" checked>Off</label>
+                          <label class="me-2"><input type="radio" name="auto-hide-messages" value="3">3s</label>
+                          <label class="me-2"><input type="radio" name="auto-hide-messages" value="5">5s</label>
+                          <label><input type="radio" name="auto-hide-messages" value="10">10s</label>
+                        </div>
+                        <div class="menu-option-row menu-nav-item my-3" data-option="darkcontrast">
+                          <input type="checkbox" id="darkcontrast-button" checked>
+                          <span>Maximum dark contrast</span>
+                        </div>
+                        <div id="distance-mode-container" class="menu-option-row menu-nav-item my-3" data-option="distance">
+                          <div class="mb-2">Distance Mode</div>
+                          <label class="me-2"><input type="radio" name="distance-mode" value="best">Best</label>
+                          <label class="me-2"><input type="radio" name="distance-mode" value="medium">Medium</label>
+                          <label><input type="radio" name="distance-mode" value="low" checked>Low</label>
+                        </div>
+                        <div class="menu-option-row menu-nav-item my-3" data-option="music">
+                          <input type="checkbox" id="music-button"                                 >
+
+
+                          <span>Music On</span>
+                        </div>
+                        <div class="menu-option-row menu-nav-item my-3" data-option="menumusic">
+                          <input type="checkbox" id="menu-music-button"                            >
+
+
+                          <span>Menu Music On</span>
+                        </div>
+                        ${this.game.devTools}
                       </div>
-                      <div class="menu-option-row menu-nav-item my-3" data-option="autohide">
-                        <div class="mb-2">Auto-hide messages</div>
-                        <label class="me-2"><input type="radio" name="auto-hide-messages" value="0" checked>Off</label>
-                        <label class="me-2"><input type="radio" name="auto-hide-messages" value="3">3s</label>
-                        <label class="me-2"><input type="radio" name="auto-hide-messages" value="5">5s</label>
-                        <label><input type="radio" name="auto-hide-messages" value="10">10s</label>
-                      </div>
-                      <div class="menu-option-row menu-nav-item my-3" data-option="darkcontrast">
-                        <input type="checkbox" id="darkcontrast-button" checked>
-                        <span>Maximum dark contrast</span>
-                      </div>
-                      <div id="distance-mode-container" class="menu-option-row menu-nav-item my-3" data-option="distance">
-                        <div class="mb-2">Distance Mode</div>
-                        <label class="me-2"><input type="radio" name="distance-mode" value="best">Best</label>
-                        <label class="me-2"><input type="radio" name="distance-mode" value="medium">Medium</label>
-                        <label><input type="radio" name="distance-mode" value="low" checked>Low</label>
-                      </div>
-                      <div class="menu-option-row menu-nav-item my-3" data-option="music">
-                        <input type="checkbox" id="music-button"                                 >
-                        <span>Music On</span>
-                      </div>
-                      <div class="menu-option-row menu-nav-item my-3" data-option="menumusic">
-                        <input type="checkbox" id="menu-music-button"                             >
-                        <span>Menu Music On</span>
-                      </div>
-                      ${this.game.devTools}
                     </div>
-                    <button class="menu-back-button menu-text-font menu-nav-item btn text-uppercase w-100 mt-2">Back</button>
+                    <button class="menu-back-button menu-text-font menu-nav-item btn text-uppercase mt-2">Back</button>
                   </div>
-
                   <div id="menu-information" class="menu-panel menu-text-font-2 p-1" style="display:none;">
-
-                    <h5 class="menu-text-title mb-0 text-center w-100">Information</h5>
-
-                    <div class="nav nav-tabs border-0" role="tablist">
-                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 me-2 rounded active" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-selected="true">Game Info</button>
-                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 me-2 rounded" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-selected="false">Képek</button>
-                    </div>                   
-
+                    <div class="nav nav-tabs border-0 d-flex flex-nowrap gap-2 w-100" role="tablist">
+                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 rounded flex-fill active" style="flex-basis: 0; min-width: 0;" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-selected="true">Game Info</button>
+                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 rounded flex-fill" style="flex-basis: 0; min-width: 0;" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-selected="false">My inspiration</button>
+                        <button class="nav-link menu-top-button menu-text-font menu-nav-item p-0 m-0 rounded flex-fill" style="flex-basis: 0; min-width: 0;" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab" aria-selected="false">The Development</button>
+                        <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark">Back</button>
+                    </div>
                     <div class="tab-content p-0 m-0 py-1">
                       <div class="tab-pane fade show active" id="tab1" role="tabpanel">
                         <div class="papper-bg p-5 pt-3 pb-0 m-0 my-4">
@@ -196,23 +198,42 @@ export default class Menu {
                             <div class="papper-text">
                               <div class="row g-2 align-items-start">
                                 <div class="col-6 pe-3">
-                                  <div class="d-flex align-items-center justify-content-center keyboard-info-text fs-4 mb-3">
-                                    <span class="key-text fw-bold menu-text-green1 text-uppercase">KeyMap</span>
-                                  </div>
                                   <div class="keyboard-img"></div>
-
-                                  <div class="text-center mt-4">
-                                    <div class="menu-info-text text-uppercase text-center hand-font fs-4">Game Creator:</div>
+                                  <div class="mt-3 d-flex flex-column gap-1 small keyboard-info-text fs-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box purple flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Head movement controls:</span>
+                                    </div>
+                                    <div class="row g-1 ps-4 mt-1 mb-3 key-text">
+                                      <div class="col-12 key-text"><strong class="menu-text-red1 fs-6">Page Up or Scroll Up</strong> : Look Up</div>
+                                      <div class="col-12 key-text"><strong class="menu-text-red1 fs-6">Page Down or Scroll Down</strong> : Look Down</div>
+                                    </div>
+                                  </div>
+                                  <div class="d-flex flex-column gap-1 small keyboard-info-text fs-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box orange flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Open Menu or Exit Inventory</span>
+                                    </div>
+                                  </div>
+                                  <div class="mt-3 d-flex flex-column gap-1 small keyboard-info-text fs-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                      <span class="color-box blue flex-shrink-0"></span>
+                                      <span class="key-text fw-bold menu-text-green1">Open or Close Inventory</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 ms-4">
+                                      <span class="key-text fw-bold menu-text-green2 mt-1 fs-6">Enter - in Inventory: Activate Selection</span>
+                                    </div>
+                                  </div>
+                                  <div class="mt-2 d-flex align-items-center justify-content-center gap-2 text-center">
+                                    <div class="text-uppercase hand-font fs-4">Game Creator:</div>
                                     <a href="mailto:tuccmann@gmail.com" class="p-0 m-0">
                                       <div class="tuccmann-logo"></div>
                                     </a>
                                   </div>
-
-                                  <div class="menu-info-text text-center hand-font fs-4">
+                                  <div class="p-0 m-0 text-center hand-font fs-5" style="position: relative !important; top: -10px !important;">
                                     <span class="title-width text-uppercase">Game Code:</span>
-                                    <a class="link-colors text-uppercase" href="https://github.com/MikiDani/ancientlaw" target="_blank">https://github.com</a>
+                                    <a class="link-colors text-uppercase" href="https://github.com/MikiDani/ancientlaw" target="_blank">github.com</a>
                                   </div>
-
                                 </div>
                                 <div class="col-6 keyboard-info-text fs-4">
                                   <div class="d-flex flex-column gap-1 small">
@@ -264,37 +285,123 @@ export default class Menu {
                                   </div>
                                 </div>
                               </div>
-
                             </div>
                           </div>
                         </div>
                         <div class="tab-pane fade" id="tab2" role="tabpanel">
-                          <h5 class="menu-text-title mb-4 text-center w-100">My inspiration</h5>
-                          <div class="papper-bg p-5 pe-3 my-4">
-                            <div class="papper-bg-top"></div>
-                            <div class="papper-bg-bottom"></div>
-                            <div class="papper-text pe-3">
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio. Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis provident quae est eum sit odio.<br>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis molestias deserunt aliquam nemo recusandae numquam ex ut ratione nisi fugiat aperiam a, harum blanditiis.
+                        <div class="papper-bg p-1 ps-5 pe-3 my-4">
+                          <div class="papper-bg-top"></div>
+                          <div class="papper-bg-bottom"></div>
+                          <div class="papper-text nimbus-font nimbus-font pe-3 my-5">
+                            <div class="menu-text-green1 fw-bold mx-5 mt-3">Ez a játék egy "First-Person Point-and-Click Survival Horror". Kérdezhetik, hogy az micsoda? Az én egyszerű definícióm a következő: olyan játék, amelyben a karakter szemszögéből látod a világot, és kattintásokkal tudsz információt gyűjteni, valamint interakcióba lépni a környezeteddel (LOOK/USE mode). Közben helyszíneket fedezel fel, tárgyakat gyűjtesz, egyszerű puzzle-öket oldasz meg, és próbálsz előrehaladni a történetben. A játék során talált naplóbejegyzések segítenek megérteni a történetet, és hasznos támpontokat adnak a továbbjutáshoz.</div>
+                            <div class="menu-text-title2 mt-4 mb-2">My inspiration</div>
+                            Tuccmann vagyok, webfejlesztő. Ez magyarázza, hogy böngészőre dolgozok. Ezt a játékot főleg retró arcoknak ajánlom, akik velem együtt voltak kölykök a kilencvenes évek elején, persze meg mindenki másnak is, aki elmerül a nyúl üregében...<br>
+                            Már fiatal koromban, az éppen aktuális kedvenc játékaimmal játszva tudat alatt megfogalmazódott bennem az igény, hogy reprodukáljam a játékok azon technikai megoldásait, amelyek akkoriban mérföldkőnek számítottak. Ez olyan formában jelentkezett, hogy megjelent a fejemben a "hogyan tudták ezt megcsinálni?" faktor. Ezt a kíváncsiságot sosem tudtam elengedni. A mostani játékom is ennek a gyerekkorom óta bennem élő kíváncsiságnak a kiteljesedése.<br><br>
+                            Az én gyerekkoromban az akció- és platformjátékok mellett a szöveges kalandjátékok is nagyon népszerűek voltak (sok más játékstílus mellett). A platformjátékok valamiért sose voltak a lelkemnek valók, a szöveges kalandjátékokat meg unalmasnak találtam. Ami viszont igazán megfogott, és amit nagyon megszerettem, az egy furcsa kombináció volt: a Lucasfilm Gamesnél megjelenő, SCUMM-motorra épülő point-and-click kalandjátékok. Mászkálós és szöveges játék egyszerre. Maniac Mansion, Zak McKracken, Monkey Island. Fantasztikus humoruk és egyedi, klikkelős játékmódjuk magával ragadott. Ezzel a játékmóddal még C64-en találkoztam.<br><br>
+                            Majd jött a PC-s korszak. Amikor eljutott hozzám a Wolf3D, annyira lenyűgözött a háromdimenziós, "realisztikus", perspektivikusan megjelenített világ, hogy az alapjaiban határozta meg a játékokhoz való hozzáállásomat ezt követően.<br><br>
+                            Korábban már láttam egy poligonokból felépített, textúrák nélküli, háromdimenziós tankos játékot (Battlezone 1984), de az számomra túlságosan rideg volt, és a tankok sem hoztak lázba. Illetve ne hagyjuk ki a (Dark Side 1988) játékot, ahol már egy picit megéreztem, hogy mi lehet jó egy 3D-s játékban, de az még katyvasz volt nekem. Ezekben a játékokban még nem tört felszínre bennem az, amit a Wolf3D előhozott. Az akkoriban elterjedt platform- és izometrikus játékok háttérbe szorultak nálam, és ha megjelent egy új FPS, az ütötte a többi játékot.<br><br>
+                            Ugyanebben az évben (1992) adták ki az Alone in the Darkot, amely szintén a játékok csúcsát jelentette számomra. Ez volt az első olyan poligonos 3D-s játék, amely nem ridegen, hanem filmszerűen hatott rám, nem is beszélve arról a fantasztikus hangulatról, amelyet magából árasztott. Ráadásul volt egy Sound Galaxy (8 bit) hangkártya a gépemben, amely a hangoknak köszönhetően az élmény legalább 40 százalékát adta. Emlékszem, számtalanszor játszottam újra a játékot egészen addig a pontig, ahol végigjátszás híján mindig elakadtam. Az inventoryt legalább annyira imádtam, mint magát a játékot, különösen azt, ahogyan a tárgyak interaktívan mozogtak benne. Ezt le sem tagadhatnám, ha kipróbálod a játéknak az inventoryját.<br><br>
+                            "First-Person Point-and-Click Adventure Game". Számomra máig felfoghatatlan, hogy ez a játékmód miért nem terjedt el a kilencvenes évek közepén. A technológia adott volt a Doom utáni években, csak a shooterjátékmódot kellett volna lecserélni az akkor még mindig nagyon népszerű point-and-click játékmódra. Izgalmas történetekkel összekapcsolt, látványos játékok születhettek volna, de valamiért ez a fúzió nem jött létre akkor, amikor minden egyszerre rendelkezésre állt hozzá. Ez máig rejtély marad számomra. A The Elder Scrolls-játékokat talán ide lehetne erőszakolni, de számomra valahogy nem illenek ebbe a kategóriába, mert másra voltak kihegyezve: First-Person RPG-k voltak. A fantasy AD&D-világtól nem tudtak elrugaszkodni. Akkoriban egyetlen olyan játékkal találkoztam, amely ezzel próbálkozott, a (Normality 1996). Belső nézetes point-and-click kalandjáték volt, kellemesen fanyar humorral, az akciójátékokra jellemző agresszió nélkül. Nagyon szerettem. Akkoriban biztos voltam benne, hogy lesznek még hasonló játékok, de tévedtem. Ezt a kihalt ágat, ezt a zsákutcát szeretném újra megnyitni a játékommal...
+                            <div class="d-flex justify-content-center align-items-center nimbus-font mb-3">
+                              <span class="nimbus-font fw-bold menu-text-green2 fs-5">Így jött létre a</span>
+                              <div class="icon-cottage"></div>
+                              <span class="nimbus-font fw-bold menu-text-green2 fs-5 mx-3 px-3"></span>
+                            </div>
+                            A játék alapjait, még konkrét történet nélkül, úgy képzeltem el, hogy tudtam, egy, a Quake alapjaira hajazó 3D-s motort szeretnék létrehozni, de nem egy shootert, hanem egy point-and-click kalandjátékelemekre épülő játékot.<br><br>
+                            Az inspirációim ismeretében remélem, hogy élvezni fogod a játékot. Ha "retró" arc vagy, biztos értékelni fogod. Ne állj neki nagy elvárásokkal, de ha elnyeri a tetszésedet, hívj meg egy kávéra!
+                            <div class="d-flex justify-content-center align-items-center">
+                              <a href="https://tuccmann.donably.com/" class="link-colors fw-bold nimbus-font fs-6" target="_blank">
+                                <div class="d-inline-block icon-donably"></div>
+                              </a>
+                              <a href="https://tuccmann.donably.com/" class="link-colors fw-bold nimbus-font fs-6" target="_blank">
+                                <span>https://tuccmann.donably.com/</span>
+                              </a>
+                            </div>
+                            A fejlesztés folytatódik, és a színfalak mögött már biztosan készül a következő projektem...
+                            <br><br>
+                            <div class="menu-text-title2 my-3">The games that inspired me:</div>
+<div class="row g-0 d-flex justify-content-center align-items-center">
+                              <div class="col-4 d-flex justify-content-center align-items-center py-3">
+                                <div class="icon-maniac-mansion"></div>
+                              </div>
+                              <div class="col">
+                                <a href="https://en.wikipedia.org/wiki/Maniac_Mansion" class="link-colors fw-bold nimbus-font fs-6" target="_blank">Maniac Mansion (1987)</a> - A point-and-click játékok atyja. Gyerekkorom meghatározó játéka, sok vidámsággal.
+                              </div>
+                            </div>
+                            <div class="row g-0 d-flex justify-content-center align-items-center">
+                              <div class="col-4 d-flex justify-content-center align-items-center py-3">
+                                <div class="icon-alone-in-the-dark"></div>
+                              </div>
+                              <div class="col">
+                                <a href="https://en.wikipedia.org/wiki/Alone_in_the_Dark_(1992_video_game)" class="link-colors fw-bold nimbus-font fs-6" target="_blank">Alone in the Dark (1992)</a> - Korszakalkotó túlélőhorror. Szerintem itt találkozott először a művészet és a poligongrafika. Pár évente végigjátszom, olyan nyomot hagyott bennem.
+                              </div>
+                            </div>
+                            <div class="row g-0 d-flex justify-content-center align-items-center">
+                              <div class="col-4 d-flex justify-content-center align-items-center py-3">
+                                <div class="icon-normality"></div>
+                              </div>
+                              <div class="col">
+                                <a href="https://en.wikipedia.org/wiki/Normality_(video_game)" class="link-colors fw-bold nimbus-font fs-6" target="_blank">Normality (1996)</a> - Ez az, amit hiányoltam a kétezres évekből. Belső nézetű 3D-kalandjáték klasszikus tárgyhasználattal és nagyon jó humorral.
+                              </div>
+                            </div>
+                            <div class="row g-0 d-flex justify-content-center align-items-center">
+                              <div class="col-4 d-flex justify-content-center align-items-center py-3">
+                                <div class="icon-quake"></div>
+                              </div>
+                              <div class="col">
+                                <a href="https://en.wikipedia.org/wiki/Quake_(video_game)" class="link-colors fw-bold nimbus-font fs-6" target="_blank">Quake (1996)</a> - Korszakalkotó játék az ID-től. A sprite-ok elfelejtve, már teljes háromdimenziós objektumok.
+                              </div>
                             </div>
                           </div>
                         </div>
-
+                      </div>
+                      <div class="tab-pane fade" id="tab3" role="tabpanel">
+                        <div class="papper-bg p-1 ps-5 pe-3 my-4">
+                          <div class="papper-bg-top"></div>
+                          <div class="papper-bg-bottom"></div>
+                          <div class="papper-text nimbus-font pe-3 my-5">
+                            <div class="menu-text-title2 mt-0 mb-2">A fejlesztés</div>
+                            Mindig tudtam, hogy egyszer eljön az az idő, amikor lehetőségem lesz utánanézni a játékmotorok működésének, és megérteni azok alapjait, felépítését. A raycastermotorom (<a href="https://ancientlaw.tuccmann.com/" target="_blank" class="link-colors fw-bold text-uppercase">Ancient Law</a>) elkészítése után kerestem a következő lépcsőfokot, amelyet szerettem volna megugrani.<br><br>
+                            Arra jutottam, hogy a Wolf3d raycastermotorjának elkészítése után kihagyom a Doom által képviselt technológiai lépcsőfokot. Azért döntöttem így, mert az akkori gépek teljesítménybeli korlátai miatt alkalmazott sprite-ok használatát, valamint a két tengelyre épülő pályaszerkesztési technológia alapjait ki akartam hagyni. Inkább az érdekelt, hogyan lehetne túllépni ezeken a megoldásokon, és megvalósítani egy teljes értékű háromdimenziós megjelenítést. Ezért végül ezt tűztem ki célul.<br><br>
+                            A játék fejlesztését 2024 decemberében kezdtem el. A célom a tanulás volt, ezért a játék fejlesztése során nem használtam generatív AI-kódolást. Voltak olyan problémák, amelyek megoldásában segítségemre volt az AI-chat, de a kód javítását és integrálását én csináltam. A motor lassúsága és esetleges bugjai a fejlesztői munkám eredményei. Úgy voltam vele, hogy ez a projektem még a saját, emberi kódolásom eredményét tükrözze. Szerettem volna, ha marad még egy olyan kódom, amelyet később előszedve tudhatom, hogy ezt még egyedül izzadtam végig.<br><br>
+                            A teljes 3D-s megjelenítést a játék editorjában meg is valósítottam. Ebben nagy segítségemre voltak <a href="https://www.youtube.com/@javidx9" target="_blank" class="link-colors fw-bold text-uppercase">David Barr (javidx9)</a> 3D-s megjelenítésről szóló videói. Innen is köszönet neki!
+                            <div class="d-flex justify-content-center align-items-center">
+                              <div class="icon-javidx9"></div>
+                              <a href="https://www.youtube.com/watch?v=ih20l3pJoeU" class="link-colors fw-bold nimbus-font fs-6" target="_blank">https://www.youtube.com/watch?v=ih20l3pJoeU</a>
+                            </div>
+                            <div class="menu-text-title2 my-3">TuccMann Tech2 Engine</div>
+                            A játékhoz saját editort készítettem. Pontosabban az editorhoz készítettem egy játékot. David videóiban elmagyarázott alapokat felhasználva megalkottam a saját megjelenítőmotoromat. Lassú, pixeles, és nem is tartalmaz fénykezelést, de a saját motorom! Élvezet volt megalkotni, közben pedig megérteni és tanulni a perspektivikus megjelenítés alapjait. Az alapok, valamint a vetítési mátrix működésének megértéséhez és alkalmazásához tökéletes volt. Nem beszélve a többi munkáról: felépíteni az editor szerkezetét, modellek adatainak tárolását. Ha letöltöd a GitHubról, használhatod is minden funkcióval, de itt is megnézheted a mentésfunkció működése nélkül:
+                            <div class="d-flex justify-content-center align-items-center">
+                              <div class="icon-tm-tech2"></div>
+                              <a href="https://cottage.tuccmann.com/tmeditor.php/" class="link-colors fw-bold nimbus-font fs-6" target="_blank">TuccMann Tech2 Editor</a>
+                            </div>
+                            Ha kipróbálod az editort, a 3D-s nézetablakban a saját motorom fut. A 3D-s megjelenítés mellett a háromdimenziós objektumok (tárgyak, ellenfelek) animációs logikáját is én találtam ki és valósítottam meg. Ehhez az első Alone in the Darkban alkalmazott, animációs fázisok közötti interpoláció működésének kellett utánanéznem. Az editorban ezt is kipróbálhatod, ha például betöltesz egy olyan ellenfelet, amelynek már elkészítettem az animációs fázisait.<br><br>
+                            Ahhoz viszont, hogy egy átlagember számára is valamennyire élvezhető játékot készítsek, az editorban elmentett adatokat a játék "frontendes" motorjában már a <strong class="menu-text-green2 text-uppercase">threejs</strong> segítségével dolgozom fel és jelenítem meg.<br>
+                            <div class="d-flex justify-content-center align-items-center">
+                              <div class="icon-threejs"></div>
+                              <a href="https://threejs.org/" class="link-colors fw-bold nimbus-font fs-6" target="_blank">https://threejs.org/</a>
+                            </div>
+                            A Three.js sokkal többet tud annál, mint amennyit kihasználok belőle, de ragaszkodtam az editorban kialakított saját modellkezelési logikámhoz. Az én motorom kizárólag háromszögek textúrázott megjelenítésére épül. A háromszögek 3D-s megjelenítésén túl a Three.js fénykezelési lehetőségeit is kihasználtam (a játékom csak PointLight típusú fényforrásokat használ), valamint a térbeli hangok lejátszását is erre bíztam. Külön örültem annak, hogy a hangkezelést nem kellett külön megírnom, bár ellenkező esetben valószínűleg az (Ancient Law) játékom hangmodulját fejlesztettem volna tovább.
+                            <div class="menu-text-title2 my-3">Sounds</div>
+                            A játék összes hangja a sounds könyvtárban található. A játékban megszólaló hangokat a Pixabayről töltöttem le, majd a nyers hanganyagok szerkesztésével és utómunkázásával készítettem el a végleges hangokat.
+                            <div class="d-flex justify-content-center align-items-center">
+                              <div class="icon-pixabay"></div>
+                              <a href="https://pixabay.com/sound-effects/" class="link-colors fw-bold nimbus-font fs-6" target="_blank">https://pixabay.com/sound-effects/</a>
+                            </div>
+                            <div class="my-3">A játék zenéit egy barátom, <a href="https://dimitrepeat.bandcamp.com/" class="link-colors fw-bold text-uppercase nimbus-font fs-6" target="_blank">dimitrepeat</a>, készítette. A zenéinek részletei az ő engedélyével kerültek be a játékba.</div>
+                            <div class="menu-text-title2 my-3">Grafika</div>
+                            A játékban megjelenő textúrák alapjait halásztam az internetről, vagy ChatGPT-vel generáltam, attól függően, hogy éppen mire volt szükségem a pálya-, inventory-, menü- és modelltervezés során. A generálás után a képeket az általam ideálisnak tartott állapotig szerkesztettem. A képek hisztogramját egyenként beállítottam, majd a játékhoz optimalizálva méreteztem őket. A textúraképek esetében törekedtem a 64 és 512 pixel közötti méretek használatára.<br><br>
+                            Az utómunkák miatt magaménak érzem a grafikákat. Bár nem én rajzoltam őket, a textúrák elkészítésében és a textúrázásban is sok munkám van. A menüben és az inventoryban megjelenő grafikákat szintén ilyen módon készítettem el. Ezek a data/ és az img/ könyvtárban találhatók, PNG-formátumban.
+                            <div class="menu-text-title2 my-3">The Story</div>
+                            A játék alaptörténetének és a puzzle-öknek a kitalálásában ChanJackie barátom volt segítségemre. Együtt kezdtük el kitalálni a világot még két éve, mikor mondtam neki, hogy egy 3D-s játék motorjának az alapjaira készülök. Ötleteltünk többször telefonon és személyesen is, hogy milyen világba helyezkedjen el a játék. Mikor ez már körvonalazódott, jött a puzzle-darabok ötletelése a levegőbe. Konkrét puzzle-elemeket akkor kezdtük el kidolgozni, mikor a ház és az udvar alapjait megszerkesztettem az editoromban 2025 karácsonya körül. A puzzle-ök nagy részét is közösen találtuk ki. Innen is köszönet neki!
+                            <div class="d-flex justify-content-center align-items-center">
+                              <div class="icon-chanjackie"></div>
+                              <a href="https://www.youtube.com/@chanjackie2299" class="link-colors fw-bold nimbus-font fs-6" target="_blank">https://www.youtube.com/@chanjackie2299</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-
-                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark w-100">Back</button>
                   </div>
                   <div id="local-savegame-message" class="text-center w-100 mt-2"></div>
                 </div>
@@ -483,9 +590,40 @@ export default class Menu {
       this.showPanel('options')
     })
 
+    $('#main-fullscreen-button').on('click', async () => {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen()
+      } else {
+        await document.exitFullscreen()
+      }
+    })
+
+    $(document).on('fullscreenchange', async () => {
+      const fullscreen = !!document.fullscreenElement
+
+      $('#main-fullscreen-button').html(fullscreen ? 'Exit Full Screen' : 'Full Screen')
+
+      if (navigator.keyboard?.lock) {
+        try {
+          if (fullscreen) {
+            await navigator.keyboard.lock(['Escape'])
+          } else {
+            navigator.keyboard.unlock()
+          }
+        } catch (error) {
+          console.warn('Keyboard Lock error:', error)
+        }
+      }
+    })
+
     $('#main-information-button').on('click', async event => {
       if (event.originalEvent) await this.mainMenuMouseClickEffect(event.currentTarget)
       this.showPanel('information')
+    })
+
+    $('#menu-information [data-bs-toggle="tab"]').on('click', event => {
+      this.panelPosition = this.getPanelItems('information').index(event.currentTarget)
+      this.refreshMenuSelection()
     })
 
     $('.menu-back-button').on('click', () => {
@@ -496,6 +634,18 @@ export default class Menu {
   }
 
   menuKeyboardControls() {
+    document.addEventListener('keydown', event => {
+      if (this.game.currentState != 'menu' || this.currentPanel != 'information') return;
+      const left = event.key == 'ArrowLeft' || event.key == 'a' || event.key == 'A'
+      const right = event.key == 'ArrowRight' || event.key == 'd' || event.key == 'D'
+
+      if (!left && !right) return;
+
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      this.moveMenuSelection(left ? -1 : 1)
+    }, true)
+
     $(document).on('keydown.menu', async event => {
       if (this.game.currentState != 'menu') return;
 
@@ -534,7 +684,7 @@ export default class Menu {
         if (event.key == 'Enter') {
           event.preventDefault()
           event.stopPropagation()
-          this.showPanel('main', false)
+          await this.activateMenuSelection()
         }
         return;
       }
@@ -577,7 +727,7 @@ export default class Menu {
     if (panelName == 'load') { return $('#menu-load .menu-nav-item:visible') }
     if (panelName == 'save') { return $('#menu-save .menu-nav-item:visible') }
     if (panelName == 'options') { return $('#menu-options .menu-nav-item:visible') }
-    if (panelName == 'information') { return $('#menu-information .menu-back-button:visible') }
+    if (panelName == 'information') { return $('#menu-information .menu-nav-item:visible') }
     return $()
   }
 
@@ -585,6 +735,19 @@ export default class Menu {
     const $items = this.currentPanel == 'main' ? this.getMainMenuItems() : this.getPanelItems()
 
     if (!$items.length) return;
+
+    if (this.currentPanel == 'information') {
+      this.panelPosition = (this.panelPosition + direction + $items.length) % $items.length
+
+      const $selected = $items.eq(this.panelPosition)
+
+      if ($selected.is('[data-bs-toggle="tab"]')) {
+        bootstrap.Tab.getOrCreateInstance($selected[0]).show()
+      }
+
+      this.refreshMenuSelection()
+      return;
+    }
 
     if (this.currentPanel == 'main') {
       this.mainMenuPosition = Math.max(0, Math.min(this.mainMenuPosition + direction, $items.length - 1))
@@ -667,7 +830,12 @@ export default class Menu {
     }
 
     if (this.currentPanel == 'information') {
-      this.showPanel('main', false)
+      const $selected = this.getPanelItems('information').eq(this.panelPosition)
+
+      if ($selected.hasClass('menu-back-button')) {
+        this.showPanel('main', false)
+      }
+      return;
     }
   }
 
@@ -815,6 +983,7 @@ export default class Menu {
 
     if (panelName == 'main') { this.refreshMainMenu() } else if (resetSelection) {
       this.panelPosition = 0
+      if (panelName == 'information') this.panelPosition = Math.max(0, this.getPanelItems('information').index($('#menu-information [data-bs-toggle="tab"].active')[0]))
       if (panelName == 'load' || panelName == 'save') this.selectedSlotPosition[panelName] = panelName == 'load' ? 0 : null
     }
 

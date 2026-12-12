@@ -13,6 +13,11 @@
   src: url("./fonts/absolute.ttf") format("truetype");
   font-display: block;
 }
+@font-face {
+  font-family: "Nimbus";
+  src: url("./fonts/nimbus.ttf") format("truetype");
+  font-display: block;
+}
 .hand-font {
   font-family: "Hand", sans-serif;
 }
@@ -23,6 +28,10 @@
 
 .absolute-font {
   font-family: "Absolute", sans-serif;
+}
+
+.nimbus-font {
+  font-family: "Nimbus", Helvetica, Arial, sans-serif;
 }
 
 .link-colors {
@@ -73,7 +82,7 @@
   width: 0;
   height: 0;
   overflow: hidden;
-  background-image: url("../img/inventory/click-selector.png"), url("../img/inventory/mouse-selector.png"), url("../img/cursors/cursor-default.png"), url("../img/cursors/cursor-use-on.png"), url("../img/cursors/cursor-use-off.png"), url("../img/cursors/cursor-get-on.png"), url("../img/cursors/cursor-get-off.png"), url("../img/cursors/cursor-look2-on.png"), url("../img/cursors/cursor-look2-off.png"), url("../img/inventory/text-border.png"), url("../img/inventory/green-dark-bg.png"), url("../img/check-mark.png"), url("../img/error-mark.png"), url("../img/inventory/close-button.png"), url("../img/inventory/use-selector.png"), url("../img/inventory/look-selector.png"), url("../img/inventory/inventory-selector.png"), url("../img/inventory/weapon0-selector.png"), url("../img/inventory/weapon1-selector.png"), url("../img/inventory/weapon2-selector.png"), url("../img/inventory/weapon3-selector.png"), url("../img/inventory/inventory-read-bg.png"), url("../img/inventory/note-bg.png"), url("../img/inventory/letter-bg.png"), url("../img/inventory/arrow2-off.png"), url("../img/inventory/arrow2-on.png"), url("../img/inventory/book-bg-red.png"), url("../img/inventory/book-bg-blue.png"), url("../img/inventory/book-bg-gold.png"), url("../img/inventory/inventory-bg.png"), url("../img/inventory/inventory-logo.png"), url("../img/inventory/arrow-off.png"), url("../img/inventory/arrow-on.png"), url("../img/inventory/line.png"), url("../img/inventory/picture-border-bg.png"), url("../img/inventory/picture-ornament.png"), url("../img/inventory/menu-bg-paint.png"), url("../img/inventory/menu-bg-papper.png"), url("../img/inventory/book-img-blood2.png"), url("../img/inventory/book-img-devil.png"), url("../img/inventory/book-img-blood1.png"), url("../img/inventory/book-img-magic.png"), url("../img/inventory/book-img-cauldron.png"), url("../img/inventory/book-img-cattail.png"), url("../img/inventory/book-img-swamp.png"), url("../img/inventory/book-img-horseeye.png"), url("../img/inventory/book-img-frogbile.png"), url("../img/inventory/book-img-witchclaw.png"), url("../img/inventory/book-img-bg1.png"), url("../img/inventory/book-img-pentagram.png"), url("../img/inventory/book-img-bet.png"), url("../img/inventory/book-img-bet2.png"), url("../img/inventory/book-img-spider.png"), url("../img/inventory/book-img-ghost.png"), url("../img/inventory/crimson-illustration-4.png"), url("../img/inventory/crimson-illustration-3.png"), url("../img/inventory/crimson-illustration-2.png"), url("../img/inventory/crimson-illustration-1.png"), url("../img/inventory/crimson-treshold-logo.png"), url("/img/blood/blood3.png");
+  background-image: url("../img/inventory/click-selector.png"), url("../img/inventory/mouse-selector.png"), url("../img/cursors/cursor-default.png"), url("../img/cursors/cursor-use-on.png"), url("../img/cursors/cursor-use-off.png"), url("../img/cursors/cursor-get-on.png"), url("../img/cursors/cursor-get-off.png"), url("../img/cursors/cursor-look2-on.png"), url("../img/cursors/cursor-look2-off.png"), url("../img/inventory/text-border.png"), url("../img/inventory/green-dark-bg.png"), url("../img/check-mark.png"), url("../img/error-mark.png"), url("../img/inventory/close-button.png"), url("../img/inventory/use-selector.png"), url("../img/inventory/look-selector.png"), url("../img/inventory/inventory-selector.png"), url("../img/inventory/weapon0-selector.png"), url("../img/inventory/weapon1-selector.png"), url("../img/inventory/weapon2-selector.png"), url("../img/inventory/weapon3-selector.png"), url("../img/inventory/inventory-read-bg.png"), url("../img/inventory/note-bg.png"), url("../img/inventory/letter-bg.png"), url("../img/inventory/arrow2-off.png"), url("../img/inventory/arrow2-on.png"), url("../img/inventory/book-bg-red.png"), url("../img/inventory/book-bg-blue.png"), url("../img/inventory/book-bg-gold.png"), url("../img/inventory/inventory-bg.png"), url("../img/menu/cottage-logo.png"), url("../img/inventory/arrow-off.png"), url("../img/inventory/arrow-on.png"), url("../img/inventory/line.png"), url("../img/menu/picture-border-bg.png"), url("../img/menu/picture-ornament.png"), url("../img/menu/menu-bg-paint.png"), url("../img/menu/menu-bg-papper.png"), url("../img/inventory/book-img-blood2.png"), url("../img/inventory/book-img-devil.png"), url("../img/inventory/book-img-blood1.png"), url("../img/inventory/book-img-magic.png"), url("../img/inventory/book-img-cauldron.png"), url("../img/inventory/book-img-cattail.png"), url("../img/inventory/book-img-swamp.png"), url("../img/inventory/book-img-horseeye.png"), url("../img/inventory/book-img-frogbile.png"), url("../img/inventory/book-img-witchclaw.png"), url("../img/inventory/book-img-bg1.png"), url("../img/inventory/book-img-pentagram.png"), url("../img/inventory/book-img-bet.png"), url("../img/inventory/book-img-bet2.png"), url("../img/inventory/book-img-spider.png"), url("../img/inventory/book-img-ghost.png"), url("../img/inventory/crimson-illustration-4.png"), url("../img/inventory/crimson-illustration-3.png"), url("../img/inventory/crimson-illustration-2.png"), url("../img/inventory/crimson-illustration-1.png"), url("../img/inventory/crimson-treshold-logo.png"), url("/img/blood/blood3.png"), url("../img/menu/menu-bg-papper-top.png"), url("../img/menu/menu-bg-papper-bottom.png"), url("../img/menu/spider.gif"), url("../img/menu/bugs.gif"), url("../img/menu/tuccmann-logo.png"), url("../img/menu/keyboard.svg"), url("../img/menu/icons/threejs.svg"), url("../img/menu/icons/javidx9.png"), url("../img/menu/icons/pixabay.svg"), url("../img/menu/icons/donably.png"), url("../img/menu/icons/donably-default.png"), url("../img/menu/icons/chanjackie.png"), url("../img/menu/icons/tm-tech2.png"), url("../img/menu/icons/maniac-mansion.png"), url("../img/menu/icons/alone-in-the-dark.png"), url("../img/menu/icons/normality.png"), url("../img/menu/icons/quake.png");
 }
 
 .d-block {
@@ -178,8 +187,8 @@
 
 .usn {
   -webkit-user-select: none !important;
-     -moz-user-select: none !important;
-          user-select: none !important;
+  -moz-user-select: none !important;
+       user-select: none !important;
 }
 
 html, body {
@@ -361,7 +370,7 @@ a:hover, button:hover, input:hover, textarea:hover {
 
 #first-interaction-button {
   z-index: 2;
-  background-image: url("../img/inventory/picture-border-bg.png");
+  background-image: url("../img/menu/picture-border-bg.png");
   background-size: cover;
   background-position: center center;
   width: 350px;
@@ -385,7 +394,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: calc(100% + 50px);
   height: calc(100% + 50px);
   transform: translate(-50%, -50%);
-  background-image: url("../img/inventory/menu-bg-paint.png") !important;
+  background-image: url("../img/menu/menu-bg-paint.png") !important;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -523,8 +532,8 @@ a:hover, button:hover, input:hover, textarea:hover {
   background-color: red;
   z-index: 12;
   -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  -moz-user-select: none;
+       user-select: none;
 }
 
 .energy {
@@ -533,8 +542,8 @@ a:hover, button:hover, input:hover, textarea:hover {
   background-color: green !important;
   transition: width 1s ease;
   -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  -moz-user-select: none;
+       user-select: none;
 }
 
 #oil-container {
@@ -548,8 +557,8 @@ a:hover, button:hover, input:hover, textarea:hover {
   background-color: #111;
   z-index: 12;
   -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  -moz-user-select: none;
+       user-select: none;
 }
 
 .oil {
@@ -558,8 +567,8 @@ a:hover, button:hover, input:hover, textarea:hover {
   background-color: #e4bb03 !important;
   transition: width 1s ease;
   -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  -moz-user-select: none;
+       user-select: none;
 }
 
 #inventory-selector {
@@ -858,13 +867,13 @@ a:hover, button:hover, input:hover, textarea:hover {
   z-index: 2;
 }
 
-#inventory-logo {
+#cottage-logo {
   position: absolute;
   left: 35.15625%;
   top: 0.2777777778%;
   width: 30.46875%;
   height: 19.4444444444%;
-  background-image: url("../img/inventory/inventory-logo.png");
+  background-image: url("../img/menu/cottage-logo.png");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -1503,7 +1512,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   position: relative;
   width: 390px;
   aspect-ratio: 390/140;
-  background-image: url("../img/inventory/inventory-logo.png");
+  background-image: url("../img/menu/cottage-logo.png");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -1517,25 +1526,25 @@ a:hover, button:hover, input:hover, textarea:hover {
   0% {
     transform: rotate(0deg) scale(0.98);
   }
-  22.92% {
+  23% {
     transform: rotate(-3deg) scale(0.95);
   }
   25% {
     transform: rotate(-3deg) scale(0.95);
   }
-  47.92% {
+  48% {
     transform: rotate(0deg) scale(0.98);
   }
   50% {
     transform: rotate(0deg) scale(0.98);
   }
-  72.92% {
+  73% {
     transform: rotate(4deg) scale(1);
   }
   75% {
     transform: rotate(4deg) scale(1);
   }
-  97.92% {
+  98% {
     transform: rotate(0deg) scale(0.98);
   }
   100% {
@@ -1543,6 +1552,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   }
 }
 #menu-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1554,14 +1564,20 @@ a:hover, button:hover, input:hover, textarea:hover {
   text-align: center !important;
 }
 
+#donably-button {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+
 #menu-load {
   width: 550px;
-  min-height: 300px;
+  min-height: 150px;
 }
 
 #menu-save {
   width: 550px;
-  min-height: 250px;
+  min-height: 150px;
 }
 
 #menu-options {
@@ -1576,6 +1592,7 @@ a:hover, button:hover, input:hover, textarea:hover {
 #menu-information {
   width: 930px;
   min-height: 300px;
+  min-height: 560px;
 }
 
 .papper-bg {
@@ -1583,17 +1600,26 @@ a:hover, button:hover, input:hover, textarea:hover {
   position: relative;
   width: 100%;
   height: auto;
-  background-image: url("../img/inventory/menu-bg-papper.png") !important;
+  text-align: left;
+  background-image: url("../img/menu/menu-bg-papper.png") !important;
   background-position: center top;
   background-size: 100% auto;
   background-repeat: repeat-y;
   z-index: 1;
 }
 
+.tab-pane .papper-bg {
+  min-height: 458px;
+}
+
+.tab-pane .papper-text {
+  min-height: 440px;
+}
+
 .papper-text {
   position: relative;
   z-index: 3 !important;
-  color: #0d0d0d !important;
+  color: #3d2202 !important;
 }
 
 .papper-bg-top {
@@ -1603,7 +1629,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   left: 0px;
   top: -15px;
   aspect-ratio: 1054/159;
-  background-image: url("../img/inventory/menu-bg-papper-top.png") !important;
+  background-image: url("../img/menu/menu-bg-papper-top.png") !important;
   background-size: 100% 100%;
   z-index: 2 !important;
 }
@@ -1615,7 +1641,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   left: 0px;
   bottom: -15px;
   aspect-ratio: 1054/159;
-  background-image: url("../img/inventory/menu-bg-papper-bottom.png") !important;
+  background-image: url("../img/menu/menu-bg-papper-bottom.png") !important;
   background-size: 100% 100%;
   z-index: 2 !important;
 }
@@ -1633,13 +1659,13 @@ a:hover, button:hover, input:hover, textarea:hover {
   position: relative;
   width: -moz-fit-content;
   width: fit-content;
-  min-height: 400px;
+  min-height: 610px;
   padding: 1rem !important;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-color: transparent !important;
-  background-image: url("../img/inventory/menu-bg-paint.png") !important;
+  background-image: url("../img/menu/menu-bg-paint.png") !important;
   --frame-size: 80px;
 }
 
@@ -1657,7 +1683,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: 106px;
   height: 106px;
   transform: scaleX(-1);
-  background: url("../img/inventory/spider.gif") center/contain no-repeat;
+  background: url("../img/menu/spider.gif") center/contain no-repeat;
   pointer-events: none;
   z-index: 10;
 }
@@ -1668,7 +1694,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   bottom: 0;
   width: 250px;
   height: 250px;
-  background: url("../img/inventory/bugs.gif") center/contain no-repeat;
+  background: url("../img/menu/bugs.gif") center/contain no-repeat;
   z-index: 9999;
   pointer-events: none;
   opacity: 0.5;
@@ -1682,7 +1708,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: calc(var(--frame-size) * 1.85);
   height: calc(var(--frame-size) * 1.85);
   background: transparent;
-  background-image: url("../img/inventory/picture-ornament.png");
+  background-image: url("../img/menu/picture-ornament.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1697,7 +1723,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: calc(var(--frame-size) * 1.85);
   height: calc(var(--frame-size) * 1.85);
   background: transparent;
-  background-image: url("../img/inventory/picture-ornament.png");
+  background-image: url("../img/menu/picture-ornament.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1712,7 +1738,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: calc(var(--frame-size) * 1.85);
   height: calc(var(--frame-size) * 1.85);
   background: transparent;
-  background-image: url("../img/inventory/picture-ornament.png");
+  background-image: url("../img/menu/picture-ornament.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1727,7 +1753,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: calc(var(--frame-size) * 1.85);
   height: calc(var(--frame-size) * 1.85);
   background: transparent;
-  background-image: url("../img/inventory/picture-ornament.png");
+  background-image: url("../img/menu/picture-ornament.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1765,10 +1791,18 @@ a:hover, button:hover, input:hover, textarea:hover {
 .menu-button-bg {
   min-width: 300px;
   background-color: rgba(1, 8, 4, 0.5254901961) !important;
-  border: 0 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
 }
 .menu-button-bg:hover {
   color: white !important;
+}
+.menu-button-bg:hover, .menu-button-bg:focus, .menu-button-bg:focus-visible, .menu-button-bg:focus-within, .menu-button-bg:active, .menu-button-bg.active {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .menu-text-font {
@@ -1778,11 +1812,20 @@ a:hover, button:hover, input:hover, textarea:hover {
 
 .menu-text-title {
   font-family: "Hand", sans-serif !important;
-  font-size: 3rem !important;
+  font-size: 2rem !important;
   letter-spacing: 0.7rem;
   color: #529632 !important;
-  -webkit-text-stroke: 0.8rem black;
+  -webkit-text-stroke: 0.5rem black;
   paint-order: stroke fill;
+}
+
+.menu-text-title2 {
+  font-family: "Hand", sans-serif !important;
+  font-size: 2rem !important;
+  letter-spacing: 0.3rem;
+  font-weight: bold;
+  color: #274718 !important;
+  text-align: center !important;
 }
 
 .menu-frame {
@@ -1848,7 +1891,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../img/inventory/picture-border-bg.png");
+  background-image: url("../img/menu/picture-border-bg.png");
   background-repeat: repeat-x;
   background-size: auto 100%;
   background-position: left center;
@@ -1887,7 +1930,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   top: 50%;
   width: 100cqh;
   height: 100cqw;
-  background-image: url("../img/inventory/picture-border-bg.png");
+  background-image: url("../img/menu/picture-border-bg.png");
   background-repeat: repeat-x;
   background-size: auto 100%;
   background-position: left center;
@@ -1915,7 +1958,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   width: calc(var(--frame-size) * 1.15);
   height: calc(var(--frame-size) * 1.15);
   background: transparent;
-  background-image: url("../img/inventory/picture-ornament.png");
+  background-image: url("../img/menu/picture-ornament.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -1963,11 +2006,13 @@ a:hover, button:hover, input:hover, textarea:hover {
 }
 
 .menu-back-button {
-  min-width: 300px;
+  min-width: 120px;
   font-size: 24px !important;
   background-color: rgba(1, 8, 4, 0.5254901961) !important;
   border: 0 !important;
   letter-spacing: 5px;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
 }
 
 #menu-container .menu-back-button:hover {
@@ -2051,10 +2096,19 @@ a:hover, button:hover, input:hover, textarea:hover {
   border-color: transparent !important;
 }
 
-#tab2 .papper-text {
+#tab2 .papper-text,
+#tab3 .papper-text {
   max-height: 350px;
   overflow-y: auto;
   overflow-x: hidden;
+}
+
+.transparent-box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  margin: 0;
 }
 
 .color-box {
@@ -2082,6 +2136,15 @@ a:hover, button:hover, input:hover, textarea:hover {
 .color-box.lightred {
   background-color: #D17A6C;
 }
+.color-box.purple {
+  background-color: #93278F;
+}
+.color-box.orange {
+  background-color: #F7931E;
+}
+.color-box.blue {
+  background-color: #50C7E9;
+}
 
 .tuccmann-logo {
   display: inline-block;
@@ -2103,9 +2166,97 @@ a:hover, button:hover, input:hover, textarea:hover {
 
 .keyboard-img {
   width: 100%;
-  aspect-ratio: 1024/614;
+  aspect-ratio: 1536/704;
   background-image: url("../img/menu/keyboard.svg");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.icon-threejs {
+  background-image: url("../img/menu/icons/threejs.svg");
+  width: 50px;
+  aspect-ratio: 1/1;
+  background-size: cover;
+}
+
+.icon-javidx9 {
+  background-image: url("../img/menu/icons/javidx9.png");
+  width: 40px;
+  aspect-ratio: 1/1;
+  background-size: cover;
+  margin: 10px;
+}
+
+.icon-pixabay {
+  background-image: url("../img/menu/icons/pixabay.svg");
+  width: 85px;
+  height: 25px;
+  background-size: cover;
+  margin: 10px;
+}
+
+.icon-donably {
+  background-image: url("../img/menu/icons/donably.png");
+  width: 140px;
+  height: 48px;
+  background-size: cover;
+  margin: 10px;
+  transform: scale(1);
+  transition: transform 0.15s linear;
+}
+.icon-donably:hover {
+  transform: scale(1.05);
+  background-image: url("../img/menu/icons/donably-default.png");
+}
+
+.icon-chanjackie {
+  background-image: url("../img/menu/icons/chanjackie.png");
+  width: 40px;
+  aspect-ratio: 1/1;
+  background-size: cover;
+  margin: 10px;
+}
+
+.icon-tm-tech2 {
+  background-image: url("../img/menu/icons/tm-tech2.png");
+  width: 40px;
+  aspect-ratio: 1/1;
+  background-size: cover;
+  margin: 10px;
+}
+
+.icon-cottage {
+  display: inline-block;
+  background-image: url("../img/menu/cottage-logo.png");
+  width: 200px;
+  aspect-ratio: 390/140;
+  background-size: cover;
+  margin: 10px;
+}
+
+.icon-maniac-mansion,
+.icon-alone-in-the-dark,
+.icon-normality,
+.icon-quake {
+  display: inline-block;
+  width: 160px;
+  aspect-ratio: 240/140;
+  background-size: cover;
+}
+
+.icon-maniac-mansion {
+  background-image: url("../img/menu/icons/maniac-mansion.png");
+}
+
+.icon-alone-in-the-dark {
+  background-image: url("../img/menu/icons/alone-in-the-dark.png");
+}
+
+.icon-normality {
+  background-image: url("../img/menu/icons/normality.png");
+}
+
+.icon-quake {
+  background-image: url("../img/menu/icons/quake.png");
 }/*# sourceMappingURL=game.css.map */

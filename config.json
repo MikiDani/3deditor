@@ -7,8 +7,8 @@
       "fYaw": 0,
       "fXaw": 0,
       "energy": 95,
-      "oil": 0,
-      "hitdelay": 1000,
+      "oil": 100,
+      "hitdelay": 600,
       "nowtime": 0
     },
   "heands": [
@@ -1277,7 +1277,7 @@
     "SPIDER-KITCHEN-1": {
       "type": "enemy",
       "backMove": 0.45,
-      "backAttack": 0.5,
+      "backAttack": 0.451,
       "beingDistance": 0.4,
       "rotateOn": true,
       "moveOn": true,
@@ -1286,8 +1286,8 @@
       "attackSounds": [100,101,102],
       "damageSounds": [100,101,102],
       "dieSounds": [103],
-      "knifeRange": 0.4,
-      "knifeAim": 0.8
+      "knifeRange": 0.43,
+      "knifeAim": 0.996
     },
     "SPIDER-CELLAR-1": {
       "type": "enemy",

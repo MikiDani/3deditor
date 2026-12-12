@@ -36,10 +36,6 @@ export default class Graphics {
       this.game.targetFPS = 120
       this.game.renderInterval = 1000 / this.game.targetFPS
 
-      // this.scX = window.innerWidth / 1; this.scY = window.innerHeight / 1
-      // this.scX = 1920; this.scY = 1080; // nem kell és lassú is
-      // this.scX = 600; this.scY = 337; // small
-
       this.scX = 1200; this.scY = 675;
 
       switch (this.distanceMode) {

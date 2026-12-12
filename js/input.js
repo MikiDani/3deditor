@@ -33,10 +33,12 @@ export default class Input {
       if (e.ctrlKey) e.preventDefault();
     }, { passive: false })
 
-    // TURN OFF BROWSER ZOOM
-    $(document).on("keydown", function(e) {
-      if (e.ctrlKey && (e.key === "+" || e.key === "-" || e.key === "0")) e.preventDefault();
-    })
+    // DISABLE BROWSER SHORTCUTS
+    window.addEventListener('keydown', e => {
+      if (e.ctrlKey && (['+', '-', '0'].includes(e.key) || e.code === 'KeyE')) {
+        e.preventDefault()
+      }
+    }, { capture: true, passive: false })
 
     // RESIZE
     $(window).on('resize', () => {
@@ -250,32 +252,24 @@ export default class Input {
     $(document).on('click', '#inventory-item-text-container .item-text-container', (e) => {
       if ($(e.currentTarget).html() == '') return;
 
-      if (!this.game.inventory.inventoryMenu.selectedObject) {
-        // DEFINITELY BACK
-        if (this.game.inventory.inventoryMenu.objectSelected) this.definitelyBack();
+      const menu = this.game.inventory.inventoryMenu
 
-        // PERVIOUS OBJECT HIDE AND REFRESH LIST
+      if (!menu.selectedObject) {
+        menu.objectSelected = false
+        menu.selectedPosition = 0
+
+        $('#inventory-selected-item-container .item-selected-text-container').removeClass('text-hover text-selected')
+
         this.game.loadedObjects[this.game.inventory.selectedObject.id].visible = false
-        this.game.inventory.inventoryMenu.reloadInventory = true;
 
-        let index = $(e.currentTarget).index('#inventory-item-text-container .item-text-container')
-        this.game.inventory.inventoryMenu.inventoryPosition = index;
+        menu.inventoryPosition = $(e.currentTarget).index('#inventory-item-text-container .item-text-container')
 
-        let selectedObjectIndex = this.game.playerObjects[this.game.inventory.inventoryMenu.inventoryStartIndex + this.game.inventory.inventoryMenu.inventoryPosition]
+        let selectedObjectIndex = this.game.playerObjects[menu.inventoryStartIndex + menu.inventoryPosition]
         this.setInventorySelectedMeshObject(selectedObjectIndex)
-      }
-    })
 
-    // DOUBLE CLICK 1.
-    $(document).on('click', '#inventory-item-text-container .item-text-container', (e) => {
-      if ($(e.currentTarget).html() == '') return;
-
-      if (!this.game.inventory.inventoryMenu.selectedObject) {
-        this.game.inventory.inventoryMenu.objectSelected = true
-        this.game.inventory.inventoryMenu.reloadInventory = true
-        $('#inventory-item-text-container .item-selected-text-container').removeClass('text-hover').addClass('text-selected')
+        menu.reloadInventory = true
       }
-    })
+    });
 
     $(document).on('click', '#arrow-up', () => { if (!this.game.inventory.inventoryMenu.selectedObject) { this.moveUp() } })
     $(document).on('click', '#arrow-down', () => { if (!this.game.inventory.inventoryMenu.selectedObject) { this.moveDown() } })
@@ -507,7 +501,6 @@ export default class Input {
           if (THREE.MathUtils.radToDeg(euler.x) < 25 && THREE.MathUtils.radToDeg(euler.x) > -30) {
             this.game.gameplay.startHandSwitch(1)
           } else {
-            // console.log('Wrong!!!')
             this.game.autoMovePlayerData = {
               ...this.game.autoMovePlayerData,
               mode: 'y-center',
@@ -519,7 +512,6 @@ export default class Input {
         if(e.key =='2') {
           e.preventDefault(); e.stopPropagation();
           if (this.game.finishGameInfoText) return;
-
           if (!this.game.playerMouse.knife) return;
 
           $("#oil-container").hide()
@@ -532,7 +524,6 @@ export default class Input {
           this.game.gameplay.startHandSwitch(2)
           this.game.playerMouse.mouseMaxPitch = this.game.mouseMaxPitchDefault
           this.game.playerMouse.mouseMinPitch = this.game.mouseMinPitchDefault
-
         }
 
         if (e.key == 'Shift' && this.game.playerMouse.selectedHeand == 2) {
@@ -917,7 +908,9 @@ export default class Input {
   definitelyBack() {
     this.game.inventory.inventoryMenu.objectSelected = false
     this.game.inventory.inventoryMenu.selectedPosition = 0
-    $(document).find('.item-text-container.text-selected').removeClass('text-selected')
+
+    $('#inventory-item-text-container .item-text-container').removeClass('text-selected')
+    $('#inventory-selected-item-container .item-selected-text-container').removeClass('text-hover text-selected')
   }
 
   setupCameraControls() {
@@ -939,7 +932,7 @@ export default class Input {
     };
 
     window.addEventListener('keydown', (e) => {
-      if (typeof e.key == 'string') this.game.keysPressed.add(e.key.toLowerCase())
+      if (typeof e.key == 'string' && !(e.key == 'Shift' && e.repeat)) this.game.keysPressed.add(e.key.toLowerCase());
 
       if (e.key == 'c' || e.key == 'C') {
         e.preventDefault()
@@ -1119,6 +1112,7 @@ export default class Input {
         if (!this.willCollide(supportProbe)) continue
 
         player.position.copy(stepTarget)
+        this.game.keysPressed.delete('shift')
         return true
       }
     }
@@ -1312,6 +1306,7 @@ export default class Input {
       if (!this.willCollide(testPos)) {
         if (this.game.gravity && this.fallStartY === null) {
           this.fallStartY = this.game.player.position.y
+          this.game.keysPressed.delete('shift')
         }
 
         this.game.player.position.add(gravityOffset)

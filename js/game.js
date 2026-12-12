@@ -389,7 +389,7 @@ export default class Game {
         <div id="inventory-exit">
           <div class="inventory-close-button"></div>
         </div>
-        <div id="inventory-logo"></div>
+        <div id="cottage-logo"></div>
         <canvas id="inventory-3d-canvas"></canvas>
         <div id="object-text-container">
           Nisi similique perferendis et, recusandae suscipit molestiae eos fuga iste hic, temporibus est vero soluta quo voluptates blanditiis ab. Eius, qui? Harum ea similique enim illum odio saepe nobis repudiandae! Nisi similique perferendis et.
