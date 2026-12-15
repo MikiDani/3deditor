@@ -410,8 +410,9 @@ export default class Loader {
           geometry.computeVertexNormals()
 
           let triNormal = tri?.normal ? 'FrontSide' : 'DoubleSide';
-          let triTransparent = tri?.transparent ? true : false;
-          // triTransparent = false; // !
+
+          let triTransparent = tri?.transparent ? true : false
+          if (!this.game.menu.options.transparency) triTransparent = false
 
           // SELECTED TEXTURE
           const texture = this.game.loadedTextures[tri.texture.name]
@@ -771,9 +772,7 @@ export default class Loader {
 
       // CHECK LOADING TIME
       const endTime = Date.now()
-      this.game.addConsoleRow(`--- Map loaded: ${(endTime - startTime)} millisecond ---`, 'div', true, true)
-
-      //--
+      // this.game.addConsoleRow(`--- Map loaded: ${(endTime - startTime)} millisecond ---`, 'div', true, true) //!!!
 
       setTimeout(() => {
         window.dispatchEvent(new KeyboardEvent('keyup', { key: 'c' }))

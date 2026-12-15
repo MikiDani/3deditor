@@ -608,15 +608,6 @@
       "setRolloffFactor": 3
     },
     {
-      "id": 105,
-      "name": "bath-demon-join",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
       "id": 106,
       "name": "bath-demon-wash",
       "volume": 1,
@@ -1066,7 +1057,7 @@
       "playingState": true
     },
     "fireplace-anim-2": {
-      "intervalTime": 1000,
+      "intervalTime": 300,
       "playingState": true
     },
     "movie-film-anim": {
@@ -1321,17 +1312,17 @@
     },
     "SPIDER-SECRET": {
       "type": "enemy",
-      "backMove": 0.45,
-      "backAttack": 0.5,
-      "beingDistance": 0.4,
+      "backMove": 0.52,
+      "backAttack": 0.521,
+      "beingDistance": 0.3,
       "rotateOn": true,
       "moveOn": true,
       "moveOnY": false,
-      "boundingBoxRatio": 0.05,
+      "boundingBoxRatio": 0.3,
       "attackSounds": [100,101,102],
       "damageSounds": [100,101,102],
       "dieSounds": [103],
-      "knifeRange": 0.4,
+      "knifeRange": 0.43,
       "knifeAim": 0.8
     },
     "SPIDER-MOVIE-1": {

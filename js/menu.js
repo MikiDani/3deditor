@@ -12,7 +12,7 @@ export default class Menu {
     this.menuMusicOffset = 0
     this.autoHideMessageTimer = null
 
-    this.devTools = true
+    this.devTools = true //!!!
     this.renderInfo = true
 
     this.saveSlotCount = 3
@@ -31,7 +31,8 @@ export default class Menu {
     this.options = {
       hints: false,
       autoHideMessages: 0,
-      darkContrast: 0.004
+      darkContrast: 0.004,
+      transparency: false,
     }
 
     this.buildHtml()
@@ -41,7 +42,7 @@ export default class Menu {
   buildHtml() {
     const saveSlots = Array.from({ length: this.saveSlotCount }, (_, index) => {
       const slotName = `save${index + 1}`
-      return `<input type="text" class="menu-save-slot menu-nav-item w-100 mb-2" data-slot="${slotName}" value="EMPTY" readonly>`
+      return `<input type="text" class="menu-save-slot menu-nav-item w-100 mb-2" data-slot="${slotName}" value="EMPTY" maxlength="24" readonly>`
     }).join('')
 
     const loadSlots = Array.from({ length: this.saveSlotCount }, (_, index) => {
@@ -131,13 +132,17 @@ export default class Menu {
                     <div class="menu-text-title text-center w-100 mb-3">Load Game</div>
                     <div id="menu-load-slot-list" class="d-flex flex-column justify-content-start align-items-center mb-3">${loadSlots}</div>
                     <button id="local-loadgame-button" class="btn menu-load-button menu-text-font menu-nav-item text-uppercase w-100 mb-2">Load</button>
-                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark mt-3">Back</button>
+                    <div class="w-100 text-center">
+                      <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark mt-3">Back</button>
+                    </div>
                   </div>
                   <div id="menu-save" class="menu-panel menu-text-font-2" style="display:none;">
                     <div class="menu-text-title text-center w-100 mb-3">Save Game</div>
                     <div id="local-savegame-save-list" class="d-flex flex-column justify-content-start align-items-center mb-3">${saveSlots}</div>
                     <button id="local-savegame-button" class="btn menu-save-button menu-text-font menu-nav-item text-uppercase w-100 mb-2">Save</button>
-                    <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark mt-3">Back</button>
+                    <div class="w-100 text-center">
+                      <button class="menu-back-button menu-text-font menu-nav-item btn btn-dark mt-3">Back</button>
+                    </div>
                   </div>
                   <div id="menu-options" class="menu-panel menu-text-font-2" style="display:none;">
                     <div class="menu-text-title text-center w-100">Options</div>
@@ -145,38 +150,41 @@ export default class Menu {
                       <div class="papper-bg-top"></div>
                       <div class="papper-bg-bottom"></div>
                       <div class="papper-text">
-                        <div class="menu-option-row menu-nav-item my-3" data-option="hints">
+                        <div class="text-center fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Gameplay</div>
+                        <div class="menu-option-row menu-nav-item my-1" data-option="hints">
                           <input type="checkbox" id="hints-button">
                           <span>Hints</span>
                         </div>
-                        <div class="menu-option-row menu-nav-item my-3" data-option="autohide">
+                        <div class="menu-option-row menu-nav-item my-1" data-option="autohide">
                           <div class="mb-2">Auto-hide messages</div>
                           <label class="me-2"><input type="radio" name="auto-hide-messages" value="0" checked>Off</label>
                           <label class="me-2"><input type="radio" name="auto-hide-messages" value="3">3s</label>
                           <label class="me-2"><input type="radio" name="auto-hide-messages" value="5">5s</label>
                           <label><input type="radio" name="auto-hide-messages" value="10">10s</label>
                         </div>
-                        <div class="menu-option-row menu-nav-item my-3" data-option="darkcontrast">
+                        <div class="text-center mt-3 fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Audio</div>
+                        <div class="menu-option-row menu-nav-item my-1" data-option="music">
+                          <input type="checkbox" id="music-button">
+                          <span>Music On</span>
+                        </div>
+                        <div class="menu-option-row menu-nav-item my-1" data-option="menumusic">
+                          <input type="checkbox" id="menu-music-button">
+                          <span>Menu Music On</span>
+                        </div>
+                        <div class="text-center mt-3 fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Graphics</div>
+                        <div class="menu-option-row menu-nav-item my-1" data-option="darkcontrast">
                           <input type="checkbox" id="darkcontrast-button" checked>
                           <span>Maximum dark contrast</span>
                         </div>
-                        <div id="distance-mode-container" class="menu-option-row menu-nav-item my-3" data-option="distance">
+                        <div class="menu-option-row menu-nav-item my-1" data-option="transparency">
+                          <input type="checkbox" id="transparency-button">
+                          <span>Transparency</span>
+                        </div>
+                        <div id="distance-mode-container" class="menu-option-row menu-nav-item my-1" data-option="distance">
                           <div class="mb-2">Distance Mode</div>
                           <label class="me-2"><input type="radio" name="distance-mode" value="best">Best</label>
                           <label class="me-2"><input type="radio" name="distance-mode" value="medium">Medium</label>
                           <label><input type="radio" name="distance-mode" value="low" checked>Low</label>
-                        </div>
-                        <div class="menu-option-row menu-nav-item my-3" data-option="music">
-                          <input type="checkbox" id="music-button"                                 >
-
-
-                          <span>Music On</span>
-                        </div>
-                        <div class="menu-option-row menu-nav-item my-3" data-option="menumusic">
-                          <input type="checkbox" id="menu-music-button"                            >
-
-
-                          <span>Menu Music On</span>
                         </div>
                         ${this.game.devTools}
                       </div>
@@ -466,6 +474,12 @@ export default class Menu {
       this.optionsChanged = true
     })
 
+    $('#transparency-button').on('click', event => {
+      const $this = $(event.currentTarget)
+      this.options.transparency = $this.prop('checked')
+      this.optionsChanged = true
+    })
+
     $('#lights-button').on('click', event => {
       this.game.lightsOn = $(event.currentTarget).prop('checked')
       this.optionsChanged = true
@@ -499,10 +513,13 @@ export default class Menu {
     })
 
     $('#local-savegame-button').on('click', async () => {
-      if (this.saveEditActive) return
+      if (this.saveEditActive) {
+        await this.confirmSaveNameEdit()
+        return;
+      }
 
       const slotName = this.getSelectedSlotName('save')
-      if (!slotName) return
+      if (!slotName) return;
 
       await this.saveGame(slotName, null, false)
     })
@@ -517,22 +534,24 @@ export default class Menu {
     })
 
     $(document).on('click', '.menu-save-slot', event => {
-      if (this.saveEditActive) return
-
       const $items = $('#menu-save .menu-save-slot')
-      this.panelPosition = $items.index(event.currentTarget)
+      const index = $items.index(event.currentTarget)
+
+      if (this.saveEditActive) {
+        if (this.panelPosition == index) return;
+        this.cancelSaveNameEdit()
+      }
+
+      this.panelPosition = index
       this.selectedSlotPosition.save = this.panelPosition
 
       this.refreshMenuSelection()
+      this.startSaveNameEdit()
     })
 
     $(document).on('input', '.menu-save-slot', event => {
-      if (!this.saveEditActive) return
-
-      const value = String($(event.currentTarget).val() ?? '')
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, '')
-
+      if (!this.saveEditActive) return;
+      const value = String($(event.currentTarget).val() ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 34)
       $(event.currentTarget).val(value)
     })
 
@@ -582,7 +601,7 @@ export default class Menu {
 
     $('#main-end-button').on('click', async event => {
       if (event.originalEvent) await this.mainMenuMouseClickEffect(event.currentTarget)
-      this.endGame()
+      await this.endGame()
     })
 
     $('#main-options-button').on('click', async event => {
@@ -855,6 +874,11 @@ export default class Menu {
       return;
     }
 
+    if (optionName == 'transparency') {
+      $('#transparency-button').trigger('click')
+      return;
+    }
+
     if (optionName == 'music') {
       $('#music-button') .prop( 'checked', !$('#music-button').prop('checked') ) .trigger('change')
       return;
@@ -988,7 +1012,10 @@ export default class Menu {
     }
 
     if (panelName == 'load' || panelName == 'save') this.refreshSaveSlots();
-    if (panelName == 'options') { $('#darkcontrast-button').prop( 'checked', this.options.darkContrast == 0.012 ) }
+    if (panelName == 'options') {
+      $('#darkcontrast-button').prop('checked', this.options.darkContrast == 0.012)
+      $('#transparency-button').prop('checked', this.options.transparency)
+    }
 
     this.refreshMenuSelection()
   }
@@ -1050,7 +1077,8 @@ export default class Menu {
     $input.val(this.saveEditOriginalName)
 
     $input.focus()
-    $input.select()
+    const length = $input.val().length
+    $input[0].setSelectionRange(length, length)
   }
 
   cancelSaveNameEdit() {
@@ -1122,7 +1150,7 @@ export default class Menu {
     this.game.play = true
     this.game.currentState = 'game'
 
-    this.game.showHideOptions('game')
+    this.game.showHideOptions(this.game.mapLoading ? 'game' : 'loading')
     this.resumeGameMusic()
   }
 
@@ -1130,7 +1158,7 @@ export default class Menu {
     this.pauseGameMusic()
 
     if (this.game.playerDead || this.game.finishGameInfoText) {
-      this.endGame()
+      await this.endGame()
     } else if (this.game.mapLoading) {
       await this.game.loader.saveGame('memory')
     }
@@ -1297,13 +1325,20 @@ export default class Menu {
     this.startGame()
   }
 
-  endGame() {
+  async endGame() {
     this.pauseMenuMusic()
+
+    this.hideModal()
+    this.game.currentState = 'loading'
+    this.game.showHideOptions('loading')
+    $('#loading-text').removeClass('text-green text-error').html('Loading...')
+
+    await new Promise(resolve => setTimeout(resolve, 50))
 
     this.game.forceClearAllTimers()
     this.game.sound.removeAllPlayedAudio()
-    this.game.deleteAllObjectInScene( this.game.scene )
-    this.game.deleteAllObjectInScene( this.game.heandScene )
+    this.game.deleteAllObjectInScene(this.game.scene)
+    this.game.deleteAllObjectInScene(this.game.heandScene)
 
     this.game.loadedLights = []
     this.game.loadedBeings = []
@@ -1328,6 +1363,8 @@ export default class Menu {
     this.panelPosition = 0
 
     this.showPanel('main', false)
+    this.game.showHideOptions('menu')
+    this.showModal()
     this.startMenuMusic()
   }
 
@@ -1339,7 +1376,15 @@ export default class Menu {
 
     this.pauseMenuMusic()
 
+    this.hideModal()
+    this.game.currentState = 'loading'
+    this.game.showHideOptions('loading')
+    $('#loading-text').removeClass('text-green text-error').html('Loading...')
+
+    await new Promise(resolve => setTimeout(resolve, 50))
+
     this.game.forceClearAllTimers()
+
     this.game.sound.removeAllPlayedAudio()
     this.game.deleteAllObjectInScene(this.game.scene)
     this.game.deleteAllObjectInScene(this.game.heandScene)

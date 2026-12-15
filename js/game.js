@@ -183,7 +183,7 @@ export default class Game {
 
       if (!this.inventory.firstLoadedAllObjects) await this.inventory.firstLoadAllObjects()
 
-      this.$loading.hide()
+      this.showHideOptions('game')
 
       // PLAY MUSIC
       this.music = $("#music-button").prop("checked")
