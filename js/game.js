@@ -54,9 +54,9 @@ export default class Game {
     this.activePlayedSounds = []
 
     // inventory datas
-    this.playerObjectsDefault = [3, 6, 59, 60, 23, 58, 57, 12, 13, 0, 56, 15, 18, 19, 49, 48, 46, 47, 4, 45, 44, 43, 42, 17, 41, 32, 2, 16, 17, 28, 38, 39, 40]
+    this.playerObjectsDefault = [7, 3, 6, 59, 60, 23, 58, 57, 12, 13, 0, 56, 15, 18, 19, 49, 48, 46, 47, 4, 45, 44, 43, 42, 17, 41, 32, 2, 16, 17, 28, 38, 39, 40]
     this.playerObjects = [...this.playerObjectsDefault]
-    this.playerProtectedObjects = [4, 5, 6, 17, 23, 35]
+    this.playerProtectedObjects = [4, 5, 6, 7, 17, 23, 35]
 
     this.$loading = {}
     this.$menu = {}

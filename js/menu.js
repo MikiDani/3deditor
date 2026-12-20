@@ -39,6 +39,39 @@ export default class Menu {
     this.init()
   }
 
+  buildCheckbox(id, text, checked = false) {
+    const path = 'm 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4'.replace(/-?\d+/g, value => Number(value) + Math.floor(Math.random() * 7) - 5)
+
+    return `
+    <input type="checkbox" class="menu-checkbox" id="${id}" ${checked ? 'checked' : ''}>
+    <label for="${id}">
+      <svg width="45" height="45" viewBox="0 0 95 95">
+        <rect x="30" y="20" width="50" height="50" stroke="black" fill="none" />
+        <g transform="translate(0,-952.36222)">
+          <path d="${path}" stroke="black" stroke-width="7" fill="none" class="menu-checkbox-path">
+        </g>
+      </svg>
+      <span>${text}</span>
+    </label>`
+  }
+
+  buildRadio(name, value, text, checked = false, labelClass = '') {
+    const id = `${name}-${value}`
+    const path = 'm 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4'.replace(/-?\d+/g, value => Number(value) + Math.floor(Math.random() * 7) - 5)
+
+    return `
+    <input type="radio" class="menu-checkbox" id="${id}" name="${name}" value="${value}" ${checked ? 'checked' : ''}>
+    <label for="${id}" class="${labelClass}">
+      <svg width="45" height="45" viewBox="0 0 95 95">
+        <circle cx="55" cy="45" r="25" stroke="black" fill="none" />
+        <g transform="translate(0,-952.36222)">
+          <path d="${path}" stroke="black" stroke-width="7" fill="none" class="menu-checkbox-path" />
+        </g>
+      </svg>
+      <span>${text}</span>
+    </label>`
+  }
+
   buildHtml() {
     const saveSlots = Array.from({ length: this.saveSlotCount }, (_, index) => {
       const slotName = `save${index + 1}`
@@ -51,24 +84,19 @@ export default class Menu {
     }).join('')
 
     this.game.devTools = this.devTools
-      ? `
-        <div class="my-3">--- Develop Tools ---</div>
-        <div class="menu-option-row menu-nav-item my-3" data-option="lights">
-          <input type="checkbox" id="lights-button" ${this.game.lightsOn ? 'checked' : ''}>
-          <span>All Lights On</span>
-        </div>
-        <div class="menu-option-row menu-nav-item my-3" data-option="gravity">
-          <input type="checkbox" id="gravity-button" ${this.game.gravity ? 'checked' : ''}>
-          <span>Gravity</span>
-        </div>
-        <div class="menu-option-row menu-nav-item my-3" data-option="ghost">
-          <input type="checkbox" id="ghost-button" ${this.game.ghostMode ? 'checked' : ''}>
-          <span>Ghost Mode</span>
-        </div>
-        <div class="menu-option-row menu-nav-item my-3" data-option="render">
-          <input type="checkbox" id="render-button" ${this.renderInfo ? 'checked' : ''}>
-          <span>Render Info</span>
-        </div>`
+      ? `<div class="my-3">--- Develop Tools ---</div>
+      <div class="menu-option-row menu-nav-item my-3" data-option="lights">
+        ${this.buildCheckbox('lights-button', 'All Lights On', this.game.lightsOn)}
+      </div>
+      <div class="menu-option-row menu-nav-item my-3" data-option="gravity">
+        ${this.buildCheckbox('gravity-button', 'Gravity', this.game.gravity)}
+      </div>
+      <div class="menu-option-row menu-nav-item my-3" data-option="ghost">
+        ${this.buildCheckbox('ghost-button', 'Ghost Mode', this.game.ghostMode)}
+      </div>
+      <div class="menu-option-row menu-nav-item my-3" data-option="render">
+        ${this.buildCheckbox('render-button', 'Render Info', this.renderInfo)}
+      </div>`
       : '';
 
     this.game.$menu = $(`
@@ -152,44 +180,41 @@ export default class Menu {
                       <div class="papper-text">
                         <div class="text-center fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Gameplay</div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="hints">
-                          <input type="checkbox" id="hints-button">
-                          <span>Hints</span>
+                          ${this.buildCheckbox('hints-button', 'Hints')}
                         </div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="autohide">
                           <div class="mb-2">Auto-hide messages</div>
-                          <label class="me-2"><input type="radio" name="auto-hide-messages" value="0" checked>Off</label>
-                          <label class="me-2"><input type="radio" name="auto-hide-messages" value="3">3s</label>
-                          <label class="me-2"><input type="radio" name="auto-hide-messages" value="5">5s</label>
-                          <label><input type="radio" name="auto-hide-messages" value="10">10s</label>
+                          ${this.buildRadio('auto-hide-messages', '0', 'Off', true, 'me-2')}
+                          ${this.buildRadio('auto-hide-messages', '3', '3s', false, 'me-2')}
+                          ${this.buildRadio('auto-hide-messages', '5', '5s', false, 'me-2')}
+                          ${this.buildRadio('auto-hide-messages', '10', '10s')}
                         </div>
                         <div class="text-center mt-3 fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Audio</div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="music">
-                          <input type="checkbox" id="music-button">
-                          <span>Music On</span>
+                          ${this.buildCheckbox('music-button', 'Music On')}
                         </div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="menumusic">
-                          <input type="checkbox" id="menu-music-button">
-                          <span>Menu Music On</span>
+                          ${this.buildCheckbox('menu-music-button', 'Menu Music On')}
                         </div>
                         <div class="text-center mt-3 fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Graphics</div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="darkcontrast">
-                          <input type="checkbox" id="darkcontrast-button" checked>
-                          <span>Maximum dark contrast</span>
+                          ${this.buildCheckbox('darkcontrast-button', 'Maximum dark contrast', true)}
                         </div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="transparency">
-                          <input type="checkbox" id="transparency-button">
-                          <span>Transparency</span>
+                          ${this.buildCheckbox('transparency-button', 'Transparency')}
                         </div>
-                        <div id="distance-mode-container" class="menu-option-row menu-nav-item my-1" data-option="distance">
+                       <div id="distance-mode-container" class="menu-option-row menu-nav-item my-1" data-option="distance">
                           <div class="mb-2">Distance Mode</div>
-                          <label class="me-2"><input type="radio" name="distance-mode" value="best">Best</label>
-                          <label class="me-2"><input type="radio" name="distance-mode" value="medium">Medium</label>
-                          <label><input type="radio" name="distance-mode" value="low" checked>Low</label>
+                          ${this.buildRadio('distance-mode', 'best', 'Best', false, 'me-2')}
+                          ${this.buildRadio('distance-mode', 'medium', 'Medium', false, 'me-2')}
+                          ${this.buildRadio('distance-mode', 'low', 'Low', true)}
                         </div>
                         ${this.game.devTools}
                       </div>
                     </div>
-                    <button class="menu-back-button menu-text-font menu-nav-item btn text-uppercase mt-2">Back</button>
+                    <div class="w-100 text-center">
+                      <button class="menu-back-button menu-text-font menu-nav-item btn text-uppercase mt-2">Back</button>
+                    </div>
                   </div>
                   <div id="menu-information" class="menu-panel menu-text-font-2 p-1" style="display:none;">
                     <div class="nav nav-tabs border-0 d-flex flex-nowrap gap-2 w-100" role="tablist">
@@ -574,7 +599,8 @@ export default class Menu {
       const $items = this.getPanelItems('options')
       this.panelPosition = $items.index(event.currentTarget)
       this.refreshMenuSelection()
-      if (!$(event.target).is('input, label')) {
+
+      if (!$(event.target).closest('input, label').length) {
         this.activateOption($(event.currentTarget).data('option'))
       }
     })

@@ -1580,13 +1580,36 @@ a:hover, button:hover, input:hover, textarea:hover {
   min-height: 150px;
 }
 
-#menu-options {
-  min-width: 450px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 0;
-  text-align: center;
+#menu-options .menu-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+#menu-options .menu-checkbox + label {
+  cursor: url("../img/cursors/cursor-use-on.png") 5 5, auto !important;
+  cursor: pointer;
+}
+#menu-options .menu-checkbox + label svg {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+#menu-options .menu-checkbox + label rect,
+#menu-options .menu-checkbox + label circle {
+  stroke-width: 4;
+}
+#menu-options .menu-checkbox:checked + label .menu-checkbox-path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+#menu-options .menu-checkbox-path {
+  stroke: #4c724c;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: 0.5s stroke-dashoffset;
+  opacity: 0;
 }
 
 #menu-information {
@@ -1599,6 +1622,7 @@ a:hover, button:hover, input:hover, textarea:hover {
   display: block;
   position: relative;
   width: 100%;
+  min-width: 400px;
   height: auto;
   text-align: left;
   background-image: url("../img/menu/menu-bg-papper.png") !important;

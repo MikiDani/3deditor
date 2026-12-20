@@ -1349,11 +1349,8 @@ export default class Gameplay {
   const playerPos = new THREE.Vector3()
   this.game.camera.getWorldPosition(playerPos)
 
-  const forward = new THREE.Vector3(
-    -Math.sin(this.game.player.rotation.y),
-    0,
-    -Math.cos(this.game.player.rotation.y)
-  ).normalize()
+  const forward = new THREE.Vector3()
+  this.game.camera.getWorldDirection(forward)
 
   let bestHit = null
 
@@ -1373,7 +1370,7 @@ export default class Gameplay {
     beingBox.getCenter(beingCenter)
 
     const toBeing = beingCenter.clone().sub(playerPos)
-    toBeing.y = 0
+    if (forward.y > 0 && toBeing.y < 0) continue
 
     const distance = beingBox.distanceToPoint(playerPos)
 

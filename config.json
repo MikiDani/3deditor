@@ -1,1377 +1,1474 @@
 {
-  "player":
-    {
-      "x": 0,
-      "y": 0,
-      "z": 0,
-      "fYaw": 0,
-      "fXaw": 0,
-      "energy": 95,
-      "oil": 100,
-      "hitdelay": 600,
-      "nowtime": 0
-    },
-  "heands": [
-    {
-      "id": 1,
-      "xDistance": -0.2,
-      "yDistance": -0.025,
-      "zDistance": 0.35,
-      "yRatio": 12,
-      "tilt": true
-    },
-    {
-      "id": 2,
-      "xDistance": 0,
-      "yDistance": -0.2,
-      "zDistance": 0.5,
-      "yRatio": 140,
-      "tilt": false
-    },
-    {
-      "id": 3,
-      "xDistance": -0.3,
-      "yDistance": -0.2,
-      "zDistance": 0.6,
-      "yRatio": 140,
-      "tilt": false
-    }
-  ],
+	"player":
+		{
+			"x": 0,
+			"y": 0,
+			"z": 0,
+			"fYaw": 0,
+			"fXaw": 0,
+			"energy": 95,
+			"oil": 100,
+			"hitdelay": 600,
+			"nowtime": 0
+		},
+	"heands": [
+		{
+			"id": 1,
+			"xDistance": -0.2,
+			"yDistance": -0.025,
+			"zDistance": 0.35,
+			"yRatio": 12,
+			"tilt": true
+		},
+		{
+			"id": 2,
+			"xDistance": 0,
+			"yDistance": -0.2,
+			"zDistance": 0.5,
+			"yRatio": 140,
+			"tilt": false
+		},
+		{
+			"id": 3,
+			"xDistance": -0.3,
+			"yDistance": -0.2,
+			"zDistance": 0.6,
+			"yRatio": 140,
+			"tilt": false
+		}
+	],
 
-  "movefx": [
-    {
-      "id": 0,
-      "name": "Open-1 (fridge) x:min y:min z:max"
-    },
-    {
-      "id": 1,
-      "name": "Open-2 (doorA) PULL x:min y:min z:min"
-    },
-    {
-      "id": 2,
-      "name": "Open-3 (doorA) PUSH x:min y:max z:max"
-    },
-    {
-      "id": 3,
-      "name": "Open-4 (doorB) PULL 90 deg x:min y:max z:min"
-    },
-    {
-      "id": 4,
-      "name": "Open-5 (doorB) PUSH 90 deg x:max y:min z:min"
-    },
-    {
-      "id": 5,
-      "name": "Open-6 (floor-door) x:min y:max z:min"
-    },
-    {
-      "id": 6,
-      "name": "Open-7 (cheast-box) x:min y:min z:max"
-    },
-    {
-      "id": 7,
-      "name": "Open-9 Z (wc-board) x:max y:max z:min"
-    },
-    {
-      "id": 8,
-      "name": "Open-9 (Picture-open) x:max y:min z:min"
-    },
-    {
-      "id": 9,
-      "name": "Open-4/2 (doorB) PULL 90 deg x:max y:max z:min"
-    },
-     {
-      "id": 22,
-      "name": "Open-9 (Secret-cabinet-up-open) x:max y:min z:min"
-    },
-    {
-      "id": 10,
-      "name": "Switch texture change"
-    },
-    {
-      "id": 11,
-      "name": "Carpet 2. texture change"
-    },
-    {
-      "id": 12,
-      "name": "pervius ON"
-    },
-    {
-      "id": 13,
-      "name": "pervius OFF"
-    },
-    {
-      "id": 14,
-      "name": "Switch texture fire"
-    },
-    {
-      "id": 15,
-      "name": "Switch shoud-dirty-cut"
-    },
-    {
-      "id": 16,
-      "name": "Film scroll anim"
-    },
-    {
-      "id": 20,
-      "name": "Radio ON/OFF",
-      "state": "off"
-    },
-    {
-      "id": 21,
-      "name": "RADIO PAUSE / RESUME",
-      "state": "off"
-    },
-    {
-      "id": 23,
-      "name": "Switch Girl picture change 1",
-      "state": "off"
-    },
-    {
-      "id": 24,
-      "name": "Switch Deep Texture",
-      "state": "off"
-    },
-    {
-      "id": 30,
-      "name": "Picture Change"
-    },
-    {
-      "id": 40,
-      "name": "Stop/Start animated texture"
-    },
-    {
-      "id": 50,
-      "name": "Player Demage"
-    },
-    {
-      "id": 60,
-      "name": "Delete Mesh of screen"
-    },
-    {
-      "id": 65,
-      "name": "Mesh visible ON"
-    },
-    {
-      "id": 66,
-      "name": "Mesh visible OFF"
-    },
-    {
-      "id": 67,
-      "name": "Add cigarette to heand"
-    },
-    {
-      "id": 68,
-      "name": "Teleport to the cell"
-    },
-    {
-      "id": 80,
-      "name": "The game has been played!"
-    },
-    {
-      "id": 100,
-      "name": "Pick up the lamp"
-    },
-    {
-      "id": 101,
-      "name": "Pick up the knife"
-    },
-    {
-      "id": 102,
-      "name": "Pick up the cigarette"
-    }
-  ],
-  "lightfx": [
-    {
-      "id": 0,
-      "name": "Random color 0ms",
-      "time": 100
-    },
-    {
-      "id": 1,
-      "name": "Turn OFF / ON"
-    },
-    {
-      "id": 2,
-      "name": "Turn ON"
-    },
-    {
-      "id": 3,
-      "name": "Turn OFF"
-    },
-    {
-      "id": 4,
-      "name": "RANDOM RED COLOR"
-    },
-    {
-      "id": 10,
-      "name": "RED 1. (255, 0, 0)"
-    },
-    {
-      "id": 15,
-      "name": "GREEN 1. (0, 255, 0)"
-    },
-    {
-      "id": 20,
-      "name": "BLUE 1. (0, 0, 255)"
-    }
-  ],
-  "beingfx": [
-    {
-      "id": 0,
-      "name": "Active Being OFF / ON"
-    },
-    {
-      "id": 1,
-      "name": "Active Being ON"
-    },
-    {
-      "id": 2,
-      "name": "Active Being OFF"
-    },
-    {
-      "id": 10,
-      "name": "AUTO: TALISMAN GHOST ON / OFF"
-    },
-    {
-      "id": 11,
-      "name": "AUTO: FLY-CLOUDS"
-    }
-  ],
-  "sounds": [
-    {
-      "id": 2,
-      "name": "open1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 3,
-      "name": "open2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 4,
-      "name": "open3",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 5,
-      "name": "open4",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 6,
-      "name": "close1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 7,
-      "name": "close2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 8,
-      "name": "switch1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 9,
-      "name": "switch2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 10,
-      "name": "clock1",
-      "volume": 1,
-      "loop": true,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 11,
-      "name": "clock-bell",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 12,
-      "name": "creak1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 13,
-      "name": "pickup1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 14,
-      "name": "pickup2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 15,
-      "name": "fire1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 16,
-      "name": "scare1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 17,
-      "name": "scare2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 18,
-      "name": "scare3",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 19,
-      "name": "scare4",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 20,
-      "name": "scare5",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 21,
-      "name": "magic1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 22,
-      "name": "magic2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 23,
-      "name": "ripping1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 24,
-      "name": "ripping2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 25,
-      "name": "radio",
-      "volume": 1,
-      "loop": true,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 26,
-      "name": "sizzle",
-      "volume": 0.5,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 27,
-      "name": "water1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 28,
-      "name": "maschine-noise1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 29,
-      "name": "fly-clouds1",
-      "volume": 1,
-      "loop": true,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 30,
-      "name": "fly-clouds2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 31,
-      "name": "broken1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 32,
-      "name": "spade1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 33,
-      "name": "cooking1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 34,
-      "name": "oilcan1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 35,
-      "name": "scare6",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 36,
-      "name": "sushi1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 37,
-      "name": "water2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 100,
-      "name": "bet-attack1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 101,
-      "name": "bet-attack2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 102,
-      "name": "bet-attack3",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 103,
-      "name": "bet-die1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 104,
-      "name": "cat1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 106,
-      "name": "bath-demon-wash",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 107,
-      "name": "talisman-ghost-getout",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 108,
-      "name": "cut1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 110,
-      "name": "ghost2-laughter",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 111,
-      "name": "ghost2-sream1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 112,
-      "name": "ghost2-sream2",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 200,
-      "name": "player-damage1",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 201,
-      "name": "player-damage2",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 202,
-      "name": "player-damage3",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 203,
-      "name": "player-scare1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    },
-    {
-      "id": 204,
-      "name": "player-cough1",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 205,
-      "name": "player-eat1",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 206,
-      "name": "player-eat2",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 207,
-      "name": "player-drink1",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 210,
-      "name": "knife1",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 211,
-      "name": "knife2",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 300,
-      "name": "click1",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 301,
-      "name": "click2",
-      "volume": 1,
-      "loop": false
-    },
-    {
-      "id": 400,
-      "name": "game-music",
-      "volume": 0.7,
-      "loop": true
-    },
-    {
-      "id": 401,
-      "name": "menu-music",
-      "volume": 0.2,
-      "loop": true
-    },
-    {
-      "id": 403,
-      "name": "end-music",
-      "volume": 1,
-      "loop": true
-    },
-    {
-      "id": 1000,
-      "name": "die1",
-      "volume": 1,
-      "loop": false,
-      "setRefDistance": 1,
-      "setMaxDistance": 2,
-      "setRolloffFactor": 3
-    }
-  ],
-  "autoplaysounds": {
-    "clock-1": {
-      "soundid": 10,
-      "loop": true,
-      "volume": 0.7,
-      "setRefDistance": 0.5,
-      "setMaxDistance": 3,
-      "setRolloffFactor": 1
-    },
-    "fly-clouds-1": {
-      "soundid": 29,
-      "loop": true,
-      "volume": 0.3,
-      "setRefDistance": 0.5,
-      "setMaxDistance": 1.4,
-      "setRolloffFactor": 1
-    }
-  },
-  "actionmessages": [
-    {
-      "object_id": 17,
-      "action_id": 114,
-      "message": "I get the joke! But starting a fire with a screwdriver might be a bit tricky! Haha!"
-    },
-    {
-      "object_id": 3,
-      "action_id": 1,
-      "message": "Your idiote! The table dont use on the fridge! : )"
-    },
-    {
-      "object_id": 25,
-      "action_id": 121,
-      "message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
-    },
-    {
-      "object_id": 41,
-      "action_id": 121,
-      "message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
-    },
-    {
-      "object_id": 43,
-      "action_id": 121,
-      "message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
-    },
-    {
-      "object_id": 45,
-      "action_id": 121,
-      "message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
-    }
-  ],
-  "textdata": [
-    {
-      "id": "letter_inheritance",
-      "titles": [
-        "Dear Mr. Dante Puntanelli,",
-        ""
-      ],
-      "texts": [
-        "<br><br>It is our sad duty to inform you that your uncle, Mr. Vittorio Puntanelli - a director known in the film world as Vittorio Corvessani - has passed away.<br><br>As a well-known Italian B-movie horror director, he made a small fortune and built up his estate.",
-        "From this estate, he has left you his country house near Pignola. He loved spending time in this house, and it was also the place of his tragic and shocking death.<br><br>Until you take possession of your inheritance, Albert Gregovics, the elderly caretaker, whom you may remember from your childhood, will look after the house.",
-        "Please travel here as soon as possible to see the unusual home of your uncle, receive the keys to the estate, and learn about the parts of his will that concern you. Once this is done, most of our legal duties regarding the inheritance will be complete.<br><br>The manor is waiting for you impatiently, Mr. Puntanelli.<br><br>Yours sincerely,<img src='img/inventory/wax-seal.png' class='usn mt-1 me-3' style='float:right;'>"
-      ]
-    },
-    {
-      "id": "letter_will",
-      "titles": [
-        "Extract from the Last Will <br>of Vittorio Puntanelli",
-        "",
-        ""
-      ],
-      "texts": [
-        "<br>I, Vittorio Puntanelli, known professionally as Vittorio Corvessani, being of sound mind and acting of my own free will, declare the following.<br>I leave my manor near Pignola, together with its grounds, furniture, and every key belonging to it, to my nephew, Dante Puntanelli. The house shall be his, with all its doors, locked rooms, cellars, and everything he may find within its walls.",
-        "My film collection, notes, occult collection, ritual tools, and all objects connected to the ceremonies of the Brotherhood of the Crimson Threshold shall become the property of the Brotherhood.<br>They shall also have control over the rest of my fortune.<br><br>Finally, I leave them something that no earthly court can record as part of an inheritance:<br><span style='margin-left:150px;'>MY SOUL.</span>",
-        "If our agreement was genuine, they will know how to claim it.<br><br>If they lied to me, Dante would be wise to burn this document and never speak their name again.<br><br><br>Vittorio Puntanelli -Corvessani-<br><img src='img/inventory/wax-seal.png' class='usn mt-1 me-3' style='float:left;'>"
-      ]
-    },
-    {
-      "id": "note_1",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>February 2</strong></div><br><br><br>I was introduced to a group of wealthy, imaginative people who like to play with dark forces.<br><br>At first, I found them entertaining. They talked about spirits and other worlds as if these things were completely normal to them, and as if they really understood them.",
-        "<br>Then they proved that they weren't just making things up. Black magic is real. If that's true, then perhaps death isn't as final as I once thought.<br><br>Before they left tonight, they gave me some Crimson Witchclaw flower seeds. They told me to plant them in the garden in spring because they'll be needed for summonings."
-      ]
-    },
-    {
-      "id": "note_2",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>February 26</strong></div><br><br><br>Today I was in Silvia's room again. I still can't escape the sadness when I think about what happened, even after all these years.<br><br>For years, I couldn't bring myself to go inside. Everything was still exactly as she had left it that summer.",
-        "<br>In the end, I had the doorway bricked up. Gregovics thought I did it because I couldn't bear to look at the room anymore.<br><br>He was partly right. But the room didn't stay empty.<br><br>Something very different is taking shape on the other side of the wall now..."
-      ]
-    },
-    {
-      "id": "note_3",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>March 28</strong></div><br><br><br>The laboratory is finished. I'm glad that the first part of my plan has become real. Where Silvia's old bedroom used to be, there are now flasks, copper pots, and books that may help me contact her.<br><br>I'd do anything to see her again and hear her voice. Anything..."
-      ]
-    },
-    {
-      "id": "note_4",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>April 10</strong></div><br><br><br>I managed to summon the spirit of a Portuguese sailor who died long ago. His name is Baltasar de Alvarenga. He was a pirate in the 1780s, until he drowned during a battle in the Mediterranean Sea. He's a strong and cruel creature, but surprisingly obedient as long as he gets clear orders.",
-        "<br>I ordered him to guard my bedroom. He won't let anyone inside.<br><br>However, he ignores anyone wearing a protection amulet. I made two protection amulets against him. I always keep one with me, and I keep the other in the house for Albert, in case he needs to clean the chimney or tidy up my room."
-      ]
-    },
-    {
-      "id": "note_5",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>May 13</strong></div><br><br><br>Silvia is back. Or rather... I thought I was bringing Silvia back.<br><br>God, I wish I hadn't succeeded!<br><br>She isn't the way I remember her. Sometimes I can still see my child in her, but there's a monster watching me through her eyes.",
-        "<br>It's as if she stayed too long in a place no human should ever return from.<br><br>She has moved into the large wardrobe in the sitting room. Under no circumstances<br>should it be opened!<br><br>As long as she's left alone, she stays quiet. If she's disturbed... she'll attack anyone with hatred! She bit me badly last time too."
-      ]
-    },
-    {
-      "id": "note_6",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>June 2</strong></div><br><br><br>I've lost the bathroom. Several spirits have moved in there, and none of them obey me. I have no power over them.<br><br>Don't look into the mirror! Something evil lives inside it. If you stare at it for too long, it will stare back at you.",
-        "<br>The bathtub has been taken over by the ghosts of three conjoined French prostitutes from the Middle Ages.<br><br>They bathe in otherworldly blood, and all three mouths whisper at the same time.<br><br>Don't stay near them for too long. They always take a part of you with them!"
-      ]
-    },
-    {
-      "id": "note_7",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>July 18</strong></div><br><br><br>Something has gone terribly wrong. I can feel it on the back of my neck.<br>Getting involved with those fanatics was a mistake. The ritual got out of control. They're asking me to do strange things I don't want to do. But I've tied myself to them now. I may regret it... in fact, I already do.",
-        "<br>That thing... I think I can feel its presence as it moves through the house. Hiding in the shadows.<br><br>Something came through. And now I fear for my life."
-      ]
-    },
-    {
-      "id": "note_8",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>June 19</strong></div><br><br><br>Since yesterday, I haven't felt safe in my own house.<br><br>Just to be safe, I hid one of the outer gate keys next to the pentagram in the courtyard. In case I ever need to leave the house quickly while something is breathing down my neck.",
-        "<br><br>I left the book with the summoning spell recipe on the bookshelf in the sitting room. The potion also needs my top hat, as an object that connects me to the summoning. Without it, the spell won't begin.<br><br>I wore that hat for so many years that it almost became a part of me. On film sets, at premieres, in better times.", "<br>Magic likes objects that people are attached to. If I have to give a part of myself to something, I'd rather give this than my soul."
-      ]
-    },
-    {
-      "id": "note_9",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>August 26</strong></div><br><br><br>It's in the cracks...<br><br>It's there in the corner of my eye when I walk down the hallway and dare to look back.<br><br>It follows me when I'm on the stairs.<br><br>It stands outside the door while I lie silently in bed, too afraid to move.",
-        "<br>I can hear it whispering horrible things from the other side.<br><br>It talks about my death..."
-      ]
-    },
-    {
-      "id": "note_10",
-      "titles": [""],
-      "texts": [
-        "<div style='float:right;'><strong>June 26</strong></div><br><br><br>Something else came through with De Alvarenga's ghost: a whole swarm of zombie horseflies. Ghost-like creatures, or at least something just as disgusting.<br><br>They settled down in the cellar, around one of the wine barrels, right next to the &quot;guest room&quot;. I keep trying to send them back with the summoning spell, but it does not work.<br>",
-        "<br><div style='text-align:center;'>And they bite.Like hell.<br>Until I bleed!</div><br><br>There is only one thing I noticed they cannot stand: smoke. As soon as they sense it, they scatter and stay away.<br>These days, whenever I go down to the cellar for wine, I always light a cigarette."
-      ]
-    },
-    {
-      "id": "book_1",
-      "bg": "book-bg-red",
-      "titles": [
-        ["<div class='text-center w-100 ms-5 text-red'>The Gospel of<br>the Crimson Threshold</dir>", "<div class='text-red'>About the Brotherhood of the Crimson Threshold</div>"],
-        ["", "<div class='text-red'>The Initiate&#39;s Oath</div>"],
-        ["", ""],
-        ["", "<div class='text-red'>About Otherworldly Bats</div>"],
-        ["", "<div class='text-red'>The Law of the Gate</div>"]
-      ],
-      "texts": [
-        [
-          "<div class='crimson-treshold-logo'></div><br><br><br><br><br><br><br><br><br><br><div style='font-size:38px;line-height:28px;text-align:center;'>&quot;The visible world is only one side of the wall.&quot;<br>&quot;Death is not a gate. Death is a lock.&quot;</div><br><div class='text-center w-100'>&quot;And we hold the key.&quot;</div>",
-          "<br><br><br>The Brotherhood of the Crimson Threshold is not a religion, because it does not ask for faith. It is not a philosophy, because thoughts alone are not enough. The Brotherhood has only one purpose: to prove that other planes exist beyond the world of the living, and that they can be opened with enough will, sacrifice, and knowledge.<br><br>Anyone who joins us must leave their old attachments behind. Outside the Brotherhood, there is no family,"
-        ],
-        [
-          "<div class='crimson-ilustration-1'></div>friend, lover, or priest who may be told our secrets. Whatever you see beyond the Threshold, you will carry with you until death.<br><br><div style='width:70%;'>In return, you may see things that other people can only dream about.<br><br></div><div style='width:70%;'>You may hear the dead. You may speak with them. You may command them.<br><br></div><div style='letter-spacing:4.43px;'>And if you look through the open gate for long enough, sooner or later something on the other side will look back at you.</div>",
-          "<div class='crimson-ilustration-2'></div><div class='book-img-ghost'></div><br><br><div style='width:90%; letter-spacing:4px;'>&quot;I carry my name among the living, but I give my secrets to the Threshold. My blood belongs to this world.<br></div><div style='width:100%;'>My word belongs to the Brotherhood.<br>And my soul belongs to whoever comes for me from the other side.&quot;<br><br></div><strong class='text-red'>About Spirits</strong><br><br><div style='width:65%;letter-spacing:4px;'>A spirit is not simply the memory of a dead person. Parts of the soul that remain after death may become tied</div><div style='letter-spacing: 2px;'>to a place, a person, an object, or a strong emotion.</div>"
-        ],
-        [
-          "<div class='crimson-ilustration-4'></div>With the right ritual, these bonds can be used to call the soul back.<br><div style='width:55%;letter-spacing:4.3px;'>Summoned spirits give off cold, and in this world they appear transparent and blue. Some keep their personality and memories, while others carry only a single emotion: hatred, fear, sorrow, or a desire for revenge.</div><div style='letter-spacing:4.3px;'>However, no one should expect the dead to think about time, love, or mercy in the same way they did when they were alive.</div>",
-          "<div class='crimson-ilustration-3'></div>A properly made &quot;protection amulet&quot; hides the living presence of its wearer from spirits.<br><br><div style='width:80%;letter-spacing:2px;'>Warning: the amulet protects you from them, but it does not make you invulnerable.</div><div style='width:80%;letter-spacing:2px;'>To summon them, you need graveyard soil, black candle wax, a piece of a personal object connected to the dead person, a raven feather, and a handful of salt.<br><br></div><strong class='text-red'>About Grave-Walking Giant Spiders</strong><br><br>The records of the Brotherhood call these creatures &quot;Brown Weavers.&quot;"
-        ],
-        [
-          "<div class='book-img-bg1'></div><div class='book-img-spider'></div><div style='width:50%;letter-spacing:4px;'>They are not simply larger versions of earthly spiders. Their bodies come from a cold, dark plane where solid webs cover the ground and no living creature has ever seen sunlight.<br><br></div>A fully grown creature can be as large as a small horse. The ends of its six legs are covered with hook-like poisonous hairs, allowing it to move across walls, ceilings, and smooth stone.<br><br>To summon them, burned black silk, bone dust, and fresh animal blood are required.",
-          "<div class='book-img-bg2'></div><div class='book-img-bet'></div><br><br><br><br><br><br><br>The book calls these two-legged, bat-like creatures with partly fox-like heads &quot;Blind Winged Ones.&quot; They come from one of the darker regions beyond the Threshold.<br><br>Their bodies are heavy and bony, with long claws on two powerful legs. In place of arms, they have huge leathery"
-        ],
-        [
-          "<div class='book-img-bg3'></div><div class='book-img-bet2'></div>wings that allow them to travel great distances in a short time. Their small eyes have poor vision, so they mainly find their way through sounds, smells, and the heartbeat of living creatures.<br><div style='letter-spacing: 4px;width:60%;'>They often wait in high places, on beams, rooftops, and dark corners of ceilings,</div>then attack their victims from above.<br>They are mainly attracted by blood, noise, and fear.<br><br>To summon one, burned bat bone, black fox fur, three drops of fresh blood, and a handful of cave soil are required.",
-          "<div class='book-img-bg4'></div><div class='book-img-bg5'></div><div class='book-img-pentagram'></div><br>Every summoning is a two way process beware! For a summoning linked to a specific individual, place an object associated with that person in the center of the pentagram. Then, you may use the potion or the incantation.<br><br><br><br><br><br><br><div style='letter-spacing:2px;'>The wise summoner does not ask:<br><span class='text-red'>&quot;Am I capable of opening the gate?&quot;</span> but rather,<br><span class='text-red'>&quot;Will I be able to close it again?&quot;</span></div>"
-        ]
-      ]
-    },
-    {
-      "id": "book_2",
-      "bg": "book-bg-blue",
-      "titles": [
-        ["<div class='text-center text-blue' style='width:120%;margin-left:30px;'>Practical Alchemy<br>And<br>Reasonably Safe Magic</div>", ""],
-        ["<div class='text-center text-blue' style='width:170%;margin-left:30px;'>Summoning Potion</div>"],
-        ["", ""],
-        ["", "<div class='text-center text-red' style='width:170%;margin-left:60px;'>Preparation:</div>"]
-      ],
-      "texts": [
-        [
-          "<br><br><br><div class='book-img-cauldron'></div><br><br><br><br><br><br><br><br><strong class='text-blue'>About Spirits</strong><br><br><div style='letter-spacing:4.43px;'>A dead soul does not like being ordered around, so it is wiser to make it believe that it is returning by its own choice.</div>",
-          "<div class='book-img-magic'></div>A properly prepared summoning potion sends a scent into the spirit world that a soul without a body can recognize even from beyond the grave.<br><br><div style='width:70%;letter-spacing:3.9px;text-align:left;'>If the mixture turns black for a few moments while boiling, that is a good sign. If it starts boiling backwards, that is less encouraging.</div><br><div style='letter-spacing:4.43px;'>The potion itself only opens a door. Which spirit steps through it is determined by the personal item used in the summoning. The item must have belonged to the person you wish to summon while they were still alive.</div>"
-        ],
-        [
-          "</div><div class='book-img-cattail'></div><br><div class='text-red' style='text-align:left;margin-left:180px;'>Ingredients:</div><br><div class='text-blue' style='text-align:center;margin-left:-20px;'>Cat Tail:</div><br><br><br><br>A small amount of fur from the end of the tail is enough. Cats are said to have nine lives and to belong to at least three worlds at the same time, which makes them excellent messengers between different planes of existence. The cat itself usually has a different opinion about this.",
-          "<div class='book-img-witchclaw'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Crimson Witchclaw:</div><br><br><br><br><br>An extremely rare woody plant with thorny flowers and crimson, spear-shaped petals. Its stem is covered with poisonous thorns.<br>Its crimson flowers are used to make paralyzing potions, creature-summoning mixtures, and spells that open gates through blood sacrifice. The thorns on its woody stem can also be used as poison."
-        ],
-        [
-          "<div class='book-img-frogbile'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Swamp Frog Bile Concentrate:</div><br><br><br><br><br><br>The liquid binds the plant, animal, and spiritual ingredients together. Half a cup is needed. It is most effective when freshly extracted, but if kept in a properly sealed bottle, it can retain its magical properties for years.<br>Regarding the smell, most alchemists give the same advice: do not breathe it in before use!",
-          "<div class='book-img-horseeye'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Eye of a Lipizzaner Horse:</div><br><br><br><br><br><br>The horse's eye is needed so the potion can &quot;see&quot; what the human eye can no longer sense.<br>No other kind of eye will work. A horse can sense a presence that a human usually notices only when it is already too late.<br>Preserved in liquid, it keeps for a long time."
-        ],
-        [
-          "<div class='book-img-swamp'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Amazonian Swamp Soil:</div><br><br><br><br><br><br>Where water, earth, decay, and life exist together, the boundaries between worlds are naturally thinner.<br><br>Half a handful is enough. Too much soil usually causes the potion to summon mud instead of a spirit.",
-          "<br><br>Bring the rat blood base to a boil and cook the listed ingredients together. Then stir the mixture until its surface becomes completely smooth. The ingredients can be added in any order for this spell. Add them one by one to the boiling base:<br><br><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Cat Tail</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Crimson Witchclaw</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Swamp Frog Bile Concentrate</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Eye of a Lipizzaner Horse</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Amazonian Swamp Soil</div>"
-        ]
-      ]
-    },
-    {
-      "id": "book_3",
-      "bg": "book-bg-gold",
-      "titles": [
-        ["", ""],
-        ["", ""],
-        ["", ""],
-        ["", ""]
-      ],
-      "texts": [
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          ""
-        ],
-        [
-          "",
-          "<div class='book-img-blood1'></div>"
-        ],
-        [
-          "<div class='book-img-blood2'></div><br><div class='text-red' style='text-align:center;margin-left:0px;font-size:70px;line-height:60px;'>Let fire consume your flesh,<br>let shadow swallow your soul,<br>let death seal away your soul.<br>You are already dead!</div>",
-          "<div class='book-img-devil'></div>"
-        ]
-      ]
-    },
-    {
-      "id": "start_text",
-      "text": [
-        "It came as a surprise. The letter was from your Italian uncle's lawyers: you have inherited his manor in southern Italy. You vaguely remember spending a few summers there as a child, before your parents moved across the ocean. Now you have left New York to satisfy your curiosity and deal with the inheritance in person.<br><br>As you travelled through the beautiful Italian countryside, the small villages, frozen in time, slowly filled you with a dreamlike calm. Tangled olive groves and rich vineyards cover the sunny hills, ancient castle ruins watch from above, and around here it sometimes feels as if wine really flows like water. But now you are here.<br><br>The old house servant let you in and greeted you as if you had never really left. The afternoon sunlight barely reaches through the heavy curtains. Inside, the house is cool, still, and strangely quiet. The dark manor surrounds you like a giant insect, pressing down on you as if it decided the moment you arrived that it would never let you leave.<br><br>“Good to see a familiar face, young master,” says Albert Gregovics. “Dark days have come to this place since your uncle passed away. It is good to have you back after all these years. Feel free to look around. I mean... of course, the manor belongs to you now. I will prepare dinner, but it is getting rather late. Allow me to return to my room. We can talk later.”<br><br>With these quietly spoken words, Gregovics disappears down the hallway.<br><br><div class='text-center text-white'>“Your story begins here...”</div>"
-      ]
-    },
-    {
-      "id": "finish_text",
-      "text": [
-        "With great relief, you step through the wrought-iron gate. You have escaped this terrible place!<br><br>At first, you keep running until you finally reach the main road. Only then do you dare to stop and look back. You made it out of that cursed place alive.<br><br>Dawn is already breaking over the hills, and in the distance you can see the same olive groves, rows of vineyards, and peaceful rooftops you saw when you arrived. But now everything feels different. Now you know the truth. There is something on the other side. You don't know exactly what was released that night. You don't know how many creatures are still inside. And most of all, you don't know if the gate truly closed. But you don't care. You just want to forget all of it!<br><br>A church bell rings in the distance...<br><br>Feeling a little safer, you turn toward the sound and start walking to the village.<br><br><div class='text-center text-white'>“Your story ends here.”</div>"
-      ]
-    },
-    {
-      "id": "photo_bedroom",
-      "titles": [""],
-      "texts": [
-        "<img src='img/inventory/photo-bedroom.png' class='usn w-100 text-center mt-4 me-3' style='float:right;transform:translateY(150px)scale(2);'>"
-      ]
-    },
-    {
-      "id": "photo_group",
-      "titles": [""],
-      "texts": [
-        "<img src='img/inventory/photo-group-portrait.png' class='usn w-100 text-center mt-4 me-3' style='float:right;transform:translateY(50px)scale(1.4);'>"
-      ]
-    }
-  ],
-  "animationtextures": {
-    "water-1": {
-      "intervalTime": 350,
-      "playingState": true
-    },
-    "fridge-top": {
-      "intervalTime": 2000,
-      "playingState": true
-    },
-    "ghost1-move": {
-      "intervalTime": 100,
-      "playingState": true
-    },
-    "twins-move": {
-      "intervalTime": 400,
-      "playingState": true
-    },
-    "fireplace-anim": {
-      "intervalTime": 120,
-      "playingState": true
-    },
-    "fireplace-anim-2": {
-      "intervalTime": 300,
-      "playingState": true
-    },
-    "movie-film-anim": {
-      "intervalTime": 500,
-      "playingState": true
-    },
-    "fly-cloud-anim": {
-      "intervalTime": 250,
-      "playingState": true
-    },
-    "magic-haze-1": {
-      "intervalTime": 550,
-      "playingState": true
-    },
-    "pentagram-fluid": {
-      "intervalTime": 320,
-      "playingState": true
-    }
-  },
-  "beingoptions": {
-    "bat-a": {
-      "type": "enemy",
-      "backMove": 0.6,
-      "backAttack": 0.5,
-      "beingDistance": 0.4,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": true,
-      "boundingBoxRatio": 0.3,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "spider-1": {
-      "type": "enemy",
-      "backMove": 1,
-      "backAttack": 0.85,
-      "beingDistance": 0.75,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.2,
-      "attackSounds": [
-        100,
-        101,
-        102
-      ],
-      "damageSounds": [
-        100,
-        101,
-        102
-      ],
-      "dieSounds": [
-        103
-      ],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "bat-bnimationpoints-demo": {
-      "type": "enemy",
-      "backMove": 0.6,
-      "backAttack": 0.5,
-      "beingDistance": 0.4,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": true,
-      "boundingBoxRatio": 0.6,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35,
-      "animationpoints": {
-        "fly_home": {
-          "0": {
-            "type": "MOVE",
-            "x_axis": true,
-            "y_axis": true,
-            "z_axis": true,
-            "x_pos": 0.5,
-            "y_pos": 0.5,
-            "z_pos": 0,
-            "next": "10",
-            "sound": "100"
-          },
-          "10": {
-            "type": "ATTACK",
-            "x_axis": true,
-            "y_axis": true,
-            "z_axis": true,
-            "x_pos": 2,
-            "y_pos": 2,
-            "z_pos": 2,
-            "next": "20",
-            "sound": "101"
-          },
-          "20": {
-            "type": "MOVE",
-            "x_axis": false,
-            "y_axis": true,
-            "z_axis": true,
-            "x_pos": 1,
-            "y_pos": 3,
-            "z_pos": 1,
-            "next": "0",
-            "sound": "102"
-          }
-        },
-        "start_point": {
-          "0": {
-            "type": "MOVE",
-            "x_axis": true,
-            "y_axis": true,
-            "z_axis": true,
-            "x_pos": 3,
-            "y_pos": 3,
-            "z_pos": 1,
-            "next": "10",
-            "sound": "103"
-          },
-          "10": {
-            "type": "ATTACK",
-            "x_axis": true,
-            "y_axis": true,
-            "z_axis": false,
-            "x_pos": 1,
-            "y_pos": 3,
-            "z_pos": 1,
-            "next": null,
-            "sound": "100"
-          }
-        }
-      }
-    },
-    "valet-a": {
-      "type": "mpc",
-      "backMove": 0.8,
-      "backAttack": 0.6,
-      "beingDistance": 0.5,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.006,
-      "attackSounds": [null,null,null],
-      "damageSounds": [null,null,null],
-      "dieSounds": [null],
-      "knifeRange": 0,
-      "knifeAim": 0,
-      "animationpoints": {
-        "go_room": {
-          "0": {
-            "type": "MOVE",
-            "x_axis": true,
-            "y_axis": false,
-            "z_axis": true,
-            "x_pos": 0.1,
-            "y_pos": 0.6,
-            "z_pos": 4.27,
-            "next": "10",
-            "sound": null
-          },
-          "10": {
-            "type": "MOVE",
-            "x_axis": true,
-            "y_axis": false,
-            "z_axis": true,
-            "x_pos": -1,
-            "y_pos": 0.6,
-            "z_pos": 4.27,
-            "next": "remove",
-            "sound": null
-          }
-        }
-      }
-    },
-    "ghost-1": {
-      "type": "enemy",
-      "backMove": 0.8,
-      "backAttack": 0.6,
-      "beingDistance": 0.5,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.6,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "ghost-2": {
-      "type": "enemy",
-      "backMove": 0.8,
-      "backAttack": 0.6,
-      "beingDistance": 0.5,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.6,
-      "attackSounds": [111,112],
-      "damageSounds": [],
-      "dieSounds": [111],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "SPIDER-KITCHEN-1": {
-      "type": "enemy",
-      "backMove": 0.45,
-      "backAttack": 0.451,
-      "beingDistance": 0.4,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.2,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 0.43,
-      "knifeAim": 0.996
-    },
-    "SPIDER-CELLAR-1": {
-      "type": "enemy",
-      "backMove": 0.8,
-      "backAttack": 0.7,
-      "beingDistance": 0.6,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.2,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "SPIDER-CELLAR-2": {
-      "type": "enemy",
-      "backMove": 1,
-      "backAttack": 0.85,
-      "beingDistance": 0.75,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.2,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "SPIDER-SECRET": {
-      "type": "enemy",
-      "backMove": 0.52,
-      "backAttack": 0.521,
-      "beingDistance": 0.3,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.3,
-      "attackSounds": [100,101,102],
-      "damageSounds": [100,101,102],
-      "dieSounds": [103],
-      "knifeRange": 0.43,
-      "knifeAim": 0.8
-    },
-    "SPIDER-MOVIE-1": {
-      "type": "enemy",
-      "backMove": 0.8,
-      "backAttack": 0.7,
-      "beingDistance": 0.6,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": false,
-      "boundingBoxRatio": 0.2,
-      "attackSounds": [ 100, 101, 102 ],
-      "damageSounds": [ 100, 101, 102 ],
-      "dieSounds": [ 103 ],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "BAT-GARDEN-CELLAR1": {
-      "type": "enemy",
-      "backMove": 0.6,
-      "backAttack": 0.5,
-      "beingDistance": 0.4,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": true,
-      "boundingBoxRatio": 0.3,
-      "attackSounds": [ 100, 101, 102 ],
-      "damageSounds": [ 100, 101, 102 ],
-      "dieSounds": [ 103 ],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    },
-    "BAT-GARDEN-CELLAR2-KEY": {
-      "type": "enemy",
-      "backMove": 0.6,
-      "backAttack": 0.5,
-      "beingDistance": 0.4,
-      "rotateOn": true,
-      "moveOn": true,
-      "moveOnY": true,
-      "boundingBoxRatio": 0.3,
-      "attackSounds": [ 100, 101, 102 ],
-      "damageSounds": [ 100, 101, 102 ],
-      "dieSounds": [ 103 ],
-      "knifeRange": 1.1,
-      "knifeAim": 0.35
-    }
-  },
-  "protectedPickupMash": [21],
-  "oneShotClickActions": [70, 88, 102, 114, 126, 144, 149],
-  "beingNotHaveHitbox": ["bush", "ghost2"]
+	"movefx": [
+		{
+			"id": 0,
+			"name": "Open-1 (fridge) x:min y:min z:max"
+		},
+		{
+			"id": 1,
+			"name": "Open-2 (doorA) PULL x:min y:min z:min"
+		},
+		{
+			"id": 2,
+			"name": "Open-3 (doorA) PUSH x:min y:max z:max"
+		},
+		{
+			"id": 3,
+			"name": "Open-4 (doorB) PULL 90 deg x:min y:max z:min"
+		},
+		{
+			"id": 4,
+			"name": "Open-5 (doorB) PUSH 90 deg x:max y:min z:min"
+		},
+		{
+			"id": 5,
+			"name": "Open-6 (floor-door) x:min y:max z:min"
+		},
+		{
+			"id": 6,
+			"name": "Open-7 (cheast-box) x:min y:min z:max"
+		},
+		{
+			"id": 7,
+			"name": "Open-9 Z (wc-board) x:max y:max z:min"
+		},
+		{
+			"id": 8,
+			"name": "Open-9 (Picture-open) x:max y:min z:min"
+		},
+		{
+			"id": 9,
+			"name": "Open-4/2 (doorB) PULL 90 deg x:max y:max z:min"
+		},
+		 {
+			"id": 22,
+			"name": "Open-9 (Secret-cabinet-up-open) x:max y:min z:min"
+		},
+		{
+			"id": 10,
+			"name": "Switch texture change"
+		},
+		{
+			"id": 11,
+			"name": "Carpet 2. texture change"
+		},
+		{
+			"id": 12,
+			"name": "pervius ON"
+		},
+		{
+			"id": 13,
+			"name": "pervius OFF"
+		},
+		{
+			"id": 14,
+			"name": "Switch texture fire"
+		},
+		{
+			"id": 15,
+			"name": "Switch shoud-dirty-cut"
+		},
+		{
+			"id": 16,
+			"name": "Film scroll anim"
+		},
+		{
+			"id": 20,
+			"name": "Radio ON/OFF",
+			"state": "off"
+		},
+		{
+			"id": 21,
+			"name": "RADIO PAUSE / RESUME",
+			"state": "off"
+		},
+		{
+			"id": 23,
+			"name": "Switch Girl picture change 1",
+			"state": "off"
+		},
+		{
+			"id": 24,
+			"name": "Switch Deep Texture",
+			"state": "off"
+		},
+		{
+			"id": 30,
+			"name": "Picture Change"
+		},
+		{
+			"id": 40,
+			"name": "Stop/Start animated texture"
+		},
+		{
+			"id": 50,
+			"name": "Player Demage"
+		},
+		{
+			"id": 60,
+			"name": "Delete Mesh of screen"
+		},
+		{
+			"id": 65,
+			"name": "Mesh visible ON"
+		},
+		{
+			"id": 66,
+			"name": "Mesh visible OFF"
+		},
+		{
+			"id": 67,
+			"name": "Add cigarette to heand"
+		},
+		{
+			"id": 68,
+			"name": "Teleport to the cell"
+		},
+		{
+			"id": 80,
+			"name": "The game has been played!"
+		},
+		{
+			"id": 100,
+			"name": "Pick up the lamp"
+		},
+		{
+			"id": 101,
+			"name": "Pick up the knife"
+		},
+		{
+			"id": 102,
+			"name": "Pick up the cigarette"
+		}
+	],
+	"lightfx": [
+		{
+			"id": 0,
+			"name": "Random color 0ms",
+			"time": 100
+		},
+		{
+			"id": 1,
+			"name": "Turn OFF / ON"
+		},
+		{
+			"id": 2,
+			"name": "Turn ON"
+		},
+		{
+			"id": 3,
+			"name": "Turn OFF"
+		},
+		{
+			"id": 4,
+			"name": "RANDOM RED COLOR"
+		},
+		{
+			"id": 10,
+			"name": "RED 1. (255, 0, 0)"
+		},
+		{
+			"id": 15,
+			"name": "GREEN 1. (0, 255, 0)"
+		},
+		{
+			"id": 20,
+			"name": "BLUE 1. (0, 0, 255)"
+		}
+	],
+	"beingfx": [
+		{
+			"id": 0,
+			"name": "Active Being OFF / ON"
+		},
+		{
+			"id": 1,
+			"name": "Active Being ON"
+		},
+		{
+			"id": 2,
+			"name": "Active Being OFF"
+		},
+		{
+			"id": 10,
+			"name": "AUTO: TALISMAN GHOST ON / OFF"
+		},
+		{
+			"id": 11,
+			"name": "AUTO: FLY-CLOUDS"
+		}
+	],
+	"sounds": [
+		{
+			"id": 2,
+			"name": "open1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 3,
+			"name": "open2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 4,
+			"name": "open3",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 5,
+			"name": "open4",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 6,
+			"name": "close1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 7,
+			"name": "close2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 8,
+			"name": "switch1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 9,
+			"name": "switch2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 10,
+			"name": "clock1",
+			"volume": 1,
+			"loop": true,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 11,
+			"name": "clock-bell",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 12,
+			"name": "creak1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 13,
+			"name": "pickup1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 14,
+			"name": "pickup2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 15,
+			"name": "fire1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 16,
+			"name": "scare1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 17,
+			"name": "scare2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 18,
+			"name": "scare3",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 19,
+			"name": "scare4",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 20,
+			"name": "scare5",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 21,
+			"name": "magic1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 22,
+			"name": "magic2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 23,
+			"name": "ripping1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 24,
+			"name": "ripping2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 25,
+			"name": "radio",
+			"volume": 1,
+			"loop": true,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 26,
+			"name": "sizzle",
+			"volume": 0.5,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 27,
+			"name": "water1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 28,
+			"name": "maschine-noise1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 29,
+			"name": "fly-clouds1",
+			"volume": 1,
+			"loop": true,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 30,
+			"name": "fly-clouds2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 31,
+			"name": "broken1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 32,
+			"name": "spade1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 33,
+			"name": "cooking1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 34,
+			"name": "oilcan1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 35,
+			"name": "scare6",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 36,
+			"name": "sushi1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 37,
+			"name": "water2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 100,
+			"name": "bet-attack1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 101,
+			"name": "bet-attack2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 102,
+			"name": "bet-attack3",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 103,
+			"name": "bet-die1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 104,
+			"name": "cat1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 106,
+			"name": "bath-demon-wash",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 107,
+			"name": "talisman-ghost-getout",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 108,
+			"name": "cut1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 110,
+			"name": "ghost2-laughter",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 111,
+			"name": "ghost2-sream1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 112,
+			"name": "ghost2-sream2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 115,
+			"name": "bet-damage1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 116,
+			"name": "bet-damage2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 117,
+			"name": "bet-damage3",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 120,
+			"name": "spider-attack1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 121,
+			"name": "spider-attack2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 122,
+			"name": "spider-attack3",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 123,
+			"name": "spider-damage1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 124,
+			"name": "spider-damage2",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 125,
+			"name": "spider-damage3",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 126,
+			"name": "spider-die1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 200,
+			"name": "player-damage1",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 201,
+			"name": "player-damage2",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 202,
+			"name": "player-damage3",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 203,
+			"name": "player-scare1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		},
+		{
+			"id": 204,
+			"name": "player-cough1",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 205,
+			"name": "player-eat1",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 206,
+			"name": "player-eat2",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 207,
+			"name": "player-drink1",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 210,
+			"name": "knife1",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 211,
+			"name": "knife2",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 300,
+			"name": "click1",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 301,
+			"name": "click2",
+			"volume": 1,
+			"loop": false
+		},
+		{
+			"id": 400,
+			"name": "game-music",
+			"volume": 0.7,
+			"loop": true
+		},
+		{
+			"id": 401,
+			"name": "menu-music",
+			"volume": 0.2,
+			"loop": true
+		},
+		{
+			"id": 403,
+			"name": "end-music",
+			"volume": 1,
+			"loop": true
+		},
+		{
+			"id": 1000,
+			"name": "die1",
+			"volume": 1,
+			"loop": false,
+			"setRefDistance": 1,
+			"setMaxDistance": 2,
+			"setRolloffFactor": 3
+		}
+	],
+	"autoplaysounds": {
+		"clock-1": {
+			"soundid": 10,
+			"loop": true,
+			"volume": 0.7,
+			"setRefDistance": 0.5,
+			"setMaxDistance": 3,
+			"setRolloffFactor": 1
+		},
+		"fly-clouds-1": {
+			"soundid": 29,
+			"loop": true,
+			"volume": 0.3,
+			"setRefDistance": 0.5,
+			"setMaxDistance": 1.4,
+			"setRolloffFactor": 1
+		}
+	},
+	"actionmessages": [
+		{
+			"object_id": 17,
+			"action_id": 114,
+			"message": "I get the joke! But starting a fire with a screwdriver might be a bit tricky! Haha!"
+		},
+		{
+			"object_id": 3,
+			"action_id": 1,
+			"message": "Your idiote! The table dont use on the fridge! : )"
+		},
+		{
+			"object_id": 25,
+			"action_id": 121,
+			"message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
+		},
+		{
+			"object_id": 41,
+			"action_id": 121,
+			"message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
+		},
+		{
+			"object_id": 43,
+			"action_id": 121,
+			"message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
+		},
+		{
+			"object_id": 45,
+			"action_id": 121,
+			"message": "I can't use it yet. I need the potion to be boiling first. I need to light the stove."
+		}
+	],
+	"textdata": [
+		{
+			"id": "letter_inheritance",
+			"titles": [
+				"Dear Mr. Dante Puntanelli,",
+				""
+			],
+			"texts": [
+				"<br><br>It is our sad duty to inform you that your uncle, Mr. Vittorio Puntanelli - a director known in the film world as Vittorio Corvessani - has passed away.<br><br>As a well-known Italian B-movie horror director, he made a small fortune and built up his estate.",
+				"From this estate, he has left you his country house near Pignola. He loved spending time in this house, and it was also the place of his tragic and shocking death.<br><br>Until you take possession of your inheritance, Albert Gregovics, the elderly caretaker, whom you may remember from your childhood, will look after the house.",
+				"Please travel here as soon as possible to see the unusual home of your uncle, receive the keys to the estate, and learn about the parts of his will that concern you. Once this is done, most of our legal duties regarding the inheritance will be complete.<br><br>The manor is waiting for you impatiently, Mr. Puntanelli.<br><br>Yours sincerely,<img src='img/inventory/wax-seal.png' class='usn mt-1 me-3' style='float:right;'>"
+			]
+		},
+		{
+			"id": "letter_will",
+			"titles": [
+				"Extract from the Last Will <br>of Vittorio Puntanelli",
+				"",
+				""
+			],
+			"texts": [
+				"<br>I, Vittorio Puntanelli, known professionally as Vittorio Corvessani, being of sound mind and acting of my own free will, declare the following.<br>I leave my manor near Pignola, together with its grounds, furniture, and every key belonging to it, to my nephew, Dante Puntanelli. The house shall be his, with all its doors, locked rooms, cellars, and everything he may find within its walls.",
+				"My film collection, notes, occult collection, ritual tools, and all objects connected to the ceremonies of the Brotherhood of the Crimson Threshold shall become the property of the Brotherhood.<br>They shall also have control over the rest of my fortune.<br><br>Finally, I leave them something that no earthly court can record as part of an inheritance:<br><span style='margin-left:150px;'>MY SOUL.</span>",
+				"If our agreement was genuine, they will know how to claim it.<br><br>If they lied to me, Dante would be wise to burn this document and never speak their name again.<br><br><br>Vittorio Puntanelli -Corvessani-<br><img src='img/inventory/wax-seal.png' class='usn mt-1 me-3' style='float:left;'>"
+			]
+		},
+		{
+			"id": "note_1",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>February 2</strong></div><br><br><br>I was introduced to a group of wealthy, imaginative people who like to play with dark forces.<br><br>At first, I found them entertaining. They talked about spirits and other worlds as if these things were completely normal to them, and as if they really understood them.",
+				"<br>Then they proved that they weren't just making things up. Black magic is real. If that's true, then perhaps death isn't as final as I once thought.<br><br>Before they left tonight, they gave me some Crimson Witchclaw flower seeds. They told me to plant them in the garden in spring because they'll be needed for summonings."
+			]
+		},
+		{
+			"id": "note_2",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>February 26</strong></div><br><br><br>Today I was in Silvia's room again. I still can't escape the sadness when I think about what happened, even after all these years.<br><br>For years, I couldn't bring myself to go inside. Everything was still exactly as she had left it that summer.",
+				"<br>In the end, I had the doorway bricked up. Gregovics thought I did it because I couldn't bear to look at the room anymore.<br><br>He was partly right. But the room didn't stay empty.<br><br>Something very different is taking shape on the other side of the wall now..."
+			]
+		},
+		{
+			"id": "note_3",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>March 28</strong></div><br><br><br>The laboratory is finished. I'm glad that the first part of my plan has become real. Where Silvia's old bedroom used to be, there are now flasks, copper pots, and books that may help me contact her.<br><br>I'd do anything to see her again and hear her voice. Anything..."
+			]
+		},
+		{
+			"id": "note_4",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>April 10</strong></div><br><br><br>I managed to summon the spirit of a Portuguese sailor who died long ago. His name is Baltasar de Alvarenga. He was a pirate in the 1780s, until he drowned during a battle in the Mediterranean Sea. He's a strong and cruel creature, but surprisingly obedient as long as he gets clear orders.",
+				"<br>I ordered him to guard my bedroom. He won't let anyone inside.<br><br>However, he ignores anyone wearing a protection amulet. I made two protection amulets against him. I always keep one with me, and I keep the other in the house for Albert, in case he needs to clean the chimney or tidy up my room."
+			]
+		},
+		{
+			"id": "note_5",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>May 13</strong></div><br><br><br>Silvia is back. Or rather... I thought I was bringing Silvia back.<br><br>God, I wish I hadn't succeeded!<br><br>She isn't the way I remember her. Sometimes I can still see my child in her, but there's a monster watching me through her eyes.",
+				"<br>It's as if she stayed too long in a place no human should ever return from.<br><br>She has moved into the large wardrobe in the sitting room. Under no circumstances<br>should it be opened!<br><br>As long as she's left alone, she stays quiet. If she's disturbed... she'll attack anyone with hatred! She bit me badly last time too."
+			]
+		},
+		{
+			"id": "note_6",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>June 2</strong></div><br><br><br>I've lost the bathroom. Several spirits have moved in there, and none of them obey me. I have no power over them.<br><br>Don't look into the mirror! Something evil lives inside it. If you stare at it for too long, it will stare back at you.",
+				"<br>The bathtub has been taken over by the ghosts of three conjoined French prostitutes from the Middle Ages.<br><br>They bathe in otherworldly blood, and all three mouths whisper at the same time.<br><br>Don't stay near them for too long. They always take a part of you with them!"
+			]
+		},
+		{
+			"id": "note_7",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>July 18</strong></div><br><br><br>Something has gone terribly wrong. I can feel it on the back of my neck.<br>Getting involved with those fanatics was a mistake. The ritual got out of control. They're asking me to do strange things I don't want to do. But I've tied myself to them now. I may regret it... in fact, I already do.",
+				"<br>That thing... I think I can feel its presence as it moves through the house. Hiding in the shadows.<br><br>Something came through. And now I fear for my life."
+			]
+		},
+		{
+			"id": "note_8",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>June 19</strong></div><br><br><br>Since yesterday, I haven't felt safe in my own house.<br><br>Just to be safe, I hid one of the outer gate keys next to the pentagram in the courtyard. In case I ever need to leave the house quickly while something is breathing down my neck.",
+				"<br><br>I left the book with the summoning spell recipe on the bookshelf in the sitting room. The potion also needs my top hat, as an object that connects me to the summoning. Without it, the spell won't begin.<br><br>I wore that hat for so many years that it almost became a part of me. On film sets, at premieres, in better times.", "<br>Magic likes objects that people are attached to. If I have to give a part of myself to something, I'd rather give this than my soul."
+			]
+		},
+		{
+			"id": "note_9",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>August 26</strong></div><br><br><br>It's in the cracks...<br><br>It's there in the corner of my eye when I walk down the hallway and dare to look back.<br><br>It follows me when I'm on the stairs.<br><br>It stands outside the door while I lie silently in bed, too afraid to move.",
+				"<br>I can hear it whispering horrible things from the other side.<br><br>It talks about my death..."
+			]
+		},
+		{
+			"id": "note_10",
+			"titles": [""],
+			"texts": [
+				"<div style='float:right;'><strong>June 26</strong></div><br><br><br>Something else came through with De Alvarenga's ghost: a whole swarm of zombie horseflies. Ghost-like creatures, or at least something just as disgusting.<br><br>They settled down in the cellar, around one of the wine barrels, right next to the &quot;guest room&quot;. I keep trying to send them back with the summoning spell, but it does not work.<br>",
+				"<br><div style='text-align:center;'>And they bite.Like hell.<br>Until I bleed!</div><br><br>There is only one thing I noticed they cannot stand: smoke. As soon as they sense it, they scatter and stay away.<br>These days, whenever I go down to the cellar for wine, I always light a cigarette."
+			]
+		},
+		{
+			"id": "book_1",
+			"bg": "book-bg-red",
+			"titles": [
+				["<div class='text-center w-100 ms-5 text-red'>The Gospel of<br>the Crimson Threshold</dir>", "<div class='text-red'>About the Brotherhood of the Crimson Threshold</div>"],
+				["", "<div class='text-red'>The Initiate&#39;s Oath</div>"],
+				["", ""],
+				["", "<div class='text-red'>About Otherworldly Bats</div>"],
+				["", "<div class='text-red'>The Law of the Gate</div>"]
+			],
+			"texts": [
+				[
+					"<div class='crimson-treshold-logo'></div><br><br><br><br><br><br><br><br><br><br><div style='font-size:38px;line-height:28px;text-align:center;'>&quot;The visible world is only one side of the wall.&quot;<br>&quot;Death is not a gate. Death is a lock.&quot;</div><br><div class='text-center w-100'>&quot;And we hold the key.&quot;</div>",
+					"<br><br><br>The Brotherhood of the Crimson Threshold is not a religion, because it does not ask for faith. It is not a philosophy, because thoughts alone are not enough. The Brotherhood has only one purpose: to prove that other planes exist beyond the world of the living, and that they can be opened with enough will, sacrifice, and knowledge.<br><br>Anyone who joins us must leave their old attachments behind. Outside the Brotherhood, there is no family,"
+				],
+				[
+					"<div class='crimson-ilustration-1'></div>friend, lover, or priest who may be told our secrets. Whatever you see beyond the Threshold, you will carry with you until death.<br><br><div style='width:70%;'>In return, you may see things that other people can only dream about.<br><br></div><div style='width:70%;'>You may hear the dead. You may speak with them. You may command them.<br><br></div><div style='letter-spacing:4.43px;'>And if you look through the open gate for long enough, sooner or later something on the other side will look back at you.</div>",
+					"<div class='crimson-ilustration-2'></div><div class='book-img-ghost'></div><br><br><div style='width:90%; letter-spacing:4px;'>&quot;I carry my name among the living, but I give my secrets to the Threshold. My blood belongs to this world.<br></div><div style='width:100%;'>My word belongs to the Brotherhood.<br>And my soul belongs to whoever comes for me from the other side.&quot;<br><br></div><strong class='text-red'>About Spirits</strong><br><br><div style='width:65%;letter-spacing:4px;'>A spirit is not simply the memory of a dead person. Parts of the soul that remain after death may become tied</div><div style='letter-spacing: 2px;'>to a place, a person, an object, or a strong emotion.</div>"
+				],
+				[
+					"<div class='crimson-ilustration-4'></div>With the right ritual, these bonds can be used to call the soul back.<br><div style='width:55%;letter-spacing:4.3px;'>Summoned spirits give off cold, and in this world they appear transparent and blue. Some keep their personality and memories, while others carry only a single emotion: hatred, fear, sorrow, or a desire for revenge.</div><div style='letter-spacing:4.3px;'>However, no one should expect the dead to think about time, love, or mercy in the same way they did when they were alive.</div>",
+					"<div class='crimson-ilustration-3'></div>A properly made &quot;protection amulet&quot; hides the living presence of its wearer from spirits.<br><br><div style='width:80%;letter-spacing:2px;'>Warning: the amulet protects you from them, but it does not make you invulnerable.</div><div style='width:80%;letter-spacing:2px;'>To summon them, you need graveyard soil, black candle wax, a piece of a personal object connected to the dead person, a raven feather, and a handful of salt.<br><br></div><strong class='text-red'>About Grave-Walking Giant Spiders</strong><br><br>The records of the Brotherhood call these creatures &quot;Brown Weavers.&quot;"
+				],
+				[
+					"<div class='book-img-bg1'></div><div class='book-img-spider'></div><div style='width:50%;letter-spacing:4px;'>They are not simply larger versions of earthly spiders. Their bodies come from a cold, dark plane where solid webs cover the ground and no living creature has ever seen sunlight.<br><br></div>A fully grown creature can be as large as a small horse. The ends of its six legs are covered with hook-like poisonous hairs, allowing it to move across walls, ceilings, and smooth stone.<br><br>To summon them, burned black silk, bone dust, and fresh animal blood are required.",
+					"<div class='book-img-bg2'></div><div class='book-img-bet'></div><br><br><br><br><br><br><br>The book calls these two-legged, bat-like creatures with partly fox-like heads &quot;Blind Winged Ones.&quot; They come from one of the darker regions beyond the Threshold.<br><br>Their bodies are heavy and bony, with long claws on two powerful legs. In place of arms, they have huge leathery"
+				],
+				[
+					"<div class='book-img-bg3'></div><div class='book-img-bet2'></div>wings that allow them to travel great distances in a short time. Their small eyes have poor vision, so they mainly find their way through sounds, smells, and the heartbeat of living creatures.<br><div style='letter-spacing: 4px;width:60%;'>They often wait in high places, on beams, rooftops, and dark corners of ceilings,</div>then attack their victims from above.<br>They are mainly attracted by blood, noise, and fear.<br><br>To summon one, burned bat bone, black fox fur, three drops of fresh blood, and a handful of cave soil are required.",
+					"<div class='book-img-bg4'></div><div class='book-img-bg5'></div><div class='book-img-pentagram'></div><br>Every summoning is a two way process beware! For a summoning linked to a specific individual, place an object associated with that person in the center of the pentagram. Then, you may use the potion or the incantation.<br><br><br><br><br><br><br><div style='letter-spacing:2px;'>The wise summoner does not ask:<br><span class='text-red'>&quot;Am I capable of opening the gate?&quot;</span> but rather,<br><span class='text-red'>&quot;Will I be able to close it again?&quot;</span></div>"
+				]
+			]
+		},
+		{
+			"id": "book_2",
+			"bg": "book-bg-blue",
+			"titles": [
+				["<div class='text-center text-blue' style='width:120%;margin-left:30px;'>Practical Alchemy<br>And<br>Reasonably Safe Magic</div>", ""],
+				["<div class='text-center text-blue' style='width:170%;margin-left:30px;'>Summoning Potion</div>"],
+				["", ""],
+				["", "<div class='text-center text-red' style='width:170%;margin-left:60px;'>Preparation:</div>"]
+			],
+			"texts": [
+				[
+					"<br><br><br><div class='book-img-cauldron'></div><br><br><br><br><br><br><br><br><strong class='text-blue'>About Spirits</strong><br><br><div style='letter-spacing:4.43px;'>A dead soul does not like being ordered around, so it is wiser to make it believe that it is returning by its own choice.</div>",
+					"<div class='book-img-magic'></div>A properly prepared summoning potion sends a scent into the spirit world that a soul without a body can recognize even from beyond the grave.<br><br><div style='width:70%;letter-spacing:3.9px;text-align:left;'>If the mixture turns black for a few moments while boiling, that is a good sign. If it starts boiling backwards, that is less encouraging.</div><br><div style='letter-spacing:4.43px;'>The potion itself only opens a door. Which spirit steps through it is determined by the personal item used in the summoning. The item must have belonged to the person you wish to summon while they were still alive.</div>"
+				],
+				[
+					"</div><div class='book-img-cattail'></div><br><div class='text-red' style='text-align:left;margin-left:180px;'>Ingredients:</div><br><div class='text-blue' style='text-align:center;margin-left:-20px;'>Cat Tail:</div><br><br><br><br>A small amount of fur from the end of the tail is enough. Cats are said to have nine lives and to belong to at least three worlds at the same time, which makes them excellent messengers between different planes of existence. The cat itself usually has a different opinion about this.",
+					"<div class='book-img-witchclaw'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Crimson Witchclaw:</div><br><br><br><br><br>An extremely rare woody plant with thorny flowers and crimson, spear-shaped petals. Its stem is covered with poisonous thorns.<br>Its crimson flowers are used to make paralyzing potions, creature-summoning mixtures, and spells that open gates through blood sacrifice. The thorns on its woody stem can also be used as poison."
+				],
+				[
+					"<div class='book-img-frogbile'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Swamp Frog Bile Concentrate:</div><br><br><br><br><br><br>The liquid binds the plant, animal, and spiritual ingredients together. Half a cup is needed. It is most effective when freshly extracted, but if kept in a properly sealed bottle, it can retain its magical properties for years.<br>Regarding the smell, most alchemists give the same advice: do not breathe it in before use!",
+					"<div class='book-img-horseeye'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Eye of a Lipizzaner Horse:</div><br><br><br><br><br><br>The horse's eye is needed so the potion can &quot;see&quot; what the human eye can no longer sense.<br>No other kind of eye will work. A horse can sense a presence that a human usually notices only when it is already too late.<br>Preserved in liquid, it keeps for a long time."
+				],
+				[
+					"<div class='book-img-swamp'></div><div class='text-blue' style='text-align:center;margin-left:-20px;'>Amazonian Swamp Soil:</div><br><br><br><br><br><br>Where water, earth, decay, and life exist together, the boundaries between worlds are naturally thinner.<br><br>Half a handful is enough. Too much soil usually causes the potion to summon mud instead of a spirit.",
+					"<br><br>Bring the rat blood base to a boil and cook the listed ingredients together. Then stir the mixture until its surface becomes completely smooth. The ingredients can be added in any order for this spell. Add them one by one to the boiling base:<br><br><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Cat Tail</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Crimson Witchclaw</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Swamp Frog Bile Concentrate</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Eye of a Lipizzaner Horse</div><div class='text-blue' style='text-align:center;margin-left:-40px;'> - Amazonian Swamp Soil</div>"
+				]
+			]
+		},
+		{
+			"id": "book_3",
+			"bg": "book-bg-gold",
+			"titles": [
+				["", ""],
+				["", ""],
+				["", ""],
+				["", ""]
+			],
+			"texts": [
+				[
+					"",
+					""
+				],
+				[
+					"",
+					""
+				],
+				[
+					"",
+					"<div class='book-img-blood1'></div>"
+				],
+				[
+					"<div class='book-img-blood2'></div><br><div class='text-red' style='text-align:center;margin-left:0px;font-size:70px;line-height:60px;'>Let fire consume your flesh,<br>let shadow swallow your soul,<br>let death seal away your soul.<br>You are already dead!</div>",
+					"<div class='book-img-devil'></div>"
+				]
+			]
+		},
+		{
+			"id": "start_text",
+			"text": [
+				"It came as a surprise. The letter was from your Italian uncle's lawyers: you have inherited his manor in southern Italy. You vaguely remember spending a few summers there as a child, before your parents moved across the ocean. Now you have left New York to satisfy your curiosity and deal with the inheritance in person.<br><br>As you travelled through the beautiful Italian countryside, the small villages, frozen in time, slowly filled you with a dreamlike calm. Tangled olive groves and rich vineyards cover the sunny hills, ancient castle ruins watch from above, and around here it sometimes feels as if wine really flows like water. But now you are here.<br><br>The old house servant let you in and greeted you as if you had never really left. The afternoon sunlight barely reaches through the heavy curtains. Inside, the house is cool, still, and strangely quiet. The dark manor surrounds you like a giant insect, pressing down on you as if it decided the moment you arrived that it would never let you leave.<br><br>“Good to see a familiar face, young master,” says Albert Gregovics. “Dark days have come to this place since your uncle passed away. It is good to have you back after all these years. Feel free to look around. I mean... of course, the manor belongs to you now. I will prepare dinner, but it is getting rather late. Allow me to return to my room. We can talk later.”<br><br>With these quietly spoken words, Gregovics disappears down the hallway.<br><br><div class='text-center text-white'>“Your story begins here...”</div>"
+			]
+		},
+		{
+			"id": "finish_text",
+			"text": [
+				"With great relief, you step through the wrought-iron gate. You have escaped this terrible place!<br><br>At first, you keep running until you finally reach the main road. Only then do you dare to stop and look back. You made it out of that cursed place alive.<br><br>Dawn is already breaking over the hills, and in the distance you can see the same olive groves, rows of vineyards, and peaceful rooftops you saw when you arrived. But now everything feels different. Now you know the truth. There is something on the other side. You don't know exactly what was released that night. You don't know how many creatures are still inside. And most of all, you don't know if the gate truly closed. But you don't care. You just want to forget all of it!<br><br>A church bell rings in the distance...<br><br>Feeling a little safer, you turn toward the sound and start walking to the village.<br><br><div class='text-center text-white'>“Your story ends here.”</div>"
+			]
+		},
+		{
+			"id": "photo_bedroom",
+			"titles": [""],
+			"texts": [
+				"<img src='img/inventory/photo-bedroom.png' class='usn w-100 text-center mt-4 me-3' style='float:right;transform:translateY(150px)scale(2);'>"
+			]
+		},
+		{
+			"id": "photo_group",
+			"titles": [""],
+			"texts": [
+				"<img src='img/inventory/photo-group-portrait.png' class='usn w-100 text-center mt-4 me-3' style='float:right;transform:translateY(50px)scale(1.4);'>"
+			]
+		}
+	],
+	"animationtextures": {
+		"water-1": {
+			"intervalTime": 350,
+			"playingState": true
+		},
+		"fridge-top": {
+			"intervalTime": 2000,
+			"playingState": true
+		},
+		"ghost1-move": {
+			"intervalTime": 100,
+			"playingState": true
+		},
+		"twins-move": {
+			"intervalTime": 400,
+			"playingState": true
+		},
+		"fireplace-anim": {
+			"intervalTime": 120,
+			"playingState": true
+		},
+		"fireplace-anim-2": {
+			"intervalTime": 300,
+			"playingState": true
+		},
+		"movie-film-anim": {
+			"intervalTime": 500,
+			"playingState": true
+		},
+		"fly-cloud-anim": {
+			"intervalTime": 250,
+			"playingState": true
+		},
+		"magic-haze-1": {
+			"intervalTime": 550,
+			"playingState": true
+		},
+		"pentagram-fluid": {
+			"intervalTime": 320,
+			"playingState": true
+		}
+	},
+	"beingoptions": {
+		"bat-a": {
+			"type": "enemy",
+			"backMove": 0.6,
+			"backAttack": 0.5,
+			"beingDistance": 0.4,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": true,
+			"boundingBoxRatio": 0.3,
+			"attackSounds": [100,101,102],
+			"damageSounds": [115,116,117],
+			"dieSounds": [103],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"spider-1": {
+			"type": "enemy",
+			"backMove": 1,
+			"backAttack": 0.85,
+			"beingDistance": 0.75,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.2,
+			"attackSounds": [120,121,122],
+			"damageSounds": [123,124,125],
+			"dieSounds": [126],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"bat-bnimationpoints-demo": {
+			"type": "enemy",
+			"backMove": 0.6,
+			"backAttack": 0.5,
+			"beingDistance": 0.4,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": true,
+			"boundingBoxRatio": 0.6,
+			"attackSounds": [100,101,102],
+			"damageSounds": [115,116,117],
+			"dieSounds": [103],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35,
+			"animationpoints": {
+				"fly_home": {
+					"0": {
+						"type": "MOVE",
+						"x_axis": true,
+						"y_axis": true,
+						"z_axis": true,
+						"x_pos": 0.5,
+						"y_pos": 0.5,
+						"z_pos": 0,
+						"next": "10",
+						"sound": "100"
+					},
+					"10": {
+						"type": "ATTACK",
+						"x_axis": true,
+						"y_axis": true,
+						"z_axis": true,
+						"x_pos": 2,
+						"y_pos": 2,
+						"z_pos": 2,
+						"next": "20",
+						"sound": "101"
+					},
+					"20": {
+						"type": "MOVE",
+						"x_axis": false,
+						"y_axis": true,
+						"z_axis": true,
+						"x_pos": 1,
+						"y_pos": 3,
+						"z_pos": 1,
+						"next": "0",
+						"sound": "102"
+					}
+				},
+				"start_point": {
+					"0": {
+						"type": "MOVE",
+						"x_axis": true,
+						"y_axis": true,
+						"z_axis": true,
+						"x_pos": 3,
+						"y_pos": 3,
+						"z_pos": 1,
+						"next": "10",
+						"sound": "103"
+					},
+					"10": {
+						"type": "ATTACK",
+						"x_axis": true,
+						"y_axis": true,
+						"z_axis": false,
+						"x_pos": 1,
+						"y_pos": 3,
+						"z_pos": 1,
+						"next": null,
+						"sound": "100"
+					}
+				}
+			}
+		},
+		"valet-a": {
+			"type": "mpc",
+			"backMove": 0.8,
+			"backAttack": 0.6,
+			"beingDistance": 0.5,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.006,
+			"attackSounds": [null,null,null],
+			"damageSounds": [null,null,null],
+			"dieSounds": [null],
+			"knifeRange": 0,
+			"knifeAim": 0,
+			"animationpoints": {
+				"go_room": {
+					"0": {
+						"type": "MOVE",
+						"x_axis": true,
+						"y_axis": false,
+						"z_axis": true,
+						"x_pos": 0.1,
+						"y_pos": 0.6,
+						"z_pos": 4.27,
+						"next": "10",
+						"sound": null
+					},
+					"10": {
+						"type": "MOVE",
+						"x_axis": true,
+						"y_axis": false,
+						"z_axis": true,
+						"x_pos": -1,
+						"y_pos": 0.6,
+						"z_pos": 4.27,
+						"next": "remove",
+						"sound": null
+					}
+				}
+			}
+		},
+		"ghost-1": {
+			"type": "enemy",
+			"backMove": 0.8,
+			"backAttack": 0.6,
+			"beingDistance": 0.5,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.6,
+			"attackSounds": [100,101,102],
+			"damageSounds": [100,101,102],
+			"dieSounds": [103],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"ghost-2": {
+			"type": "enemy",
+			"backMove": 0.8,
+			"backAttack": 0.6,
+			"beingDistance": 0.5,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.6,
+			"attackSounds": [111,112],
+			"damageSounds": [],
+			"dieSounds": [111],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"SPIDER-KITCHEN-1": {
+			"type": "enemy",
+			"backMove": 0.45,
+			"backAttack": 0.451,
+			"beingDistance": 0.4,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.2,
+			"attackSounds": [120,121,122],
+			"damageSounds": [123,124,125],
+			"dieSounds": [126],
+			"knifeRange": 0.43,
+			"knifeAim": 0.5
+		},
+		"SPIDER-CELLAR-1": {
+			"type": "enemy",
+			"backMove": 0.8,
+			"backAttack": 0.7,
+			"beingDistance": 0.6,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.2,
+		 "attackSounds": [120,121,122],
+		"damageSounds": [123,124,125],
+		"dieSounds": [126],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"SPIDER-CELLAR-2": {
+			"type": "enemy",
+			"backMove": 1,
+			"backAttack": 0.85,
+			"beingDistance": 0.75,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.2,
+			"attackSounds": [100,101,102],
+			"damageSounds": [100,101,102],
+			"dieSounds": [103],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"SPIDER-SECRET": {
+			"type": "enemy",
+			"backMove": 0.52,
+			"backAttack": 0.521,
+			"beingDistance": 0.3,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.3,
+		 "attackSounds": [120,121,122],
+		"damageSounds": [123,124,125],
+		"dieSounds": [
+			126
+		],
+			"knifeRange": 0.43,
+			"knifeAim": 0.8
+		},
+		"SPIDER-VALET-ROOM": {
+			"type": "enemy",
+			"backMove": 1.0,
+			"backAttack": 0.9,
+			"beingDistance": 0.85,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.2,
+			"attackSounds": [120,121,122],
+			"damageSounds": [123,124,125],
+			"dieSounds": [126],
+			"knifeRange": 0.9,
+			"knifeAim": 0.35
+		},
+		"SPIDER-MOVIE-1": {
+			"type": "enemy",
+			"backMove": 0.8,
+			"backAttack": 0.7,
+			"beingDistance": 0.6,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": false,
+			"boundingBoxRatio": 0.2,
+		 	"attackSounds": [120,121,122],
+			"damageSounds": [123,124,125],
+			"dieSounds": [126],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"BAT-GARDEN-CELLAR1": {
+			"type": "enemy",
+			"backMove": 0.6,
+			"backAttack": 0.5,
+			"beingDistance": 0.4,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": true,
+			"boundingBoxRatio": 0.3,
+			"attackSounds": [100,101,102],
+			"damageSounds": [115,116,117],
+			"dieSounds": [103],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		},
+		"BAT-GARDEN-CELLAR2-KEY": {
+			"type": "enemy",
+			"backMove": 0.6,
+			"backAttack": 0.5,
+			"beingDistance": 0.4,
+			"rotateOn": true,
+			"moveOn": true,
+			"moveOnY": true,
+			"boundingBoxRatio": 0.3,
+			"attackSounds": [100,101,102],
+			"damageSounds": [115,116,117],
+			"dieSounds": [103],
+			"knifeRange": 1.1,
+			"knifeAim": 0.35
+		}
+	},
+	"protectedPickupMash": [21],
+	"oneShotClickActions": [70, 88, 102, 114, 126, 144, 149],
+	"beingNotHaveHitbox": ["bush", "ghost2"]
 }

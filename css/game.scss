@@ -1783,12 +1783,42 @@ $book-text-line-height: 0.9em;
 }
 
 #menu-options {
-  min-width: 450px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 0;
-  text-align: center;
+  .menu-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+
+    & + label {
+      cursor: url('../img/cursors/cursor-use-on.png') 5 5, auto !important;
+      cursor: pointer;
+
+      svg {
+        width: 24px;
+        height: 24px;
+        vertical-align: middle;
+      }
+
+      rect,
+      circle {
+        stroke-width: 4;
+      }
+    }
+
+    &:checked + label .menu-checkbox-path {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  .menu-checkbox-path {
+    stroke: $primary-dark;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    transition: 0.5s stroke-dashoffset;
+    opacity: 0;
+  }
 }
 
 #menu-information {
@@ -1801,6 +1831,7 @@ $book-text-line-height: 0.9em;
   display: block;
   position: relative;
   width: 100%;
+  min-width: 400px;
   height: auto;
   text-align: left;
   background-image: url('../img/menu/menu-bg-papper.png') !important;
