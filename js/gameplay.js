@@ -20,12 +20,6 @@ export default class Gameplay {
       $('#text-box-text').html(text)
       $('#text-box').addClass('text-box-centered').show()
       this.game.waitingGameInfoText = true
-
-      /*
-      this.game.input.changeMouseLock()
-      $('#game-blood').show()
-      */
-
       await new Promise(resolve => setTimeout(resolve, 50))
     }
   }
@@ -41,14 +35,11 @@ export default class Gameplay {
       // START NEW GAME PLAYER WAITING
       if (textName == 'start_text') {
         this.game.move.active = false
-
-        /* //!!!
+        // START GAME PLAYER WAIT
         setTimeout(() => {
           this.game.move.active = true
         }, 4000)
-        */
-
-        this.game.move.active = true
+        this.game.move.active = false
       }
 
       return;
@@ -65,7 +56,7 @@ export default class Gameplay {
     }
 
     // GRAVITI RESPONE
-    if (this.game.player.position.y < -5) this.game.player.position.y = 7  // !!
+    if (this.game.player.position.y < -5) this.game.player.position.y = 7
 
     // REFRESH SOUND POSITION
     await this.game.input.updatePlayer(deltaTime)
@@ -82,6 +73,13 @@ export default class Gameplay {
 
     // RENDER SCREEN
     await this.game.renderer.render(this.game.scene, this.game.camera)
+
+    // MAX TRIANGLE SETTING
+    const triangles = this.game.renderer.info.render.triangles
+    if (triangles > 7500) {
+      this.game.camera.far = Math.max(2, this.game.camera.far - 0.1)
+      this.game.camera.updateProjectionMatrix()
+    }
 
     // RENDER HEAND
     let selectedHeand = this.game.loadedHeands[this.game.playerMouse.selectedHeand]
@@ -390,7 +388,7 @@ export default class Gameplay {
     return idArray[randomIndex];
   }
 
-  async updateBeings(deltaTime) {    
+  async updateBeings(deltaTime) {
     for (let [id, beingGroup] of Object.entries(this.game.loadedBeings)) {
       if (!beingGroup || beingGroup.active == false) continue
 
@@ -455,22 +453,22 @@ export default class Gameplay {
           // console.log(beingGroup.id, beingGroup.filename, beingGroup.beingId, beingGroup.ratio, beingGroup.speed, beingGroup.energy, beingGroup.damage)
           if (beingGroup.animState.type != 'none') {
             beingGroup.animState = this.stepAnimState(beingGroup.animState, beingModell.animations)
-  
+
             const actualFrameData = this.game.deepCopy(this.game.beingsList[beingGroup.filename]?.data?.[beingGroup.animState.cardframe])
 
             // IF DIE
             if (beingGroup.animState.type == 'DIE' && beingGroup.animState.card == beingGroup.animState.maxcard && beingGroup.animState.cardsegment == beingGroup.animState.segmentlength - 1) {
               beingGroup.animationActive = false
-              setTimeout(()=> {                
+              setTimeout(()=> {
                 this.removeBeing(beingGroup)
               }, 3000)
               continue;
             }
 
             const nextFrameData = this.game.beingsList[beingGroup.filename]?.data?.[beingGroup.animState.nextFrameIndex] ?? this.game.beingsList[beingGroup.filename]?.data?.[beingGroup.animState.firstCardFrame]
-  
+
             this.visibleOptionsBeingAnimationState({selectedBeing: this.game.loadedBeings[beingId], frameData: actualFrameData, visibleData: beingGroup.animState.visibledata})
-  
+
             if (actualFrameData && nextFrameData) {
               let actualFrameDataDifference = actualFrameData.map(mesh => ({
                 id: mesh.id,
@@ -483,13 +481,13 @@ export default class Gameplay {
                   }))
                 }))
               }))
-    
+
               actualFrameDataDifference = this.calcInterpolated(actualFrameDataDifference, nextFrameData, beingGroup.animState.segmentlength)
-    
+
               let interpolatedFrame
               if (beingGroup.animState.cardsegment > 0) {
                 interpolatedFrame = this.game.deepCopy(actualFrameData)
-    
+
                 if (beingGroup.animState.cardsegment != 0) {
                   for (let row of interpolatedFrame) {
                     if (row?.tris) {
@@ -502,7 +500,7 @@ export default class Gameplay {
                             tri.p[n].x = tri.p[n].x - (tri2.p[n].x * beingGroup.animState.cardsegment)
                             tri.p[n].y = tri.p[n].y - (tri2.p[n].y * beingGroup.animState.cardsegment)
                             tri.p[n].z = tri.p[n].z - (tri2.p[n].z * beingGroup.animState.cardsegment)
-                          }       
+                          }
                         }
                       }
                     }
@@ -518,7 +516,7 @@ export default class Gameplay {
       // ROTATE + MOVE + ATTACK
       if (beingGroup.animState.type != 'DAMAGE' && beingGroup.animState.type != 'DIE') {
         // console.log(beingGroup.animState.type)
-        
+
         this.rotateAndMove(beingGroup, beingConfig)
       }
 
@@ -624,17 +622,17 @@ export default class Gameplay {
       // SELECTED HEAND
       if (id == this.game.playerMouse.selectedHeand) {
         heandGroup.visible = true
-  
+
         const heandModell = this.game.heandsList[heandGroup.heandId]
         if (!heandModell) continue
-  
+
         // INIT
         if (typeof heandGroup.animTime != 'number') heandGroup.animTime = 0
-  
+
         // --- ATTACK LOGIC (HEAND 2) ---
         if (id == 2) {
           const attackAnimType = 'ATTACK'
-  
+
           // Akkor egyszer játszódjon le az animáció
           if (this.game.playerMouse.playerAttack) {
             if (!heandGroup.attackPlaying) {
@@ -647,7 +645,7 @@ export default class Gameplay {
                 cardsegment: 0
               }
             }
-          } 
+          }
           // Akkor ne játszódjon le az animáció csak az első frame eslő kocája legyen álladóan
           else {
             heandGroup.attackPlaying = false
@@ -657,32 +655,32 @@ export default class Gameplay {
               cardframe: 0,
               cardsegment: 0
             }
-  
+
             const firstFrameData = this.game.deepCopy(heandModell?.data?.[0])
             if (firstFrameData) this.syncTrianglesPositions(heandGroup, firstFrameData)
           }
         }
         // --------------------------------
-  
+
         // ANIMATION TIMER
         heandGroup.animTime += deltaTime
-  
+
         if (heandGroup.animTime >= Number(heandGroup.speed)) {
           heandGroup.animTime = 0
-  
+
           if (heandGroup.animState.type != 'none') {
             heandGroup.animState = this.stepAnimState(heandGroup.animState, heandModell.animations)
-  
+
             // HA LEFUTOTT AZ ATTACK ANIMÁCIÓ → LEÁLL
             if (id == 2 &&heandGroup.attackPlaying && heandGroup.animState.card == heandGroup.animState.maxcard && heandGroup.animState.cardsegment == heandGroup.animState.segmentlength - 1) {
               heandGroup.attackPlaying = false
               this.game.playerMouse.playerAttack = false
               return;
             }
-  
+
             const actualFrameData = this.game.deepCopy(heandModell?.data?.[heandGroup.animState.cardframe])
             const nextFrameData = heandModell?.data?.[heandGroup.animState.nextFrameIndex] ?? heandModell?.data?.[heandGroup.animState.firstCardFrame]
-  
+
             if (actualFrameData && nextFrameData) {
               let actualFrameDataDifference = actualFrameData.map(mesh => ({
                 id: mesh.id,
@@ -695,13 +693,13 @@ export default class Gameplay {
                   }))
                 }))
               }))
-  
+
               actualFrameDataDifference = this.calcInterpolated(actualFrameDataDifference, nextFrameData, heandGroup.animState.segmentlength)
-  
+
               let interpolatedFrame
               if (heandGroup.animState.cardsegment > 0) {
                 interpolatedFrame = this.game.deepCopy(actualFrameData)
-  
+
                 if (heandGroup.animState.cardsegment != 0) {
                   for (let row of interpolatedFrame) {
                     if (row?.tris) {
@@ -709,7 +707,7 @@ export default class Gameplay {
                         let tri2 = actualFrameDataDifference
                           .flatMap(obj => obj.tris)
                           .find(triangle => triangle.id == tri.id)
-  
+
                         if (tri2) {
                           for (let n = 0; n < 3; n++) {
                             tri.p[n].x = tri.p[n].x - (tri2.p[n].x * heandGroup.animState.cardsegment)
@@ -722,34 +720,34 @@ export default class Gameplay {
                   }
                 }
               } else interpolatedFrame = actualFrameData
-  
+
               this.syncTrianglesPositions(heandGroup, interpolatedFrame)
             }
           }
         }
-  
+
         // végleges box újraszámolása
         if (!heandGroup.box) heandGroup.box = new THREE.Box3()
-  
+
         // CAMERA WORLD ROTATION (yaw + pitch)
         const camQuat = new THREE.Quaternion()
         this.game.camera.getWorldQuaternion(camQuat)
-  
+
         // CAMERA WORLD POSITION
         const camPos = new THREE.Vector3()
         this.game.camera.getWorldPosition(camPos)
-  
+
         const heandConfig = this.game.config.heands.find(heand => heand.id == this.game.playerMouse.selectedHeand)
         if (heandConfig) {
-          // MOD UP/DOWN LOOK HEAD POSITION            
+          // MOD UP/DOWN LOOK HEAD POSITION
           const yModifyToXaw = ((this.game.pitchObject.rotation._x + 1) / heandConfig.yRatio) * -1
-  
+
           const localOffset = new THREE.Vector3(heandConfig.xDistance, heandConfig.yDistance + yModifyToXaw + (this.game.autoMovePlayerData.handY ?? 0), -heandConfig.zDistance)
           const worldPos = camPos.clone().add(localOffset.clone().applyQuaternion(camQuat))
-  
+
           // HEAND POSITION
           heandGroup.position.copy(worldPos)
-  
+
           // FIX Y
           if (heandConfig.tilt) {
             const camEuler = new THREE.Euler().setFromQuaternion(camQuat, 'YXZ')
@@ -858,7 +856,7 @@ export default class Gameplay {
     actHeand.lightsGroup = null
   }
 
-  stepAnimState(animState, modellAnimations) {    
+  stepAnimState(animState, modellAnimations) {
     const animation = modellAnimations.find(anim => anim[0] == animState.type)
     if (!animation) return animState;
 
@@ -882,7 +880,7 @@ export default class Gameplay {
     const nextCard = isLastCard ? 0 : card + 1
     const nextFrameIndex = parseInt(animationList?.[nextCard]?.[0])
 
-    const cardlength = animation[1].length   
+    const cardlength = animation[1].length
 
     let visibledata = animation[2] ??= null;
 
@@ -911,7 +909,7 @@ export default class Gameplay {
             for (let n = 0; n < 3; n++) {
               tri.p[n].x = (tri.p[n].x - tri2.p[n].x) / segmentlength
               tri.p[n].y = (tri.p[n].y - tri2.p[n].y) / segmentlength
-              tri.p[n].z = (tri.p[n].z - tri2.p[n].z) / segmentlength              
+              tri.p[n].z = (tri.p[n].z - tri2.p[n].z) / segmentlength
             }
           }
         }
@@ -947,9 +945,7 @@ export default class Gameplay {
         pos.setXYZ(2, tri.p[2].x * group.ratio, tri.p[2].y * group.ratio, tri.p[2].z * group.ratio)
         pos.needsUpdate = true
 
-        // group.ratio = group.ratio + 0.000005  // hülyeség : )
-        // geom.computeVertexNormals()  // ??  
-        geom.computeBoundingBox?.()  // !!
+        // geom.computeBoundingBox?.()
       }
     }
   }
@@ -960,16 +956,14 @@ export default class Gameplay {
     const ratio = Number(beingGroup.ratio ?? 1)
     const ignoreMapCollision = beingGroup.filename == 'ghost-2' || beingGroup.filename == 'valet-a'
 
-    // beingGroup.filename == 'valet-a' ? console.log(beingGroup.filename) : '';
-
     options.rotateOn ??= true
     options.moveOn ??= true
     options.moveOnY ??= true
-    
+
     const backMove = (options.backMove ?? 0.8)
     const backAttack = (options.backAttack ?? 0.6)
     const beingDistance = (options.beingDistance ?? 0.4)
-    
+
     // PLAYER CENTER (world)
     let finishPosition = new THREE.Vector3()
 
@@ -1069,7 +1063,7 @@ export default class Gameplay {
         /*
         if (options.attackSounds?.length) {
           console.log('attack hang')
-          
+
           this.game.sound.play(this.getArrayRandomId(options.attackSounds), null, true, beingGroup)
         }
         */
@@ -1110,11 +1104,6 @@ export default class Gameplay {
     if (options.moveOn) {
       const moveDir = options.moveOnY ? dirFull : dirFlat
       const moveStep = moveDir.clone().multiplyScalar(beingGroup.speed / 1000)
-
-      if (targetMode == 'player' && distanceToTarget <= beingDistance) {
-        // beingGroup.position.add(new THREE.Vector3(-moveStep.x, 0, -moveStep.z)) // BEING Eltolás
-        return;
-      }
 
       const tempGroup = beingGroup.clone()
       tempGroup.position.copy(beingGroup.position.clone().add(moveStep).add(new THREE.Vector3(0, this.game.gravityValue, 0)))
@@ -1312,7 +1301,7 @@ export default class Gameplay {
 
     line.geometry.computeBoundingSphere()
   }
-    
+
   playerAttack_old() {
     const attackDistance = 0.5
 
@@ -1346,77 +1335,75 @@ export default class Gameplay {
   }
 
   playerAttack() {
-  const playerPos = new THREE.Vector3()
-  this.game.camera.getWorldPosition(playerPos)
+    const playerPos = new THREE.Vector3()
+    this.game.camera.getWorldPosition(playerPos)
 
-  const forward = new THREE.Vector3()
-  this.game.camera.getWorldDirection(forward)
+    const forward = new THREE.Vector3()
+    this.game.camera.getWorldDirection(forward)
 
-  let bestHit = null
+    let bestHit = null
 
-  for (const [id, beingGroup] of Object.entries(this.game.loadedBeings)) {
-    if (!beingGroup || beingGroup.active == false || Number(beingGroup.energy) <= 0) continue
+    for (const [id, beingGroup] of Object.entries(this.game.loadedBeings)) {
+      if (!beingGroup || beingGroup.active == false || Number(beingGroup.energy) <= 0) continue
 
-    const beingConfig = this.game.getBeingOptions(beingGroup)
-    if (beingConfig.type != 'enemy') continue
+      const beingConfig = this.game.getBeingOptions(beingGroup)
+      if (beingConfig.type != 'enemy') continue
 
-    const knifeRange = beingConfig.knifeRange ?? 1.1
-    const knifeAim = beingConfig.knifeAim ?? 0.35
+      const knifeRange = beingConfig.knifeRange ?? 1.1
+      const knifeAim = beingConfig.knifeAim ?? 0.35
 
-    beingGroup.updateMatrixWorld(true)
+      beingGroup.updateMatrixWorld(true)
 
-    const beingBox = beingGroup.box ? beingGroup.box.clone() : new THREE.Box3().setFromObject(beingGroup)
-    const beingCenter = new THREE.Vector3()
-    beingBox.getCenter(beingCenter)
+      const beingBox = beingGroup.box ? beingGroup.box.clone() : new THREE.Box3().setFromObject(beingGroup)
+      const beingCenter = new THREE.Vector3()
+      beingBox.getCenter(beingCenter)
 
-    const toBeing = beingCenter.clone().sub(playerPos)
-    if (forward.y > 0 && toBeing.y < 0) continue
+      const toBeing = beingCenter.clone().sub(playerPos)
+      if (forward.y > 0 && toBeing.y < 0) continue
 
-    const distance = beingBox.distanceToPoint(playerPos)
+      const distance = beingBox.distanceToPoint(playerPos)
 
-    if (toBeing.lengthSq() <= 0) continue
+      if (toBeing.lengthSq() <= 0) continue
 
-    const directionToBeing = toBeing.normalize()
-    const aim = forward.dot(directionToBeing)
+      const directionToBeing = toBeing.normalize()
+      const aim = forward.dot(directionToBeing)
 
-    const hit = distance <= knifeRange && aim >= knifeAim
+      const hit = distance <= knifeRange && aim >= knifeAim
 
-    console.log('KNIFE CHECK', {
-      id,
-      name: beingGroup.name,
-      filename: beingGroup.filename,
-      knifeRange,
-      knifeAim,
-      distance,
-      aim,
-      hit
-    })
+      console.log('KNIFE CHECK', {
+        id,
+        name: beingGroup.name,
+        filename: beingGroup.filename,
+        knifeRange,
+        knifeAim,
+        distance,
+        aim,
+        hit
+      })
 
-    if (hit) {
-      if (!bestHit || distance < bestHit.distance) {
-        bestHit = { id, beingGroup, distance, aim }
+      if (hit) {
+        if (!bestHit || distance < bestHit.distance) {
+          bestHit = { id, beingGroup, distance, aim }
+        }
       }
     }
-  }
 
-  if (bestHit) {
-    console.log('KNIFE HIT ENEMY', {
-      id: bestHit.id,
-      name: bestHit.beingGroup.name,
-      filename: bestHit.beingGroup.filename,
-      distance: bestHit.distance,
-      aim: bestHit.aim
-    })
-    bestHit.beingGroup.damageState = true
-    return;
-  }
+    if (bestHit) {
+      console.log('KNIFE HIT ENEMY', {
+        id: bestHit.id,
+        name: bestHit.beingGroup.name,
+        filename: bestHit.beingGroup.filename,
+        distance: bestHit.distance,
+        aim: bestHit.aim
+      })
+      bestHit.beingGroup.damageState = true
+      return;
+    }
 
-  console.log('KNIFE MISS ENEMY')
-}
+    console.log('KNIFE MISS ENEMY')
+  }
 
   applyGravity(objectGroup, id = null) {
-    if (!objectGroup.box) return;
-
     const newPos = objectGroup.position.clone()
     newPos.y -= this.game.gravityValue
 
@@ -1427,19 +1414,23 @@ export default class Gameplay {
     const testBox = new THREE.Box3().setFromObject(tempGroup)
 
     // CHECK CRASH
-    const collision = this.checkCrash(testBox, id)
-    if (!collision) objectGroup.position.copy(newPos);
+    const collision = this.checkCrash(testBox, id, objectGroup.dead == true)
+
+    if (!collision) objectGroup.position.copy(newPos)
 
     objectGroup.updateMatrixWorld(true)
-    objectGroup.box.setFromObject(objectGroup)
 
-    if (objectGroup.helper) {
-      objectGroup.helper.box.copy(objectGroup.box);
+    if (objectGroup.box) {
+      objectGroup.box.setFromObject(objectGroup)
+
+      if (objectGroup.helper) {
+        objectGroup.helper.box.copy(objectGroup.box)
+      }
     }
   }
 
-  async startActions_old(deltaTime) {    
-    this.game.map.actionelements.forEach(action => {      
+  async startActions_old(deltaTime) {
+    this.game.map.actionelements.forEach(action => {
       // ALL AUTO ACTIONS
       if (action[1].conditions.click == 'auto') {
         const meshGroup = action[0]
@@ -1486,8 +1477,6 @@ export default class Gameplay {
       if (box.isEmpty()) return;
 
       const distance = box.distanceToPoint(cameraPos)
-
-      // this.makeAutoActionSphereHelper(action, box, distance)  // AUTO ACTION SEGÉD!!!
 
       this.checkActions(deltaTime, 'noclick', action, distance)
     })
@@ -1555,7 +1544,7 @@ export default class Gameplay {
         }
       }
       return;
-    } 
+    }
 
     // CHECK USER CLICK TYPE
     if (type == 'click' && this.game.currentState == 'game') {
@@ -1570,13 +1559,13 @@ export default class Gameplay {
           return;
         }
       }
-      // CHECK OBJECTS      
+      // CHECK OBJECTS
       if (actions[1].conditions.success) {
         // TASK COMPLETTED
         // this.makeActionObjectsMessageElement({type: 'actionmessage', actionText: actions[1].conditions.success_text})
       } else if (actions[1].conditions.issetobjects.length == 0 && this.game.playerMouse.selectedObject !== null) {
-        // OBJECT IS IN HAND, BUT ACTION DOESN’T HAVE ISSETOBJECT ARRAY        
-        this.makeActionObjectsMessageElement({type: 'cantuse', cantUseObject: this.game.playerMouse.selectedObject.name}) 
+        // OBJECT IS IN HAND, BUT ACTION DOESN’T HAVE ISSETOBJECT ARRAY
+        this.makeActionObjectsMessageElement({type: 'cantuse', cantUseObject: this.game.playerMouse.selectedObject.name})
         return;
       } else if (actions[1].conditions.issetobjects.length > 0 && !this.game.playerMouse.selectedObject) {
         // ACTION HAVE ISSETOBJECT DOESN’T HAVE IN HEAND
@@ -1593,7 +1582,7 @@ export default class Gameplay {
           actions[1].conditions.usedobjects.push(this.game.playerMouse.selectedObject.objId)
           usedObjectName = this.game.playerMouse.selectedObject.name
           // IF NOT PROTECTED DELETE OBJECT FROM INVENTORY
-          const isProtected = this.game.playerProtectedObjects.includes(this.game.playerMouse.selectedObject.objId)          
+          const isProtected = this.game.playerProtectedObjects.includes(this.game.playerMouse.selectedObject.objId)
           if (!isProtected) {
             // DELETE OBJECT FROM INVENTORY
             this.game.playerObjects = this.game.playerObjects.filter(obj => obj !== this.game.playerMouse.selectedObject.objId)
@@ -1751,7 +1740,7 @@ export default class Gameplay {
               let fxData = this.game.config.lightfx.find(lfx => lfx.id == parseInt(fx[1]))
               if (light && fxData) this.lightFx(event.id, light, fxData, fx[0])
             }
-          } 
+          }
 
           // BEING FX
           if (event.beingfx.length > 0) {
@@ -1971,7 +1960,7 @@ export default class Gameplay {
   }
 
   // MOVE FX
-  moveFx(deltaTime, eventId, mesh, data) {    
+  moveFx(deltaTime, eventId, mesh, data) {
     switch(data.id) {
       //  Open-1 (fridge) x:min y:min z:max
       case 0:
@@ -2412,14 +2401,16 @@ export default class Gameplay {
         setTimeout(()=> {
           data[eventId].state = true
           this.game.playerMouse.cigarette = true
-  
+
           $("#weapon3-selector").show()
-  
+
           this.game.playerMouse.selectedObject = null
           $("#cursor-text-box").hide().html('')
-  
+
+          console.log('ITT 1: id:67')
+          
           $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51 }))
-        },250)
+        }, 800)
       }
       break
 
@@ -2470,9 +2461,14 @@ export default class Gameplay {
 
       // Pick up cigatette
       case 102:
-        this.game.playerMouse.cigarette = true
-        $("#weapon3-selector").show()
-        $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51 }))
+
+        setTimeout(() => {
+          console.log('ITT 2: id:102')
+          this.game.playerMouse.cigarette = true
+          $("#weapon3-selector").show()
+          $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51 }))
+        }, 1000)
+
       break
     }
   }
@@ -2522,7 +2518,7 @@ export default class Gameplay {
             }
           }
 
-          if (data[eventId].state) {  
+          if (data[eventId].state) {
             this.game.sound.play(22 /* magic2 */, { volume: 0.6, loop: false })
             this.game.sound.play(107 /* talisman-ghost-getout */, { volume: 0.3, loop: false })
 

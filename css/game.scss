@@ -2397,6 +2397,10 @@ $cornersize: calc(var(--frame-size) * 1.85);
     background-color: #F7931E;
   }
 
+  &.dark-orange {
+    background-color: #f15a24;
+  }
+
   &.blue {
     background-color: #50C7E9;
   }

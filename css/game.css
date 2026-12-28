@@ -2166,6 +2166,9 @@ a:hover, button:hover, input:hover, textarea:hover {
 .color-box.orange {
   background-color: #F7931E;
 }
+.color-box.dark-orange {
+  background-color: #f15a24;
+}
 .color-box.blue {
   background-color: #50C7E9;
 }

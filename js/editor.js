@@ -3015,7 +3015,7 @@ class Editor {
               ['Move Points', 'Change the order of the points.'],
               ['Textures File Manager', 'Upload, rename, reorder, or delete PNG images and folders.']
             ],
-            note: 'Animated textures can use several image frames.'
+            note: 'Hold down the left Ctrl key to link two triangles. The linked triangle is highlighted in green in the list. Click its minus (−) icon to remove the link.<br>Animated textures can use several image frames.'
           },
           {
             id: 'transform',

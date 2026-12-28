@@ -442,7 +442,7 @@ export default class Loader {
 
           if (mesh.pervious) meshGroup.pervious = mesh.pervious
           if (!mesh.pervious) {
-            // ADD BOUNDING BOX !!!
+            // ADD BOUNDING BOX
             meshGroup._boundingBoxes ??= []
             this.game.boundingBoxes.push(box)
             meshGroup._boundingBoxes.push(box)
@@ -502,9 +502,6 @@ export default class Loader {
             const lightActive = light.active === true || light.active === 1 || light.active === '1' || light.active === 'true'
 
             if (lightVisible) {
-              // console.log(light.color); console.log(light.editcolor); console.log(light.intensity); console.log(light.distance); console.log(light.type);
-              // console.log('id: ', light.id, 'name: ', light.name, ' | active: ', light.active)
-
               let pointLight = lightActive
                 ? new THREE.PointLight(new THREE.Color(`#${light.color}`), light.intensity, light.distance)
                 : new THREE.PointLight(new THREE.Color(0, 0, 0), 0, 0)
@@ -526,20 +523,10 @@ export default class Loader {
               // PRIMARY LIGHT
               this.game.scene.add(pointLight)
               this.game.loadedLights[light.id] = [light.name, pointLight]
-
-              /*
-              // HAND LIGHT
-              const handLight = pointLight.clone()
-              this.game.heandScene.add(handLight)
-              */
-
               this.game.addConsoleRow(`Added Light: ${light.id}. ${light.name}, `, 'div', false, true)
             }
           }
         }
-
-        // console.log('DARK CONTRAST:', this.game.menu.options.darkContrast)
-        // console.log('LIGHTS ON:', this.game.lightsOn)
 
         // MINIMUM AMBIENT LIGHT
         if (true) {
@@ -741,8 +728,8 @@ export default class Loader {
       // MODIFIED MESH CHANGES
       if (loadType == 'loadgame') this.restoreMoveFxStates()
 
-      // SKY BACKGROUND
-      if (!this.game.scene.background && this.game.graphics.distanceMode == 'best') {
+      // SKY BACKGROUND / OFF
+      if (!this.game.scene.background && this.game.graphics.distanceMode == 'best' && false) {
         this.game.addConsoleRow('--- Add Skybox ---', 'div', true, true)
 
         const loader = new THREE.CubeTextureLoader()
@@ -772,7 +759,6 @@ export default class Loader {
 
       // CHECK LOADING TIME
       const endTime = Date.now()
-      // this.game.addConsoleRow(`--- Map loaded: ${(endTime - startTime)} millisecond ---`, 'div', true, true) //!!!
 
       setTimeout(() => {
         window.dispatchEvent(new KeyboardEvent('keyup', { key: 'c' }))
@@ -1082,21 +1068,14 @@ export default class Loader {
       } else if (mode == 'local') {
         try {
           const saveName = 'save_' + Date.now()
-
           const compressedSaveMapData = await this.compressStringToBase64(saveMapDataJSON)
 
           localStorage.setItem(saveName, compressedSaveMapData)
-          // localStorage.setItem(saveName, saveMapDataJSON) // old
 
           this.game.filename = saveName
           this.game.ext = 'local'
 
           $("#file-input").val(saveName).attr('data-ext', 'local')
-
-          $("#local-savegame-message").html(`<div class="text-center text-success">${saveName}</div>`)
-          setTimeout(() => {
-            $("#local-savegame-message").html('')
-          }, 4000)
 
           return true;
         } catch (err) {
@@ -1106,10 +1085,12 @@ export default class Loader {
             err.code === 22 ||
             err.code === 1014
           ) {
-            $("#local-savegame-message").html(`<div class="text-center text-danger">Elfogyott a localStorage hely!</div>`)
+            /*
+            $("#local-savegame-message").html(`<div class="text-center text-danger">LocalStorage space has run out!</div>`)
             setTimeout(() => {
               $("#local-savegame-message").html('')
             }, 4000)
+            */
 
             return false;
           }
@@ -1124,18 +1105,22 @@ export default class Loader {
     const saveName = filename ?? this.game.filename
 
     if (!saveName || this.game.ext != 'local') {
-      $("#local-savegame-message").html(`<div class="text-center text-danger">Nincs local mentés kijelölve!</div>`)
+      /*
+      $("#local-savegame-message").html(`<div class="text-center text-danger">No local save selected!</div>`)
       setTimeout(() => {
         $("#local-savegame-message").html('')
       }, 4000)
+      */
       return false;
     }
 
     if (!localStorage.getItem(saveName)) {
-      $("#local-savegame-message").html(`<div class="text-center text-danger">Nem található local mentés: ${saveName}</div>`)
+      /*
+      $("#local-savegame-message").html(`<div class="text-center text-danger">No local save found: ${saveName}</div>`)
       setTimeout(() => {
         $("#local-savegame-message").html('')
       }, 4000)
+      */
       return false;
     }
 
@@ -1147,10 +1132,12 @@ export default class Loader {
       $("#file-input").val('').attr('data-ext', '')
     }
 
-    $("#local-savegame-message").html(`<div class="text-center text-success">Törölve: ${saveName}</div>`)
+    /*
+    $("#local-savegame-message").html(`<div class="text-center text-success">Deleted: ${saveName}</div>`)
     setTimeout(() => {
       $("#local-savegame-message").html('')
     }, 4000)
+    */
 
     this.loadSavedgamesList('local')
 

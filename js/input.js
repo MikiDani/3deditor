@@ -565,20 +565,6 @@ export default class Input {
           $("#loading-container").toggle()
         }
 
-        if(e.key =='9') {
-          e.preventDefault(); e.stopPropagation();
-          $("#loading-container").toggle()
-
-          console.log(this.game.renderer.info)
-
-          this.game.graphics.resetScene()
-
-          // $("#loading-console").html('')
-
-          this.game.currentState = 'menu'
-          this.game.showHideOptions(this.game.currentState)
-        }
-
         if(e.key =='Enter') {
           e.preventDefault(); e.stopPropagation();
           this.changeGameOrInventory()
@@ -996,8 +982,17 @@ export default class Input {
       }
     })
 
-    // SEE UP / DOWN
     document.addEventListener('wheel', (e) => {
+      // INVENTORY MOVE
+      if (this.game.currentState == 'inventory') {
+        e.preventDefault()
+
+        if (e.ctrlKey || e.deltaY == 0) return;
+
+        $(document).trigger($.Event('keydown', { key: e.deltaY < 0 ? 'w' : 's' }))
+        return;
+      }
+      // SEE UP / DOWN
       if (this.game.currentState != 'game' || this.game.isPointerLocked || this.game.finishGameInfoText || this.game.playerDead) return;
 
       const pitchLimit = THREE.MathUtils.degToRad(this.game.playerMouse.mouseMaxPitch)
@@ -1012,7 +1007,7 @@ export default class Input {
         -pitchLimit,
         Math.min(pitchLimit, this.game.pitchObject.rotation.x)
       )
-    })
+    }, { passive: false })
 
   }
 

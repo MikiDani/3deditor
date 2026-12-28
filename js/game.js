@@ -31,9 +31,7 @@ export default class Game {
       intervals: []
     }
 
-    this.music
-
-    this.lightsOn = false
+    this.lightsOn = true
     this.gravity = true
     this.ghostMode = false
 
@@ -54,7 +52,7 @@ export default class Game {
     this.activePlayedSounds = []
 
     // inventory datas
-    this.playerObjectsDefault = [7, 3, 6, 59, 60, 23, 58, 57, 12, 13, 0, 56, 15, 18, 19, 49, 48, 46, 47, 4, 45, 44, 43, 42, 17, 41, 32, 2, 16, 17, 28, 38, 39, 40]
+    this.playerObjectsDefault = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
     this.playerObjects = [...this.playerObjectsDefault]
     this.playerProtectedObjects = [4, 5, 6, 7, 17, 23, 35]
 
@@ -70,9 +68,9 @@ export default class Game {
       push: false,
       key: '',
       speed: 0,
-      add: 0.001,       // 0005
-      max: 0.015,       // 15
-      sub: 0.9,         // 95
+      add: 0.001,
+      max: 0.015,
+      sub: 0.9,
       rotateDeg: 3,
       cameraUp: {},
       playerRotationY: {}
@@ -106,63 +104,49 @@ export default class Game {
     this.playerBoundingBox = new THREE.Vector3(0.4, 0.6, 0.4)
     this.playerYModify = -0.02
 
-    //----
-    /*
-    const hangok = speechSynthesis.getVoices()
-    const magyarHang = hangok.find(voice => voice.lang.startsWith("hu"))
-
-    const szoveg = new SpeechSynthesisUtterance("Something else came through with De Alvarenga's ghost: a whole swarm of zombie horseflies. Ghost-like creatures, or at least something just as disgusting.They settled down in the cellar, around one of the wine barrels, right next to the guest room.I keep trying to send them back with the summoning spell, but it does not work.< br >And they bite.Like hell.Until I bleed! There is only one thing I noticed they cannot stand: smoke. As soon as they sense it, they scatter and stay away.These days, whenever I go down to the cellar for wine, I always light a cigarette.")
-
-    if (magyarHang) {
-      szoveg.voice = magyarHang
-    }
-
-    szoveg.lang = "en-US"
-    //szoveg.lang = "en-GB"
-    szoveg.rate = 1
-    szoveg.pitch = 0
-    szoveg.volume = 1
-
-    speechSynthesis.cancel()
-    speechSynthesis.speak(szoveg)
-    */
-    //----
-
     this.init()
   }
 
   async init() {
     await this.buildHtmlElements()
 
+    this.graphics = new Graphics(this)
+
+    // CHECK GPU
+    if (!await this.graphics.init()) {
+      this.loadingError = true
+      this.play = false
+      this.currentState = 'loading'
+      $("#console-button1").hide(); $("#console-reset").hide();
+      $("#loading-text").removeClass('text-green').addClass('text-center').html('<span class="text-error">ERROR: GPU acceleration is required to run this game.</span><br><span class="text-ok">Please enable hardware acceleration in your browser settings, then restart the browser.</span>')
+
+      return;
+    }
+
     this.loader = new Loader(this)
     this.menu = new Menu(this)
-    this.graphics = new Graphics(this)
     this.inventory = new Inventory(this)
     this.gameplay = new Gameplay(this)
     this.input = new Input(this)
     this.sound = new Sound(this)
 
-    // FIRST MOUSE MODE
-    this.playerMouse.mode = 'look' // 'use'
+    this.playerMouse.mode = 'look'
     this.input.setDefaultCursor()
 
     $('#mouseorkey-selector').addClass('click-selector-pic')
 
-    // Ha új betöltés lenne, init akkor már nem tölti be amit nem kell
-    if (!this.generalLoading) await this.loader.generalLoader(false); //logOn
+    if (!this.generalLoading) await this.loader.generalLoader(false)
+
     if (this.loadingError) {
       $("#loading-text").addClass('text-error').html('Load error!')
       return;
     }
 
-    if (!this.graphicsLoading) await this.graphics.init();
-    if (!this.inputsLoading) await this.input.gameControls();
+    if (!this.inputsLoading) await this.input.gameControls()
 
-    // LOAD SAVE GAMES LIST
     await this.loader.loadSavedgamesList('file')
     await this.loader.loadSavedgamesList('local')
 
-    // LOADING SUCCESS
     $("#loading-text").addClass('text-green').html('Load success!')
 
     this.raycaster = new THREE.Raycaster()
@@ -176,6 +160,7 @@ export default class Game {
     if (this.currentState == 'game' && !this.mapLoading) {
 
       this.$loading.show()
+
       await this.loader.mapLoader(this.filename, this.ext) // LOADING MAP
 
       this.gameplay.refreshHeandLights()
@@ -184,10 +169,11 @@ export default class Game {
       if (!this.inventory.firstLoadedAllObjects) await this.inventory.firstLoadAllObjects()
 
       this.showHideOptions('game')
+      $("#loading-console-last").html('&nbsp;')
 
       // PLAY MUSIC
       this.music = $("#music-button").prop("checked")
-     if (this.music) this.sound.play(400 /* game-music */, {volume: 0.5, loop: true})
+      if (this.music) this.sound.play(400 /* game-music */, {volume: 0.5, loop: true})
     }
 
     // REAL LOOP
@@ -320,15 +306,22 @@ export default class Game {
   }
 
   showHideOptions(windowName) {
-    const windows = {'loading': this.$loading, 'menu': this.$menu, 'game': this.$game, 'inventory': this.$inventory}
+    const windows = { 'loading': this.$loading, 'menu': this.$menu, 'game': this.$game, 'inventory': this.$inventory }
+
+    if (this.input && windowName != 'game') {
+      if (document.pointerLockElement === this.canvas) document.exitPointerLock()
+      this.isPointerLocked = false
+      this.input.setDefaultCursor()
+      $('#mouseorkey-selector').removeClass('mouse-selector-pic').addClass('key-selector-pic')
+    }
 
     for (const [name, window] of Object.entries(windows)) {
       if (name == windowName) window.show()
       else window.hide()
     }
 
-    if (this.input && document.pointerLockElement !== this.canvas) {
-      windowName == 'game' ? this.input.getActualCursor() : this.input.setDefaultCursor()
+    if (this.input && windowName == 'game' && document.pointerLockElement !== this.canvas) {
+      this.input.getActualCursor()
     }
   }
 

@@ -6,13 +6,23 @@ export default class Graphics {
     this.game = game
     this.scX
     this.scY
-    this.distanceMode = 'best'
-    this.init()
+    this.distanceMode = 'low'
   }
 
   async init() {
     this.game.canvas = document.getElementById('game-canvas')
-    this.game.renderer = new THREE.WebGLRenderer({canvas: this.game.canvas})
+
+    try {
+      this.game.renderer = new THREE.WebGLRenderer({ canvas: this.game.canvas })
+    } catch (e) {
+      return false
+    }
+
+    if (!this.checkGPU()) {
+      this.game.renderer.dispose()
+      return false
+    }
+
     this.game.renderer.domElement.style.imageRendering = 'pixelated'
     this.game.renderer.setPixelRatio(1)
     this.game.renderer.setClearColor(0x000000, 1)
@@ -23,51 +33,32 @@ export default class Graphics {
     this.reloadScreen()
 
     this.game.graphicsLoading = true
+
+    return true
   }
 
   reloadScreen() {
-    // console.log('mode: ', this.distanceMode)
-    // console.log(this.checkGPU())
-    if (this.checkGPU()) {
-      // HIGH
-      $("#distance-mode-container").show()
+    $("#distance-mode-container").show()
 
-      // this.game.targetFPS = 60 EZ LESZ !!!
-      this.game.targetFPS = 120
-      this.game.renderInterval = 1000 / this.game.targetFPS
+    this.game.targetFPS = 80
+    this.game.renderInterval = 1000 / this.game.targetFPS
 
-      this.scX = 1200; this.scY = 675;
+    this.scX = 1366
+    this.scY = 768
 
-      switch (this.distanceMode) {
-        case 'best': this.far = 13; break
-        case 'medium': this.far = 7; break
-        case 'low': this.far = 5; break
-        default: this.far = 13;
-      }
+    console.log(this.scX, this.scY)
 
-    } else {
-      // LOW - NO HAVE GPU
-      $("#distance-mode-container").hide()
-
-      this.distanceMode = 'low'
-      this.game.targetFPS = 15  // 25
-      this.game.renderInterval = 1000 / this.game.targetFPS
-
-      // this.scX = window.innerWidth / 10; this.scY = window.innerHeight / 10
-
-      this.scX = 200
-      this.scY = 112
-
-      this.far = 5
+    switch (this.distanceMode) {
+      case 'best': this.far = 9; break
+      case 'medium': this.far = 7; break
+      case 'low': this.far = 5; break
+      default: this.far = 9
     }
 
     this.game.camera = new THREE.PerspectiveCamera(60, this.scX / this.scY, 0.1, this.far)
 
     this.game.canvas.style.width = '100vw'
     this.game.canvas.style.height = '100vh'
-
-    this.scX = Math.max(this.scX, 1366)
-    this.scY = Math.max(this.scY, 768)
 
     console.log(this.scX, this.scY)
 

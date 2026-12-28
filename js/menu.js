@@ -11,28 +11,22 @@ export default class Menu {
     this.menuMusic = null
     this.menuMusicOffset = 0
     this.autoHideMessageTimer = null
-
-    this.devTools = true //!!!
+    this.devTools = false
     this.renderInfo = true
-
     this.saveSlotCount = 3
-
     this.currentPanel = 'main'
     this.mainMenuPosition = 0
     this.panelPosition = 0
     this.selectedSlotPosition = { load: null, save: null }
-
     this.saveEditActive = false
     this.saveEditOriginalName = ''
-
     this.menuSelectedColor = null
     this.menuDefaultColor = null
-
     this.options = {
       hints: false,
-      autoHideMessages: 0,
-      darkContrast: 0.004,
-      transparency: false,
+      autoHideMessages: 5, // 0, 3, 5, 10
+      darkContrast: 0.004, // 0.012, 0.004
+      transparency: true,
     }
 
     this.buildHtml()
@@ -184,30 +178,30 @@ export default class Menu {
                         </div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="autohide">
                           <div class="mb-2">Auto-hide messages</div>
-                          ${this.buildRadio('auto-hide-messages', '0', 'Off', true, 'me-2')}
-                          ${this.buildRadio('auto-hide-messages', '3', '3s', false, 'me-2')}
-                          ${this.buildRadio('auto-hide-messages', '5', '5s', false, 'me-2')}
+                          ${this.buildRadio('auto-hide-messages', '0', 'Off', false, 'me-2')}
+                          ${this.buildRadio('auto-hide-messages', '3', '3s',  false, 'me-2')}
+                          ${this.buildRadio('auto-hide-messages', '5', '5s',  true, 'me-2')}
                           ${this.buildRadio('auto-hide-messages', '10', '10s')}
                         </div>
                         <div class="text-center mt-3 fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Audio</div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="music">
-                          ${this.buildCheckbox('music-button', 'Music On')}
+                          ${this.buildCheckbox('music-button', 'Game Music On', true)}
                         </div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="menumusic">
-                          ${this.buildCheckbox('menu-music-button', 'Menu Music On')}
+                          ${this.buildCheckbox('menu-music-button', 'Menu Music On', true)}
                         </div>
                         <div class="text-center mt-3 fs-3 fw-bold hand-font menu-text-green1" style="letter-spacing:5px;">Graphics</div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="darkcontrast">
-                          ${this.buildCheckbox('darkcontrast-button', 'Maximum dark contrast', true)}
+                          ${this.buildCheckbox('darkcontrast-button', 'Shadow Boost', true)}
                         </div>
                         <div class="menu-option-row menu-nav-item my-1" data-option="transparency">
-                          ${this.buildCheckbox('transparency-button', 'Transparency')}
+                          ${this.buildCheckbox('transparency-button', 'Transparency', true)}
                         </div>
                        <div id="distance-mode-container" class="menu-option-row menu-nav-item my-1" data-option="distance">
                           <div class="mb-2">Distance Mode</div>
-                          ${this.buildRadio('distance-mode', 'best', 'Best', false, 'me-2')}
-                          ${this.buildRadio('distance-mode', 'medium', 'Medium', false, 'me-2')}
                           ${this.buildRadio('distance-mode', 'low', 'Low', true)}
+                          ${this.buildRadio('distance-mode', 'medium', 'Medium', false, 'me-2')}
+                          ${this.buildRadio('distance-mode', 'best', 'Best', false, 'me-2')}
                         </div>
                         ${this.game.devTools}
                       </div>
@@ -234,7 +228,7 @@ export default class Menu {
                                   <div class="keyboard-img"></div>
                                   <div class="mt-3 d-flex flex-column gap-1 small keyboard-info-text fs-4">
                                     <div class="d-flex align-items-center gap-2">
-                                      <span class="color-box purple flex-shrink-0"></span>
+                                      <span class="color-box dark-orange flex-shrink-0"></span>
                                       <span class="key-text fw-bold menu-text-green1">Head movement controls:</span>
                                     </div>
                                     <div class="row g-1 ps-4 mt-1 mb-3 key-text">
@@ -1246,14 +1240,6 @@ export default class Menu {
     this.game.filename = slotName
     this.game.ext = 'local'
 
-    $('#local-savegame-message').html(
-      `<div class="text-center text-success">${finalStorageName}</div>`
-    )
-
-    setTimeout(() => {
-      $('#local-savegame-message').html('')
-    }, 4000)
-
     this.refreshSaveSlots()
     this.startGame()
 
@@ -1270,11 +1256,12 @@ export default class Menu {
     if (!this.game.filename || !this.game.ext || ( this.game.ext != 'stuc' && this.game.ext != 'local' )) {
       console.log('Error: Not saved game selected!')
 
+      /*
       $('#local-savegame-message').html(`<div class="text-center text-danger">Not saved game selected!</div>`)
-
       setTimeout(() => {
         $('#local-savegame-message').html('')
       }, 4000);
+      */
 
       return false;
     }
@@ -1286,7 +1273,7 @@ export default class Menu {
     this.game.showHideOptions('loading')
     $('#loading-text').removeClass('text-green text-error').html('Loading...')
     $('#loading-console').empty()
-    $('#loading-console-last').empty()
+    $('#loading-console-last').text('Loading...')
     await new Promise(resolve => setTimeout(resolve, 50))
     this.game.forceClearAllTimers()
 
