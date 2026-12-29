@@ -23,9 +23,6 @@ export default class Game {
     this.soundsLoading = false
     this.mapLoading = false
 
-    this.filename = 'cottage'
-    this.ext = 'mtuc'
-
     this.timers = {
       timeouts: [],
       intervals: []
@@ -52,7 +49,7 @@ export default class Game {
     this.activePlayedSounds = []
 
     // inventory datas
-    this.playerObjectsDefault = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]
+    this.playerObjectsDefault = [0]
     this.playerObjects = [...this.playerObjectsDefault]
     this.playerProtectedObjects = [4, 5, 6, 7, 17, 23, 35]
 
@@ -193,11 +190,8 @@ export default class Game {
       case 'game':
         if (delta >= this.renderInterval) {
           const deltaTime = delta
-
-          if (this.mapLoading)
-            await this.gameplay.update(deltaTime);
-
           this.lastRenderTime = timestamp - (delta % this.renderInterval)
+          if (this.mapLoading) await this.gameplay.update(deltaTime);
         }
         break
 
@@ -431,8 +425,6 @@ export default class Game {
             <button class="book-close-button"></button>
           </div>
         </div>
-
-        <div class="delta-time-inventory text-white"></div>
       </div>`);
 
     this.$inventory.hide();

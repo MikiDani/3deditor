@@ -8,6 +8,8 @@ header("Access-Control-Allow-Headers: Content-Type");
 $directory = './data/';
 $ext = '.tuc';
 
+$mode = false;
+
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['ajax']) && isset($_POST['test'])) {
     $test = 'test';
     echo json_encode($test);
@@ -309,13 +311,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['ajax']) && isset($_POS
 
     $ext = basename($_POST['ext']);
     $ext = mb_strtolower($ext);
-
-    /*
-    if ($filename == 'maniac' || $filename == 'clear' || $filename == 'chees' || $filename == 'salad' || $filename == 'ketchup' || $filename == 'fridge') {
-        echo json_encode(['error' => 'This is DEMO .tuc file! You cannot save or overwrite it!']);
+    
+    if ($mode) {
+        echo json_encode(['error' => 'This is DEMO! You cannot save or overwrite it! download the code and use it: www.wer.hu']);
         exit;
     }
-    */
 
     $map_data = json_decode($_POST['mapdata'], true);
 
@@ -325,7 +325,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['ajax']) && isset($_POS
     }
     
     if(true) {
-        // TÖMÖRÍTETT
+        // PACKING
         if (file_put_contents($directory. DIRECTORY_SEPARATOR . $filename . '.' . $ext, gzencode(json_encode($map_data), 9))) {
             echo json_encode(['success' => 'Saving success!']);
         } else {
@@ -333,7 +333,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['ajax']) && isset($_POS
         }
         exit;
     } else {
-        // NEM TÖMÖRÍTETT
+        // NOT PACKING
         if (file_put_contents($directory . DIRECTORY_SEPARATOR . $filename . '.' . $ext, json_encode($map_data, JSON_PRETTY_PRINT))) {
             echo json_encode(['success' => 'Saving success!']);
         } else {
@@ -366,7 +366,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['ajax']) && isset($_POS
         exit;
     }
 
-    // TÖMÖRÍTETT
+    // PACKING
     if (file_put_contents($directory. DIRECTORY_SEPARATOR . '__saved_games__' . DIRECTORY_SEPARATOR . $filename . '.' . $ext, gzencode(json_encode($map_data), 9))) {
         echo json_encode(['success' => 'Saving success!']);
     } else {

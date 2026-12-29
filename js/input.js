@@ -232,13 +232,16 @@ export default class Input {
         if (this.game.startGameInfoText) {
           this.game.startGameInfoText = false
           this.game.waitingGameInfoText = false
+          this.game.move.active = false
           $('#text-box-text').html('')
+          // WAIT PLAYER
+          setTimeout(() => {
+            this.game.move.active = true
+          }, 4000)
         }
 
         this.game.sound.play(300 /* click1 */, { volume: 0.1, loop: false })
-
         this.game.menu.hideGameMessage()
-
         return;
       }
     })
@@ -309,7 +312,8 @@ export default class Input {
     });
 
     $(document).on('click', '#mouseorkey-selector', () => {
-      this.game.menu.hideGameMessage()
+      if (this.game.waitingGameInfoText) return;
+      $("#text-box").hide()
       this.changeMouseLock()
     });
 
@@ -900,8 +904,6 @@ export default class Input {
   }
 
   setupCameraControls() {
-    console.log(this.game.move.rotateDeg)
-
     this.game.rotateSpeed = THREE.MathUtils.degToRad(this.game.move.rotateDeg)
     this.game.keysPressed = new Set()
 

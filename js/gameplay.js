@@ -13,37 +13,22 @@ export default class Gameplay {
     this.heandChangeDistance = 0.5
   }
 
-  async waitForGameInfo(text) {
-    this.game.menu.clearAutoHideMessageTimer()
-
-    while (this.game.startGameInfoText || this.game.finishGameInfoText) {
-      $('#text-box-text').html(text)
-      $('#text-box').addClass('text-box-centered').show()
-      this.game.waitingGameInfoText = true
-      await new Promise(resolve => setTimeout(resolve, 50))
-    }
-  }
-
   async update(deltaTime) {
     // START / FINISH GAME INFO TEXT
     if (this.game.startGameInfoText || this.game.finishGameInfoText) {
-      const textName = this.game.startGameInfoText ? 'start_text' : 'finish_text'
-      const text = this.game.config.textdata.find(item => item.id == textName)?.text
+      if (!this.game.waitingGameInfoText) {
+        const textName = this.game.startGameInfoText ? 'start_text' : 'finish_text'
+        const text = this.game.config.textdata.find(item => item.id == textName)?.text
 
-      await this.waitForGameInfo(text)
+        $('#text-box-text').html(text)
+        $('#text-box').addClass('text-box-centered').show()
 
-      // START NEW GAME PLAYER WAITING
-      if (textName == 'start_text') {
-        this.game.move.active = false
-        // START GAME PLAYER WAIT
-        setTimeout(() => {
-          this.game.move.active = true
-        }, 4000)
-        this.game.move.active = false
+        this.game.waitingGameInfoText = true
       }
 
       return;
     }
+
     if (this.game.waitingGameInfoText) return;
 
     // MS AND TRIANGLE INFO
@@ -2407,8 +2392,6 @@ export default class Gameplay {
           this.game.playerMouse.selectedObject = null
           $("#cursor-text-box").hide().html('')
 
-          console.log('ITT 1: id:67')
-          
           $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51 }))
         }, 800)
       }
@@ -2463,7 +2446,6 @@ export default class Gameplay {
       case 102:
 
         setTimeout(() => {
-          console.log('ITT 2: id:102')
           this.game.playerMouse.cigarette = true
           $("#weapon3-selector").show()
           $(document).trigger($.Event('keydown', { key: '3', which: 51, keyCode: 51 }))

@@ -97,7 +97,6 @@ export default class Menu {
       <div id="menu-container">
         <div class="menu-container-bg"></div>
         <div class="full-size d-flex justify-content-center align-items-center">
-          <div class="delta-time-menu text-white"></div>
           <div id="first-interaction-container">
             <button id="first-interaction-button" class="btn btn-success text-white rounded-0">Start Game</button>
             <div id="spider"></div>
@@ -1254,15 +1253,7 @@ export default class Menu {
     }
 
     if (!this.game.filename || !this.game.ext || ( this.game.ext != 'stuc' && this.game.ext != 'local' )) {
-      console.log('Error: Not saved game selected!')
-
-      /*
-      $('#local-savegame-message').html(`<div class="text-center text-danger">Not saved game selected!</div>`)
-      setTimeout(() => {
-        $('#local-savegame-message').html('')
-      }, 4000);
-      */
-
+      // console.log('Error: Not saved game selected!')
       return false;
     }
 
@@ -1301,13 +1292,6 @@ export default class Menu {
 
   update(deltaTime) {
     if (!this.game.$menu.is(':visible')) { this.game.showHideOptions('menu') }
-    this.render(deltaTime)
-  }
-
-  render(deltaTime) {
-    $('.delta-time-menu').html(
-      deltaTime.toFixed(0)
-    )
   }
 
   refreshMainMenu() {
@@ -1366,9 +1350,6 @@ export default class Menu {
     this.game.mapVariableReset()
 
     this.game.mapLoading = false
-    this.game.filename = 'cottage'
-    this.game.ext = 'mtuc'
-
     this.game.play = false
     this.game.currentState = 'menu'
 

@@ -332,8 +332,6 @@ a:hover, button:hover, input:hover, textarea:hover {
     opacity: 0;
   }
 }
-.delta-time-menu,
-.delta-time-inventory,
 .delta-time-game {
   position: absolute;
   left: 10px;

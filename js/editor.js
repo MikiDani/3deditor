@@ -90,7 +90,7 @@ class AnimAction {
   static getInstanceCount() {
     return AnimAction.instanceCount;
   }
-  
+
   static setInstanceCount(value) {
     AnimAction.instanceCount = value;
   }
@@ -98,7 +98,7 @@ class AnimAction {
   static getEventIdCounter() {
     return AnimAction.eventIdCounter;
   }
-  
+
   static setEventIdCounter(value) {
     AnimAction.eventIdCounter = value;
   }
@@ -184,7 +184,7 @@ class Editor {
     delete this.map
     this.map = null
 
-    if (ext == 'mtuc') { 
+    if (ext == 'mtuc') {
       return this.map = {
         type: 'map',
         aid: 0,
@@ -290,7 +290,7 @@ class Editor {
       await this.loadMapData()
 
       // PLAYER POSITION COMPENSATION
-      if (this.map.player) {        
+      if (this.map.player) {
         this.map.player.z = this.map.player.z + 5
         this.map.player.fYaw = -this.map.player.fYaw
       }
@@ -396,20 +396,17 @@ class Editor {
     // MY HELPER
     if (false) {
       const chechId = 210
-  
+
       let selectedMeshStructure = this.findMeshById(this.map.structure, chechId)
       let selectedMeshData = this.map.data[this.map.aid].find(mesh => mesh.id == chechId)
 
       console.log('selectedMeshStructure: ', selectedMeshStructure)
-      console.log('selectedMeshData: ', selectedMeshData)      
+      console.log('selectedMeshData: ', selectedMeshData)
     }
 
     let now = performance.now()
 
-    console.log('loaded time: ', (now - this.startTime) / 1000);
-
-    // DELETE GHOST MESH
-    // this.map.data[0] = this.map.data[0].filter(mesh => mesh.id != 130)    
+    // console.log('loaded time: ', (now - this.startTime) / 1000);
   }
 
   async buildTexturesList(obj) {
@@ -486,10 +483,10 @@ class Editor {
           if (!this.animationPlayState) {
             this.animationPlayState = true
             this.map.animationState = null
-            
+
             this.mouse.selectedMeshId = null
             this.mouse.selectedMeshData = null
-            
+
             $(".frame-row").removeClass('bg-actual-frame')
             $('#animation-play-button').html('■').addClass('bg-stop')
             this.animationPlay()
@@ -627,7 +624,7 @@ class Editor {
 
   async loadTextures() {
     const response = await this.fetchData({ ajax: true, gettexturestructure: true })
-    if (response?.structure) {      
+    if (response?.structure) {
       let textData = await this.buildTexturesList(response.structure)
       await this.text.multiTextureLoad(textData) // console.log(this.text.pic)
     } else throw('Textures didn\'t load.');
@@ -730,12 +727,12 @@ class Editor {
         let options = ``;
         for(const file of response3.files) {
           let response4 = await this.fetchData({ ajax: true, load: true, filename: file.name, ext: file.extension, beingsdir:'_beings' });
-          if (response4?.data && response4?.structure) {            
-            this.beingsList[file.name] = {  
+          if (response4?.data && response4?.structure) {
+            this.beingsList[file.name] = {
               'boundingbox': this.graph.getObjectBoundingBoxSize(response4.data[0]).size,
               'animations': response4.animations
-            }            
-          } 
+            }
+          }
           options += `<option value="${file.name}">${file.name.toUpperCase()}</option>`
         }
         $("select[name='new-being-selector']").html(options)
@@ -769,8 +766,8 @@ class Editor {
 
   async loadMapData() {
     // DEFAULT MAP
-    let filename = 'cottage'; let ext = 'mtuc';
-    
+    let filename = 'demo'; let ext = 'mtuc';
+
     $("#modal-ext").val(ext)
     this.mapVariableReset(ext)
 
@@ -788,7 +785,7 @@ class Editor {
 
   async realtimeOptions(value) {
     // ON REALTIME
-    if (value) {      
+    if (value) {
       if (this.refreshScreenInterval) {
         clearInterval(this.refreshScreenInterval)
       }
@@ -971,7 +968,7 @@ class Editor {
         <div class="box-2-eye action-eye eye-switch" data-action-id="${animAction.id}">👁</div>
         <div class="box-2-move-up animaction-move" data-direction="-1" data-action-id="${animAction.id}">▲</div>
         <div class="box-2-move-down animaction-move" data-direction="1" data-action-id="${animAction.id}">▼</div>
-        <div class="box-2-delete animaction-delete" data-action-id="${animAction.id}">✖</div>        
+        <div class="box-2-delete animaction-delete" data-action-id="${animAction.id}">✖</div>
         <div class="container-head pb-3 pt-4 pb-4 box-2-bg">
           <span class="mx-3">Action Name:</span><input type="text" name="animaction-name" data-action-id="${animAction.id}" value="${animAction.name}" placeholder="Action Name ${animAction.id}" class="mx-3"> ID:<span class="ms-3 fw-bold">${animAction.id}.</span>
         </div>
@@ -1175,7 +1172,7 @@ class Editor {
     <div id="gameaction-container">`
 
     this.map.actions.forEach(animAction => {
-      if (parseInt(AnimAction.getEventIdCounter()) < parseInt(animAction.id)) {        
+      if (parseInt(AnimAction.getEventIdCounter()) < parseInt(animAction.id)) {
         AnimAction.setEventIdCounter(parseInt(animAction.id))
         console.log('UJ: ', AnimAction.getEventIdCounter())
       }
@@ -1255,7 +1252,7 @@ class Editor {
     // RECURSIVE
     let thisSelectedMeshData = this.map.data[this.map.aid].find(mesh => mesh.id === thisMeshElementStructure.id)
     if (thisSelectedMeshData.parent_id != null) {
-      let sendMeshStructure = this.findMeshById(this.map.structure, thisSelectedMeshData.parent_id)     
+      let sendMeshStructure = this.findMeshById(this.map.structure, thisSelectedMeshData.parent_id)
       if (sendMeshStructure) this.recursiveVisibleChangeClosest(sendMeshStructure);
     }
   }
@@ -1263,7 +1260,7 @@ class Editor {
   cloneStructure(originalNode, newParentId = null) {
     const newId = Mesh.getInstanceCount() + 1
     Mesh.setInstanceCount(newId)
-  
+
     // Mesh data copy and add new id
     const meshData = this.map.data[this.map.aid].find(m => m.id == originalNode.id)
     const meshCopy = this.deepCopy(meshData)
@@ -1285,7 +1282,7 @@ class Editor {
         structureCopy.child.push(newChild)
       }
     }
-  
+
     return structureCopy
   }
 
@@ -1299,7 +1296,7 @@ class Editor {
 
     for (let mesh of data) {
       if (!mesh || typeof mesh !== "object") continue;
-  
+
       if (mesh.id == meshId) {
         return mesh;
       }
@@ -1332,7 +1329,7 @@ class Editor {
     return null;
   }
 
-  getAllMeshTreeIds(data, ids = []) {      
+  getAllMeshTreeIds(data, ids = []) {
     if (data?.id) ids.push(data.id);
     if (data?.child && Array.isArray(data.child) && data.child.length > 0) for (let row of data.child) this.getAllMeshTreeIds(row, ids);
 
@@ -1343,13 +1340,13 @@ class Editor {
     if (!parent || !Array.isArray(parent)) return;
 
     for (let i = 0; i < parent.length; i++) {
-      if (parent[i].id == id) {        
+      if (parent[i].id == id) {
         // DELETE
         parent.splice(i, 1)
         // continue;
       }
 
-      if (parent[i]?.child && parent[i].child.length > 0) {        
+      if (parent[i]?.child && parent[i].child.length > 0) {
         this.deleteMeshParent(parent[i].child, id)
       }
     }
@@ -1358,7 +1355,7 @@ class Editor {
   findMeshBrothers(data, meshId) {
     // If null level
     let parentId = this.map.data[this.map.aid].find(element => element.id == meshId).parent_id
-    if (!parentId) {      
+    if (!parentId) {
       let returnData = []
       for (let mesh of data) {
         returnData.push(parseInt(mesh.id))
@@ -1426,7 +1423,7 @@ class Editor {
         if (locketTriangle) {
           if (selectedTriangle.locket) delete selectedTriangle.locket;
           if (locketTriangle.locket) delete locketTriangle.locket;
-  
+
           if (this.mouse?.selectedLock) this.mouse.selectedLock = null;
         }
       }
@@ -1474,7 +1471,7 @@ class Editor {
     this.clipboardMemory = storage == null || storage === "undefined" ? { tris: [], meshs: [] } : JSON.parse(storage);
   }
 
-  refreshClipboard() {    
+  refreshClipboard() {
     function isEmptyStructure(obj) {
       return Object.values(obj).every(
         (value) => Array.isArray(value) && value.length == 0
@@ -1496,7 +1493,7 @@ class Editor {
     // start
     $("#clipboard-content").html('')
     this.getClipboardMemory()
-    if (!isEmptyStructure(this.clipboardMemory)) {      
+    if (!isEmptyStructure(this.clipboardMemory)) {
       drawList(this.clipboardMemory, 'tris', 'Triangles:')
       drawList(this.clipboardMemory, 'meshs', 'Meshs:')
       $("#clipboard-container").show()
@@ -1530,7 +1527,7 @@ class Editor {
     $('#being-list').html('');
     if (this.map.beings && Array.isArray(this.map.beings) && this.map.beings.length > 0) {
       let element = `<ul>`;
-      this.map.beings.forEach(being => {    
+      this.map.beings.forEach(being => {
         let eyeIcon = being.visible ? 'eye-being-up' : 'eye-being-down';
         element += `
         <li data-being-id="${being.id}" class="being-element">
@@ -1560,7 +1557,7 @@ class Editor {
         })
         element += `</ul>`;
         $('#object-list').html(element)
-        if (this.mouse.selectedMeshId) this.selectedMeshClassChange(this.mouse.selectedMeshId);      
+        if (this.mouse.selectedMeshId) this.selectedMeshClassChange(this.mouse.selectedMeshId);
       }
     }
     this.triangleContainerShowOptions()
@@ -1576,7 +1573,7 @@ class Editor {
     $('#object-eat').val(eat);
   }
 
-  refreshEattypeInput(eattype) {    
+  refreshEattypeInput(eattype) {
     $('#object-eattype').val(eattype);
   }
 
@@ -1588,10 +1585,10 @@ class Editor {
     $('#object-text').val(text);
   }
 
-  refreshAnimationsList() {    
+  refreshAnimationsList() {
     if (this.map.animations && typeof this.map.animations == 'object') {
       // animations-list
-      $('#animations-list').html('');  
+      $('#animations-list').html('');
       let elements = ``;
       for (let index = 0; index < this.map.animations.length; index++) {
         const animation = this.map.animations[index]
@@ -1604,7 +1601,7 @@ class Editor {
       $('#animations-frames-list').html('')
       if (this.mouse.selectedAnimationIndex != null) {
         $('#animations-frames').show()
-        const selectedAnimation = this.map.animations[this.mouse.selectedAnimationIndex]        
+        const selectedAnimation = this.map.animations[this.mouse.selectedAnimationIndex]
         if (selectedAnimation && Object.keys(selectedAnimation[1]).length > 0) {
           let elements2 = ``;
           selectedAnimation[1].forEach((row, index) => {
@@ -1748,7 +1745,7 @@ class Editor {
       </li>`;
 
       if (Array.isArray(meshData.tris) && meshData.tris.length > 0) {
-        let show = Number(item.status) ? 'block' : 'none'; 
+        let show = Number(item.status) ? 'block' : 'none';
         element += `<ul data-parent-id="${item.id}" style="display:${show};">`;
         meshData.tris.forEach(tri => {
           element += `<li data-id="${tri.id}" class="tri-list">${tri.name}</li>`;
@@ -1914,7 +1911,7 @@ class Editor {
 
   fileListElementsMake(mode, listElements, showInput, isTextures) {
     this.listElelmentsLength = listElements.length
-    
+
     showInput ? $("#modal-input").show() : $("#modal-input").hide();
     showInput ? $("#modal-file").show() : $("#modal-file").hide();
 
@@ -1932,7 +1929,7 @@ class Editor {
 
       if (this.textureDir.length == 2) {
         $("#modal-file").show(); $("#modal-input").hide();
-      } 
+      }
     } else {
       $("#modal-file").hide()
     }
@@ -2006,7 +2003,7 @@ class Editor {
     let selectedMesh = this.map.data[this.map.aid].find(mesh => mesh.id == this.mouse.selectedMeshId)
     $("#actions .list").html('')
     let elements = ''
-  
+
     if (selectedMesh?.actions && selectedMesh.actions.length > 0) {
       selectedMesh.actions.forEach((actionId, index) => {
         let actionObj = this.map.actions.find(act => act.id == actionId)
@@ -2023,7 +2020,7 @@ class Editor {
     } else {
       elements = '<div class="inline-block text-center w-100 mb-3"><span>None</span></div>'
     }
-  
+
     $("#actions .list").html(elements)
   }
 
@@ -2045,7 +2042,7 @@ class Editor {
     }
   }
 
-  objectNameAndTextInfo() {    
+  objectNameAndTextInfo() {
     if (this.mouse.selectedMeshId !== null) {
       $("#selected-mesh-name-container").show()
       $("#selected-mesh-text-container").show()
@@ -2083,7 +2080,7 @@ class Editor {
         if (event.key == '6')
           if (clone.mouse?.selectedMeshId) $("#add-new-rec").trigger('click');
           else { $("#add-new-rec").addClass('bg-red-p'); setTimeout(() => { $("#add-new-rec").removeClass('bg-red-p')}, 100) }
- 
+
         if (event.key == 'F6') $(".reset-center-button[data-name='XYview-canvas']").trigger('click');
         if (event.key == 'F7') $(".reset-center-button[data-name='XZview-canvas']").trigger('click');
         if (event.key == 'F8') $(".reset-center-button[data-name='ZYview-canvas']").trigger('click');
@@ -2156,7 +2153,7 @@ class Editor {
     });
 
     // FILE EXTENSION CHANGE
-    $(document).on('change', '#modal-ext', function() {      
+    $(document).on('change', '#modal-ext', function() {
       let result = confirm(`Are you sure you want to change the file type? This may result in data loss!`)
       if (result) {
         let ext = $(this).val()
@@ -2202,15 +2199,15 @@ class Editor {
     $(document).on('click', "#actions button[name='add-action']", function() {
       const selectedActionId = parseInt($("select[name='actions-selector']").val())
       const selectedMesh = clone.map.data[clone.map.aid].find(mesh => mesh.id == clone.mouse.selectedMeshId)
-    
+
       if (!selectedMesh) return
       if (!selectedMesh.actions) selectedMesh.actions = []
-    
+
       // ADDED ONLY IF NOT ISSET
       if (!selectedMesh.actions.includes(selectedActionId)) {
         selectedMesh.actions.push(selectedActionId)
       }
-    
+
       clone.refreshActionList()
     })
 
@@ -2218,12 +2215,12 @@ class Editor {
     $(document).on('click', ".delete-action", function() {
       let meshId = parseInt($(this).attr('data-mesh-id'))
       let actionIndexId = parseInt($(this).attr('data-actionindex-id'))
-    
+
       let selectedMesh = clone.map.data[clone.map.aid].find(mesh => mesh.id == meshId)
       if (selectedMesh && Array.isArray(selectedMesh.actions)) {
         selectedMesh.actions.splice(actionIndexId, 1)
       }
-    
+
       clone.refreshActionList()
     });
 
@@ -2270,10 +2267,10 @@ class Editor {
     $(document).on('click', "#modal-add-action", () => {
       const maxId = Math.max(0, ...this.map.actions.map(a => a.id || 0))
       AnimAction.setInstanceCount(maxId)
-    
+
       const newAction = new AnimAction()
       this.map.actions.push(newAction)
-    
+
       let element = this.gameActionsElementMaker(newAction)
       $("#gameaction-container").append(element)
     });
@@ -2281,7 +2278,7 @@ class Editor {
     // DELETE ANIMACTION
     $(document).on('click', ".animaction-delete", function() {
       let animActionId = $(this).attr('data-action-id')
-      
+
       let trueDelete = (confirm(`Are you seure delete the id:${animActionId} Animacion Action?`)) ? true : false;
       if (trueDelete) {
         let index = clone.map.actions.findIndex(data => data.id == animActionId)
@@ -2334,7 +2331,7 @@ class Editor {
 
       let index = clone.map.actions.findIndex(data => data.id == animActionId)
       if (index !== -1) {
-        
+
         let firstEventIndex = clone.map.actions[index].events.findIndex(event => event.id == animEventId)
         let secondEventIndex = firstEventIndex + animacionDirection
 
@@ -2347,7 +2344,7 @@ class Editor {
           clone.gameActionsListMaker()
 
           $(`.close-all-event[data-action-id='${animActionId}']`).trigger('click')
-        } else {          
+        } else {
           buttonElement.addClass('bg-red')
           setTimeout(()=>{buttonElement.removeClass('bg-red')},100)
         }
@@ -2362,18 +2359,18 @@ class Editor {
       if (animActionId && animEventId) {
         // event
         let buttonElement = $(`.eye-switch[data-action-id='${animActionId}'][data-event-id='${animEventId}']`)
-  
+
         buttonElement.addClass('bg-orange')
         await clone.wait(60)
         buttonElement.removeClass('bg-orange')
-  
+
         let container = $(`.eye-container[data-action-id='${animActionId}'][data-event-id='${animEventId}']`);
         container.toggle(0, function () {
           if ($(this).is(':visible')) buttonElement.text('👁'); else buttonElement.text('═');
         });
       } else if (animActionId) {
         // action
-        let buttonElement = $(`.action-eye.eye-switch[data-action-id='${animActionId}']`)       
+        let buttonElement = $(`.action-eye.eye-switch[data-action-id='${animActionId}']`)
 
         buttonElement.addClass('bg-orange')
         await clone.wait(60)
@@ -2410,7 +2407,7 @@ class Editor {
       if (animActionRow) {
         animActionRow.name = $(event.target).val().toUpperCase()
         $(event.target).val(animActionRow.name)
-      } 
+      }
     });
 
     // DISTANCE-FAR
@@ -2448,7 +2445,7 @@ class Editor {
     $(document).on('change', "select[name='click']", (event) => {
       let selectedActionId = $(event.target).attr('data-action-id')
       const animActionRow = AnimAction.findActionById(clone, selectedActionId)
-      if (animActionRow) animActionRow.conditions.click = $(event.target).val()        
+      if (animActionRow) animActionRow.conditions.click = $(event.target).val()
     });
 
     // BUTTONS
@@ -2459,10 +2456,10 @@ class Editor {
       const animActionRow = AnimAction.findActionById(clone, selectedActionId)
       if (animActionRow) {
         let objectId = parseInt($(`select[name='${selectedElementName}'][data-action-id='${selectedActionId}']`).val())
-        let objectDatas = animActionRow.conditions[selectedElementName]        
+        let objectDatas = animActionRow.conditions[selectedElementName]
         if (isNaN(objectId) || objectDatas.includes(objectId)) {
           event.preventDefault(); event.stopPropagation();
-        } else {          
+        } else {
           objectDatas.push(objectId)
           $(`.action-selected-box-container[data-action-id='${selectedActionId}']`).html(this.arrayElementMaker(selectedElementName, selectedActionId, animActionRow.conditions[selectedElementName]))
         }
@@ -2515,7 +2512,7 @@ class Editor {
     });
 
     //////////
-    // EVENT 
+    // EVENT
 
     // ADD EVENT
     $(document).on('click', ".add-event", function(event) {
@@ -2547,7 +2544,7 @@ class Editor {
       let selectedActionId = $(event.target).attr('data-action-id')
       let selectedEventId = $(event.target).attr('data-event-id')
       const animActionRow = AnimAction.findActionById(clone, selectedActionId)
-      if (animActionRow) {  
+      if (animActionRow) {
         const eventRow = AnimAction.findEventById(animActionRow, selectedEventId)
         eventRow.timer = $(event.target).val()
         $(`input[name='timer'][data-action-id='${selectedActionId}'][data-event-id='${selectedEventId}']`).val(parseInt($(event.target).val()))
@@ -2581,7 +2578,7 @@ class Editor {
       let selectedActionId = $(event.target).attr('data-action-id')
       let selectedEventId = $(event.target).attr('data-event-id')
       const animActionRow = AnimAction.findActionById(clone, selectedActionId)
-      if (animActionRow) {  
+      if (animActionRow) {
         const eventRow = AnimAction.findEventById(animActionRow, selectedEventId)
         eventRow.interval[1] = parseInt($(event.target).val())
         $(`input[name='interval-counter'][data-action-id='${selectedActionId}'][data-event-id='${selectedEventId}']`).val(parseInt($(event.target).val()))
@@ -2659,7 +2656,7 @@ class Editor {
       let moveFxId = parseInt($(event.target).attr('data-movefx-id'))
       const animActionRow = AnimAction.findActionById(clone, selectedActionId)
       if (animActionRow) {
-        const eventRow = AnimAction.findEventById(animActionRow, selectedEventId)        
+        const eventRow = AnimAction.findEventById(animActionRow, selectedEventId)
         let index = eventRow[selectedElementName].findIndex( ([x, y]) => x == meshId && y == moveFxId )
         if (index != -1) {
           eventRow[selectedElementName].splice(index, 1)
@@ -2748,7 +2745,7 @@ class Editor {
       let beingfxId = parseInt($(event.target).attr('data-beingfx-id'))
       const animActionRow = AnimAction.findActionById(clone, selectedActionId)
       if (animActionRow) {
-        const eventRow = AnimAction.findEventById(animActionRow, selectedEventId)        
+        const eventRow = AnimAction.findEventById(animActionRow, selectedEventId)
         let index = eventRow[selectedElementName].findIndex( ([x, y]) => x == beingId && y == beingfxId )
         if (index != -1) {
           eventRow[selectedElementName].splice(index, 1)
@@ -2805,7 +2802,7 @@ class Editor {
 
       if (filename1 && filename2) {
         let actdir = clone.makeDirStructure()
-  
+
         let response = await clone.fetchData({ ajax: true, actdir: actdir, filename1: filename1, filename2: filename2 })
         if (response?.success) {
           $('#modal-file').val('')
@@ -2870,7 +2867,7 @@ class Editor {
           clone.mouseVariableReset()
           $("#selected-mesh-container, #selected-texture-container, #selected-tri-container, #selected-locket-container").hide()
           $("#filename").html('noname')
-          
+
           clone.backButtonDesign(); clone.refreshLightsList(); clone.refreshBeingsList();
           clone.refreshFrameSelect(); clone.refreshObjectList();
           clone.refreshAnimationsList(); clone.fullRefreshCanvasGraphics();
@@ -3224,7 +3221,7 @@ class Editor {
       if (this.textureDir.length > 0) {
         this.textureDir.pop()
         await clone.textureFunction('textures')
-      }      
+      }
     });
 
     // TEXTURE INPUTOK MIATT
@@ -3253,9 +3250,9 @@ class Editor {
           $(this).removeClass("list-selected-file")
         });
 
-        let mode = $("#modal-container").attr('data-mode')        
+        let mode = $("#modal-container").attr('data-mode')
         let buttonText = clone.modalActionButtonText(mode, mode == 'textures' ? true : false)
-  
+
         $("#modal-container .modal-action-button").html(buttonText).prop('disabled', true)
         $("#modal-container .modal-delete-button").prop('disabled', true)
         $('#modal-input').val('')
@@ -3269,10 +3266,10 @@ class Editor {
         $("#modal-content .list-element").each(function() {
           $(this).removeClass("list-selected-file")
         });
-  
+
         let mode = $("#modal-container").attr('data-mode')
         let isTextures = mode == 'textures' ? true : false;
-        
+
         let filename = $(this).attr('data-filename')
 
         let ext = ''
@@ -3305,7 +3302,7 @@ class Editor {
     });
 
     $(document).on('mousedown', '.textres-open-close-button', function() {
-      clone.texturesOpenCLoseButton = !clone.texturesOpenCLoseButton;    
+      clone.texturesOpenCLoseButton = !clone.texturesOpenCLoseButton;
       if (clone.texturesOpenCLoseButton) {
         $(this).addClass('rotate-icon-90')
         // Kinyitás
@@ -3318,10 +3315,10 @@ class Editor {
     });
 
     // AJAX ACTION BUTTON
-    $(document).on('click', "#modal-container .modal-action-button", async function() {      
+    $(document).on('click', "#modal-container .modal-action-button", async function() {
       let mode = $("#modal-container").attr('data-mode')
       let filename = $(this).attr('data-filename')
-      
+
       // AJAX LOAD
       if (mode == 'load' && filename) {
         let ext = $(this).attr('data-ext')
@@ -3381,7 +3378,7 @@ class Editor {
 
           const responseSave = await clone.fetchData({ ajax: true, save: true, filename, ext: ext, mapdata: saveMapData }); // console.log('response:'); console.log(responseSave);
           if (responseSave?.success) {
-            $("#modal-message").html(`<div class="text-center text-success">${responseSave?.success}</div>`)            
+            $("#modal-message").html(`<div class="text-center text-success">${responseSave?.success}</div>`)
             $("#filename").html(filename)
             setTimeout(() => {
               $("#modal-close").trigger('click')
@@ -3396,12 +3393,12 @@ class Editor {
 
       // AJAX IMPORT
       if (mode == 'import' && filename) {
-        let ext = $(this).attr('data-ext')       
+        let ext = $(this).attr('data-ext')
 
         const response = await clone.fetchData({ ajax: true, load: true, filename: filename, ext: ext }); // console.log(response)
         if (response?.data && response?.structure) {
           clone.saveMapMemory('save')
-          
+
           let importData = response.data[0]
 
           let lastIdNumber = Mesh.getInstanceCount() + 1;
@@ -3421,7 +3418,7 @@ class Editor {
             };
           });
 
-          const importStructure = clone.getStructureRecursive(response.structure, idMapping)          
+          const importStructure = clone.getStructureRecursive(response.structure, idMapping)
 
           let selectedMapData = clone.map.data[clone.map.aid].find(obj => obj.id == clone.mouse.selectedMeshId)
           let selectedStructureData = clone.findMeshById(clone.map.structure, clone.mouse.selectedMeshId)
@@ -3445,9 +3442,9 @@ class Editor {
             selectedStructureData.child.push(...importStructure)
 
             clone.refreshObjectList(); clone.fullRefreshCanvasGraphics();
-  
+
             $("#modal-message").html('<div class="text-center text-success">successfully imported!</div>')
-  
+
             setTimeout(() => {
               $("#modal-close").click()
               $('#modal-input').val('')
@@ -3474,7 +3471,7 @@ class Editor {
               formData.append('addgetdirs', clone.makeDirStructure());
               formData.append('filedata', file);
 
-              await clone.fetchDataFile(formData).then(response => {                
+              await clone.fetchDataFile(formData).then(response => {
                 if (response?.success) {
                   $('#modal-file').val('')
                   clone.textureFunction('textures')
@@ -3502,12 +3499,12 @@ class Editor {
               $("#modal-message").html(`<span class="text-center text-danger">${checkFile?.error}</span>`)
               setTimeout(() => { $("#modal-message").html('') }, 4000)
             }
-  
+
           } else {
             // NEW DIR
             let addgetdirs = clone.makeDirStructure()
-  
-            const responseNewDir = await clone.fetchData({ ajax: true, addgetdirs: addgetdirs, newdirname: filename })  
+
+            const responseNewDir = await clone.fetchData({ ajax: true, addgetdirs: addgetdirs, newdirname: filename })
             if (responseNewDir?.success) {
               $("#modal-input").val('')
               await clone.textureFunction(mode)
@@ -3533,10 +3530,10 @@ class Editor {
       if (mode == 'load' || mode == 'save') {
         // DELETE FILE
         let filename = $("#modal-container .modal-action-button").attr('data-filename')
-        let ext = $("#modal-container .modal-action-button").attr('data-ext')    
+        let ext = $("#modal-container .modal-action-button").attr('data-ext')
 
         let trueDelete = false;
-        const checkFile = await clone.fetchData({ ajax: true, issetfile: true, filename: filename, ext: ext }); 
+        const checkFile = await clone.fetchData({ ajax: true, issetfile: true, filename: filename, ext: ext });
         if (checkFile[0]) trueDelete = (confirm(`File is isset: ${filename}.${ext} Are you seure delete?`)) ? true : false;
 
         if (trueDelete) {
@@ -3565,7 +3562,7 @@ class Editor {
         if (trueDelete) {
           let addgetdirs = clone.makeDirStructure()
 
-          const checkFile = await clone.fetchData({ ajax: true, addgetdirs: addgetdirs, deletedirname: deletedirname });  
+          const checkFile = await clone.fetchData({ ajax: true, addgetdirs: addgetdirs, deletedirname: deletedirname });
           if (checkFile) {
             $("#modal-input").val('')
             await clone.textureFunction('textures')
@@ -3575,7 +3572,7 @@ class Editor {
     });
 
     $(document).on('input', "#modal-input", function() {
-      let value = $(this).val()      
+      let value = $(this).val()
       let actionButton = $("#modal-container .modal-action-button")
 
       if (value.length > 0) {
@@ -3661,7 +3658,7 @@ class Editor {
     this.refreshToolbar()
 
     $(".toolbar-icon").on('click', function() {
-      clone.resetModePoint()  
+      clone.resetModePoint()
 
       let mode = $(this).attr('data-mode')
       if (mode == 'exception') {
@@ -3711,7 +3708,7 @@ class Editor {
           selectedMesh.name = value; $(this).val(value);
           $("#object-list").find(`[data-id='${selectedMesh.id}']`).text(selectedMesh.name)
           clone.refreshObjectList(); clone.fullRefreshCanvasGraphics();
-        }        
+        }
       }, 100);
     })
 
@@ -3794,7 +3791,7 @@ class Editor {
       ///////////////////////
       // canvas window click
       $(`#${name}`).on('mousedown', async function (event) {
-        if (clone.mouse.mode == 'move') $('body').addClass('cursor-move'); 
+        if (clone.mouse.mode == 'move') $('body').addClass('cursor-move');
 
         clone.selectedView = name
         clone.mouse.isOk = name
@@ -3870,16 +3867,16 @@ class Editor {
           const thisStructure = clone.options.grebsLast ? findedList.reverse()[0] : findedList[0];
           if (thisStructure) {
             await clone.recursiveVisibleChangeClosest(thisStructure)
-  
+
             clone.refreshObjectList()
             clone.fullRefreshCanvasGraphics()
             $(document).find("#object-list").find(`li[data-id='${thisStructure.id}']`).trigger('click')
-  
+
             const $list = $("#object-list")
             const $target = $list.find(`li[data-id='${thisStructure.id}']`)
-  
+
             $target.trigger('click')
-  
+
             $list.animate({
               scrollTop: $list.scrollTop() + $target.position().top
             }, 300)
@@ -3969,7 +3966,7 @@ class Editor {
                 }
 
                 clone.newTriSide = !clone.newTriSide
-                
+
                 $("#add-new-tri.toolbar-icon").removeClass('add-triangle-1 add-triangle-2')
                 clone.newTriSide ? $("#add-new-tri.toolbar-icon").addClass('add-triangle-1') : $("#add-new-tri.toolbar-icon").addClass('add-triangle-2');
 
@@ -4022,7 +4019,7 @@ class Editor {
                 let ta1 = new Vec2D(1 - clone.mouse.addRec.texture1[0].v, 1 - clone.mouse.addRec.texture1[0].u);
                 let ta2 = new Vec2D(1 - clone.mouse.addRec.texture1[1].v, 1 - clone.mouse.addRec.texture1[1].u);
                 let ta3 = new Vec2D(1 - clone.mouse.addRec.texture1[2].v, 1 - clone.mouse.addRec.texture1[2].u);
-                
+
                 let newTriangleName = 'Rec-New-A-' + Math.floor(Math.random()*99999)
                 let newTri1 = new Triangle(new Vec3D(t1_0.x, t1_0.y, t1_0.z), new Vec3D(t1_1.x, t1_1.y, t1_1.z), new Vec3D(t1_2.x, t1_2.y, t1_2.z), ta1, ta2, ta3, undefined, [255, 200, 40, 1], false, newTriangleName)
 
@@ -4035,7 +4032,7 @@ class Editor {
                 let tb3 = new Vec2D(1 - clone.mouse.addRec.texture2[2].v, 1 - clone.mouse.addRec.texture2[2].u);
 
                 let newTriangleName2 = 'Rec-New-B-' + Math.floor(Math.random()*99999)
-                
+
                 let newTri2 = new Triangle(new Vec3D(t2_0.x, t2_0.y, t2_0.z), new Vec3D(t2_1.x, t2_1.y, t2_1.z), new Vec3D(t2_2.x, t2_2.y, t2_2.z), tb1, tb2, tb3, undefined, [255, 200, 40, 1], false, newTriangleName2)
 
                 newTri1.locket = newTri2.id
@@ -4086,15 +4083,15 @@ class Editor {
           clone.mouse.endX = event.clientX - rect.left
           clone.mouse.endY = event.clientY - rect.top
           clone.mouse.isMouseDown = false
-  
+
           // Koordináták eltolásának számítása
           const deltaX = clone.mouse.endX - clone.mouse.startX;
           const deltaY = clone.mouse.endY - clone.mouse.startY;
           // console.log(`Mouse moved: ΔX=${deltaX}, ΔY=${deltaY}`)
-  
+
           clone.views[name].posX -= deltaX
           clone.views[name].posY -= deltaY
-  
+
           clone.fullRefreshCanvasGraphics()
         }
       });
@@ -4105,7 +4102,7 @@ class Editor {
         this.graph.vCamera.y = this.graph.playerPos.y
         this.graph.vCamera.z = this.graph.playerPos.z
         this.graph.fYaw = this.graph.playerPos.fYaw
-        this.graph.fXaw = this.graph.playerPos.fXaw      
+        this.graph.fXaw = this.graph.playerPos.fXaw
         this.fullRefreshCanvasGraphics()
       });
 
@@ -4117,13 +4114,13 @@ class Editor {
           this.map.player.x = parseFloat(this.graph.vCamera.x.toFixed(2))
           this.map.player.y = parseFloat(this.graph.vCamera.y.toFixed(2))
           this.map.player.z = parseFloat(this.graph.vCamera.z.toFixed(2))
-  
+
           $("input[name='player-x']").val(this.map.player.x)
           $("input[name='player-y']").val(this.map.player.y)
           $("input[name='player-z']").val(this.map.player.z)
           $("input[name='player-fXaw']").val(this.map.player.fXaw)
           $("input[name='player-fYaw']").val(this.map.player.fYaw)
-  
+
           this.fullRefreshCanvasGraphics()
         }
       });
@@ -4185,7 +4182,7 @@ class Editor {
         $('#object-list').find('.list-triangle-locket').removeClass('list-triangle-locket')
         $('#selected-tri-container').hide()
         clone.fullRefreshCanvasGraphics()
-        
+
         if (this.mouse.addRec.mode == false) {
           this.mouse.addRec.mode = true
           $('#add-new-rec').addClass('green2')
@@ -4307,7 +4304,7 @@ class Editor {
         }
 
         clone.fullRefreshCanvasGraphics()
-                
+
       } else $(this).addClass('bg-danger');
 
       setTimeout(() => {
@@ -4383,11 +4380,11 @@ class Editor {
         }
 
         let mapDataSelected = clone.map.data[clone.map.aid].find(element => element.id == this.mouse.selectedMeshId)
-        let mapStructureSelected = clone.findMeshById(clone.map.structure, this.mouse.selectedMeshId)       
+        let mapStructureSelected = clone.findMeshById(clone.map.structure, this.mouse.selectedMeshId)
 
         mapStructureSelected.status = 1; mapStructureSelected.visible = true;
 
-        if (Array.isArray(this.clipboardMemory.tris) && this.clipboardMemory.tris.length > 0) {  
+        if (Array.isArray(this.clipboardMemory.tris) && this.clipboardMemory.tris.length > 0) {
           const copied = newIdWidthTris(this.clipboardMemory)
           mapDataSelected.tris.push(...copied)
 
@@ -4483,7 +4480,7 @@ class Editor {
         clone.fullRefreshCanvasGraphics()
       }
     });
-    
+
     // SCROLL WINDOW SPEED
     const ids = ['light-list', 'beings-list'] // 'object-list'
     $.each(ids, function(_, id) {
@@ -4495,9 +4492,9 @@ class Editor {
 
     // MOVE MASH AND TRIANGLE
     $(".grid-item.arrow").on('click', function () {
-      let mode = $(this).attr('data-mode')      
+      let mode = $(this).attr('data-mode')
       if (clone.selectedView != null && clone.selectedView != 'screen-canvas') {
-        
+
         if ((mode == 'mesh' && clone.mouse.selectedMeshId && !clone.mouse.selectedTri) ||
             (mode == 'rectangle' && clone.mouse.selectedTri?.id && clone.mouse.selectedLock?.id)) {
 
@@ -4509,7 +4506,7 @@ class Editor {
           const directionX = parseInt($(this).attr("data-direction-x"))
           const directionY = parseInt($(this).attr("data-direction-y"))
           const directionSign = parseInt($(this).attr("data-direction-sign"))
-          const axis = $(this).attr("data-axis") 
+          const axis = $(this).attr("data-axis")
 
           let transformData = {
             type: type,
@@ -4612,9 +4609,9 @@ class Editor {
     });
 
     $(`select[name='tri-normal']`).on('input focus', function () {
-      if (typeof clone.mouse.selectedTri.id !== 'undefined') {        
+      if (typeof clone.mouse.selectedTri.id !== 'undefined') {
         const raw = $(this).val()
-        const value = raw === "true" ? true : raw === "false" ? false : undefined        
+        const value = raw === "true" ? true : raw === "false" ? false : undefined
         // console.log(value)
         clone.mouse.selectedTri.normal = value
         clone.fullRefreshCanvasGraphics()
@@ -4646,10 +4643,10 @@ class Editor {
       }
     });
 
-    $(`input[name='tri-animspeed']`).on('input focus', function () {      
+    $(`input[name='tri-animspeed']`).on('input focus', function () {
       if (typeof clone.mouse.selectedTri.id !== 'undefined') {
         clone.mouse.selectedTri.texture.animspeed = parseInt($(this).val())
-        if(clone.mouse.selectedLock) {          
+        if(clone.mouse.selectedLock) {
           clone.mouse.selectedLock.texture.animspeed = parseInt($(this).val())
         }
         clone.fullRefreshCanvasGraphics()
@@ -4745,21 +4742,21 @@ class Editor {
             let r = clone.mouse.addRec.r || 1;
             // Az aktuálisan módosított érték frissítése
             clone.mouse.selectedTri[type][num][axis] = parseFloat($(this).val());
-  
+
             // Szinkronizáljuk a lock háromszöget az alábbiak szerint:
             // Feltételezzük, hogy a háromszög csúcspontjai egy tömbben szerepelnek, pl. selectedTri[type] = [p0, p1, p2]
             let tri = clone.mouse.selectedTri[type];
             let lock = clone.mouse.selectedLock[type];
-  
-            // Frissítés: 
+
+            // Frissítés:
             // Lock háromszög 0. pontja: egyenlő a selectedTri 0. pontjával:
             lock[0].u = tri[0].u;
             lock[0].v = tri[0].v;
-  
+
             // Lock háromszög 1. pontja: egyenlő a selectedTri 2. pontjával:
             lock[1].u = tri[2].u;
             lock[1].v = tri[2].v;
-  
+
             // Lock háromszög 2. pontja: inverz a selectedTri 1. pontjából:
             lock[2].u = r - tri[1].u;
             lock[2].v = r - tri[1].v;
@@ -4788,7 +4785,7 @@ class Editor {
     });
 
     $(`input[id='selected-tri-name-1']`).on('input', function (event) {
-      event.stopImmediatePropagation()      
+      event.stopImmediatePropagation()
       if (typeof clone.mouse.selectedTri.id !== 'undefined' && typeof clone.mouse.selectedLock.id !== 'undefined') {
         clone.mouse.selectedTri.name = $(this).val()
         let triangle = clone.map.data[clone.map.aid].flatMap(obj => obj.tris).find(triangle => triangle.id == clone.mouse.selectedTri.id)
@@ -4803,7 +4800,7 @@ class Editor {
 
       if (typeof clone.mouse.selectedLock.id !== 'undefined') {
         clone.mouse.selectedLock.name = $(this).val()
-        
+
         let triangle = clone.map.data[clone.map.aid].flatMap(obj => obj.tris).find(triangle => triangle.id == clone.mouse.selectedLock.id)
         triangle.name = $(this).val()
         $(document).find("#object-list").find(`li[data-id='${clone.mouse.selectedLock.id}']`).html($(this).val())
@@ -4874,24 +4871,24 @@ class Editor {
               let brotherTriId = $(e.target).attr('data-id')
               let parentMeshData = clone.map.data[clone.map.aid].find(mesh => mesh.id == clone.mouse.selectedMeshId)
               let findBrother = parentMeshData.tris.find(list => list.id == brotherTriId && list.id != clone.mouse.selectedTri.id)
-  
+
               if (findBrother) {
                 if (!findBrother?.locket) {
                   // save brother locket id-s
                   clone.mouse.selectedTri.locket = findBrother.id
                   findBrother.locket = clone.mouse.selectedTri.id
-  
+
                   clone.mouse.selectedLock = findBrother
-  
+
                   $(document).find(`li[data-id='${clone.mouse.selectedTri.locket}']`).addClass('list-triangle-locket').append('<span class="menu-icon menu-icon-pos-1 delete-locket"></span>')
-  
+
                   clone.refreshLocketDatas(clone.mouse.selectedTri, findBrother)
-  
+
                   $("#selected-tri-container").hide(); $("#selected-mesh-container").hide();
                   $("#selected-locket-container").show()
 
                   clone.fullRefreshCanvasGraphics()
-  
+
                 } else alert(`The selected triangle already has another sibling assigned to it. ${findBrother.locket}`);
               } else alert(`You can only choose a sibling of the triangle!`);
             }
@@ -4924,7 +4921,7 @@ class Editor {
       let visibleData = this.makeVisibleData()
 
       console.log(visibleData)
-      
+
       this.map.animations.push([name, [], visibleData])
 
       this.refreshAnimationsList()
@@ -4936,7 +4933,7 @@ class Editor {
         const index = clone.mouse.selectedAnimationIndex
         const selectedFrame = $("select[name='animations-select-frame']").val()
         const segment = $("input[name='animations-select-segment']").val()
-        if (index != null && selectedFrame != null && segment != null) {          
+        if (index != null && selectedFrame != null && segment != null) {
           this.map.animations[index][1].push([selectedFrame, segment])
           this.refreshAnimationsList()
         }
@@ -5033,10 +5030,10 @@ class Editor {
       if (clone.isResizing) {
         let diffY = e.clientY - clone.startY
         let newHeight = clone.startHeight + diffY
-        
+
         if (newHeight < 51) newHeight = 50
         if (newHeight > 600) newHeight = 600
-        
+
         $(`#${clone.typeName}-list`).height(newHeight);
       }
     });
@@ -5057,7 +5054,7 @@ class Editor {
     });
 
     // SHOW/HIDE ALL LIGHT
-    $(document).on('click', '#light-show-hide', function() {      
+    $(document).on('click', '#light-show-hide', function() {
       clone.options.showAllLights = !clone.options.showAllLights
       clone.refreshLightsShowHideButton()
     });
@@ -5086,8 +5083,8 @@ class Editor {
         $("input[name='selected-light-name']").val(selectedLightData.name)
         $("input[name='light-p-X']").val(selectedLightData.p.x); $("input[name='light-p-Y']").val(selectedLightData.p.y); $("input[name='light-p-Z']").val(selectedLightData.p.z);
         $("input[name='light-color']").val(selectedLightData.color); $("input[name='light-intensity']").val(selectedLightData.intensity); $("input[name='light-distance']").val(selectedLightData.distance);
-        $("select[name='light-type']").val(selectedLightData.type); $("select[name='light-edit-color']").val(selectedLightData.editcolor); 
-        
+        $("select[name='light-type']").val(selectedLightData.type); $("select[name='light-edit-color']").val(selectedLightData.editcolor);
+
         $("select[name='light-active']").val(selectedLightData.active ? '1' : '0')
 
         console.log('selectedLightData.type: ', selectedLightData.type)
@@ -5122,10 +5119,10 @@ class Editor {
 
     // SELECT
     $(document).on("change", "select[name='light-type'], select[name='light-edit-color'], select[name='light-active']", function() {
-      let variableName = $(this).attr('data-name')      
+      let variableName = $(this).attr('data-name')
       let value = $(this).val() == 1 ? true : false;
 
-      clone.mouse.selectedLightData[variableName] = value      
+      clone.mouse.selectedLightData[variableName] = value
     });
 
     // DELETE LIGHT
@@ -5171,7 +5168,7 @@ class Editor {
             $(`.light-element[data-light-id='${clone.mouse.selectedLightId}']`).trigger('click')
           }, 20)
         }
-      }      
+      }
     });
 
     // DUPLICATE LIGHT
@@ -5203,7 +5200,7 @@ class Editor {
       let name = $("select[name='new-being-selector']").val()
 
       if (clone.beingsList[name]) {
-        let position = new Vec3D(0, 0, 0)        
+        let position = new Vec3D(0, 0, 0)
         let newbeing = new Being(name, clone.beingsList[name].boundingbox, 1, position, 'none', true, '#ffddaa')
 
         if (typeof clone.map.beings == 'undefined') clone.map.beings = [];
@@ -5221,7 +5218,7 @@ class Editor {
     });
 
     // SHOW/HIDE ALL being
-    $(document).on('click', '#being-show-hide', function() {      
+    $(document).on('click', '#being-show-hide', function() {
       clone.options.showAllbeings = !clone.options.showAllbeings
       clone.refreshBeingsShowHideButton()
     });
@@ -5236,7 +5233,7 @@ class Editor {
 
     // SELECT being
     $(document).on('click', '.being-element', function() {
-      let selectedbeingId = parseInt($(this).attr('data-being-id'))     
+      let selectedbeingId = parseInt($(this).attr('data-being-id'))
 
       let selectedBeingData = clone.map.beings.find(being => being.id == selectedbeingId)
       if (selectedbeingId && selectedBeingData) {
@@ -5295,7 +5292,7 @@ class Editor {
 
       // ROTATE BEING
       if (variableName == 'angle') {
-        clone.mouse.selectedBeingData.boxlines = Being.beingBoxLines(clone.mouse.selectedBeingData.boundingBox, clone.mouse.selectedBeingData[variableName])        
+        clone.mouse.selectedBeingData.boxlines = Being.beingBoxLines(clone.mouse.selectedBeingData.boundingBox, clone.mouse.selectedBeingData[variableName])
       }
       clone.fullRefreshCanvasGraphics()
     });
@@ -5350,7 +5347,7 @@ class Editor {
             $(`.being-element[data-being-id='${clone.mouse.selectedbeingId}']`).trigger('click')
           }, 20)
         }
-      }      
+      }
     });
 
     // DUPLICATE being
@@ -5381,7 +5378,7 @@ class Editor {
     // OPEN / CLOSE TRIANGLES
     $(document).on('click', ".triangle", function(event) {
       event.stopPropagation()
-        let id = Number($(this).closest('li').attr('data-id'))        
+        let id = Number($(this).closest('li').attr('data-id'))
         if (id) {
           let thisMeshStructure = clone.findMeshById(clone.map.structure, id)
           if (thisMeshStructure.status) {
@@ -5400,7 +5397,7 @@ class Editor {
     // VISIBLE
     $(document).on('click', ".eye", function(event) {
       event.stopPropagation()
-        let id = Number($(this).closest('li').attr('data-id'))        
+        let id = Number($(this).closest('li').attr('data-id'))
         if (id) {
           let thisMeshElementStructure = clone.findMeshById(clone.map.structure, id)
           if (thisMeshElementStructure) {
@@ -5408,7 +5405,7 @@ class Editor {
             // [2] Only Objects
             if (clone.map.animations?.[clone.mouse.selectedAnimationIndex]?.[2]) {
               clone.recursiveVisibleChange(thisMeshElementStructure, newVisible)
-              // $("#object-list").find(`[data-id='${id}']`).css('border', '1px solid red')            
+              // $("#object-list").find(`[data-id='${id}']`).css('border', '1px solid red')
               // NEW ANIMATED VISIBLE
               clone.map.animations[clone.mouse.selectedAnimationIndex][2][id].visible = newVisible == 1 ? true : false;
               // TRIGGER VISIBLE
@@ -5446,13 +5443,13 @@ class Editor {
         // all locket class remove
         $("#object-list").find('*').removeClass('list-triangle-locket')
         $("#object-list").find('span.delete-locket').remove()
-  
+
         let triId = $(this).attr('data-id')
-  
+
         let findedTri = null
         // SEARCH TRI
         findedTri = clone.map.data[clone.map.aid].flatMap(obj => obj.tris).find(triangle => triangle.id == triId)
-  
+
         if (findedTri) {
           clone.mouse.selectedLightId = null
           clone.mouse.selectedLightData = {}
@@ -5470,7 +5467,7 @@ class Editor {
           $(document).find(`li[data-id='${clone.mouse.selectedMeshId}'].mesh-name`).removeClass('list-mesh-selected')
           clone.mouse.selectedMeshId = $(this).closest('ul').attr('data-parent-id')
           $(document).find(`li[data-id='${clone.mouse.selectedMeshId}'].mesh-name`).addClass('list-mesh-selected')
-  
+
           // add new selectedTri
           clone.mouse.selectedTri = findedTri
           $("#selected-tri-name").val(clone.mouse.selectedTri.name)
@@ -5491,7 +5488,7 @@ class Editor {
             $("#selected-tri-container").hide(); $("#selected-locket-container").show();
           } else {
             const value = clone.mouse.selectedTri.normal === true || clone.mouse.selectedTri.normal === 'true' ? 'true' : 'false';
-            $(`select[name='tri-normal']`).val(value);            
+            $(`select[name='tri-normal']`).val(value);
 
             $("#selected-locket-container").hide(); $("#selected-tri-container").show();
           }
@@ -5533,13 +5530,13 @@ class Editor {
           selectedObject.tris = selectedObject.tris.filter(triangle => triangle.id != triId);
         }
         clone.mouse.selectedTri = null
-  
+
         clone.refreshObjectList()
         clone.fullRefreshCanvasGraphics()
       }
     });
 
-    // CLIPBOARD 
+    // CLIPBOARD
     $(document).on('click', ".clipboard", function(event) {      /// 4921
       event.stopPropagation()
       clone.saveMapMemory('save')
@@ -5603,7 +5600,7 @@ class Editor {
           newMesh.tris = [];
 
           let getDatas = mapData.find(mesh => mesh.id == dupicatedStructure.id);
-      
+
           getDatas.tris.forEach(tri => {
             let cloneTri = clone.deepCopy(tri);
             newMesh.tris.push(new Triangle(
@@ -5619,26 +5616,26 @@ class Editor {
           let lastIdNumber = Mesh.getInstanceCount();
           let idMapping = {};
           idMapping[dupicatedStructure.id] = newMesh.id;
-      
+
           dupicatedStructure = {
             ...dupicatedStructure,
             id: newMesh.id,
             parent_id: parent_id,
             child: dupicatedStructure.child.map(childId => childId)
           };
-      
+
           Mesh.setInstanceCount(lastIdNumber + 1);
-      
+
           // ADD DUPLICATED IN DATA
           mapData.push(newMesh);
-      
+
           // RECURSION FOR CHILDREN
           if (Array.isArray(dupicatedStructure.child)) {
             dupicatedStructure.child = dupicatedStructure.child.map(child => {
               return duplicatedFunction(child, newMesh.id, mapData);
             });
           }
-      
+
           return dupicatedStructure;
         }
 
@@ -5674,7 +5671,7 @@ class Editor {
         let parentMeshStructure = clone.findMeshById(clone.map.structure, meshId)
         if (parentMeshStructure) {
           // DEFINITELY OPEN PARENT
-          parentMeshStructure.status = 1          
+          parentMeshStructure.status = 1
           parentMeshStructure.child.push({id: addNewMesh.id, status: 1, visible: 1, child: []})
         }
         clone.mouse.selectedMeshId = addNewMesh.id
@@ -5700,14 +5697,14 @@ class Editor {
       let firstId = meshId
       let secondId = clone.getMapNextOrPrevId(firstId, structureAllBrothersIds, type)
 
-      if (meshId && firstId && secondId) {  
+      if (meshId && firstId && secondId) {
         // MAP.DATA CHANGE
         let mapDataFirst = clone.map.data[clone.map.aid].find(element => element.id == firstId); let mapDataFirstCopy = { ...mapDataFirst };
         let mapDataSecond = clone.map.data[clone.map.aid].find(element => element.id == secondId); let mapDataSecondCopy = { ...mapDataSecond };
         [mapDataFirst, mapDataSecond] = [mapDataSecondCopy, mapDataFirstCopy]
 
         // MAP.STRUCTURE CHANGE
-        let parent = clone.findMeshParent(clone.map.structure, firstId); 
+        let parent = clone.findMeshParent(clone.map.structure, firstId);
         if (!parent) parent = { child: clone.map.structure }; // Ha a szülő maga a root structure
 
         let indexFirst = parent.child.findIndex(el => el.id == firstId);
@@ -5715,7 +5712,7 @@ class Editor {
 
         if (indexFirst !== -1 && indexSecond !== -1)
           [parent.child[indexFirst], parent.child[indexSecond]] = [parent.child[indexSecond], parent.child[indexFirst]]
-        
+
         clone.refreshObjectList()
         clone.fullRefreshCanvasGraphics()
       }
@@ -5782,7 +5779,7 @@ class Editor {
       if (mapStructureSelected.child.length == 0) {
         if (mapDataSelected.parent_id != null) {
           let mapStructureParent = clone.findMeshById(clone.map.structure, mapDataSelected.parent_id)
-          
+
           let mapDataParent = clone.map.data[clone.map.aid].find(element => element.id == mapStructureParent.id)
           // copy triangles
           for (const [key, value] of Object.entries(mapDataSelected.tris)) mapDataParent.tris.push(value);
@@ -5793,8 +5790,8 @@ class Editor {
           let index = clone.map.data[clone.map.aid].findIndex(element => element.id == meshId)
           if (index !== -1) clone.map.data[clone.map.aid].splice(index, 1);
           // change selected mesh
-          clone.mouse.selectedMeshId = mapDataSelected.parent_id;       
-  
+          clone.mouse.selectedMeshId = mapDataSelected.parent_id;
+
           clone.refreshObjectList()
           clone.fullRefreshCanvasGraphics()
         }
@@ -5810,7 +5807,7 @@ class Editor {
         event.stopPropagation()
         clone.saveMapMemory('save')
 
-        let meshId = $(this).closest('li').attr('data-id')  
+        let meshId = $(this).closest('li').attr('data-id')
         clone.mouse.selectedTri = null; clone.mouse.selectedMeshId = null;
         let getMeshStructure = clone.findMeshById(clone.map.structure, meshId)
 
@@ -5833,7 +5830,7 @@ class Editor {
     // DELETE ANIMATION
     $(document).on('click', ".menu-icon.delete-animation", function(event) {
       const index = $(this).attr('data-animation-index') // console.log(index)
-      
+
       if (index !== null && index !== undefined && !isNaN(Number(index))) {
         let result = confirm(`Are you sure you want to delete animation witch the index is ${index}?`)
         if (result) {
@@ -5908,7 +5905,7 @@ class Editor {
       // find mesh all tree ids
       let clipIds = clone.getAllMeshTreeIds(getMeshStructure)
       if (clipIds) {
-        clipIds.forEach(meshId => {          
+        clipIds.forEach(meshId => {
           let mapdataRow = clone.map.data[clone.map.aid].find(mesh => mesh.id == meshId)
           clone.clipboardMemory.meshs.push(mapdataRow)
           localStorage.setItem('clipboardMemory', JSON.stringify(clone.clipboardMemory))
@@ -6039,7 +6036,7 @@ class Editor {
       }
     })
 
-    $(document).on('click', '.tree .toggle', function() {      
+    $(document).on('click', '.tree .toggle', function() {
       $(this).parent().toggleClass('open');
     });
 
@@ -6061,7 +6058,7 @@ class Editor {
         // screen-canvas refresh
         this.moveViewInputs(event)
         if (document.waitTime) return;
-        document.waitTime = setTimeout(() => { document.waitTime = null }, 5)        
+        document.waitTime = setTimeout(() => { document.waitTime = null }, 5)
         this.refreshScreen();
       }
       // ALLOWED BUTTONS
@@ -6091,7 +6088,7 @@ class Editor {
         event.preventDefault(); // DISABLED
         return;
       }
-     
+
       event.preventDefault()  // DISABLED
     });
     document.addEventListener('keyup', (event) => {
@@ -6227,7 +6224,7 @@ class Editor {
     if (this.mouse.selectedTri.transparent === 'false') this.mouse.selectedTri.transparent = false;
     if (this.mouse.selectedTri.transparent === 'true') this.mouse.selectedTri.transparent = true;
 
-    $("select[name='tri-normal']").val(this.mouse.selectedTri.normal ? 'true' : 'false') 
+    $("select[name='tri-normal']").val(this.mouse.selectedTri.normal ? 'true' : 'false')
     $("select[name='tri-transparent']").val(this.mouse.selectedTri.transparent ? 'true' : 'false')
 
     let textInfo = this.mouse.selectedTri.texture || null;
@@ -6239,12 +6236,12 @@ class Editor {
     if (textData && textInfo) {
       $("#selected-texture-container .texture-minipic-selected").attr('src', textData.link).attr('alt', textData.name).attr('data-texture-name', textData.name)
       $("#selected-texture-container .texture-minipic-name").html(textData.name)
-      
+
       $("select[name='tri-animate']").val(textInfo.animate ? "true" : "false");
-      textInfo.animframe > 1 
+      textInfo.animframe > 1
       ? $("select[name='tri-animate']").prop('disabled', false)
       : $("select[name='tri-animate']").prop('disabled', true)
-      
+
       $("input[name='tri-animframe']").val(textInfo.animframe)
       $("input[name='tri-animspeed']").val(textInfo.animspeed)
     }
@@ -6265,17 +6262,17 @@ class Editor {
     if (tri1 && tri2) {
       let tri1Data = this.map.data[this.map.aid].flatMap(obj => obj.tris).find(triangle => triangle.id == tri1.id)
       let tri2Data = this.map.data[this.map.aid].flatMap(obj => obj.tris).find(triangle => triangle.id == tri2.id)
-  
+
       $(`input[id='selected-tri-name-1']`).val(tri1Data.name)
       $(`input[id='selected-tri-name-2']`).val(tri2Data.name)
-  
+
       $("input[name='lock-t1-U']").val(tri1.t[0].u); $("input[name='lock-t1-V']").val(tri1.t[0].v);
       $("input[name='lock-t2-U']").val(tri1.t[1].u); $("input[name='lock-t2-V']").val(tri1.t[1].v);
       $("input[name='lock-t3-U']").val(tri1.t[2].u); $("input[name='lock-t3-V']").val(tri1.t[2].v);
     }
   }
 
-  // JQUERY MASH 
+  // JQUERY MASH
   selectedMeshClassChange(mashId) {
     let selectedMesh = this.map.data[this.map.aid].find(mesh => mesh.id == mashId)
     if (selectedMesh) {
@@ -6290,7 +6287,7 @@ class Editor {
 
       // pervious setting
       $(`select[name='mesh-pervious'] option[value='${selectedMesh.pervious ? 'true' : 'false'}']`).prop('selected', true)
-      
+
       // active setting
       $(`select[name='mesh-active'] option[value='${selectedMesh.active ? 'true' : 'false'}']`).prop('selected', true)
 
@@ -6348,14 +6345,14 @@ class Editor {
     $("#menu-top, #menu-right").on('click', () => {
       // remove new triange if active
       this.resetMouseAddTri()
-      
+
       this.fullRefreshCanvasGraphics()
     });
 
     document.counter = 0
 
     document.addEventListener('mousemove', async (event) => {
-      if (document.pointerLockElement == document.body) {        
+      if (document.pointerLockElement == document.body) {
         // console.log("Elmozdulás X:", event.movementX, "Elmozdulás Y:", event.movementY);
 
         if (this.graph.fXaw - event.movementY*0.01 > -1.5 && this.graph.fXaw - event.movementY*0.01 < 1.5) this.graph.fXaw -= event.movementY*0.01;
@@ -6389,7 +6386,7 @@ class Editor {
     let meshData = this.map.data[this.map.aid].find(mapMesh => mapMesh.id === mesh.id)
     if (meshData == null) return;
     $(`.mesh-name[data-id=${mesh.id}]`).addClass("child-style")
-    
+
     if (meshData.tris.length > 0 && Array.isArray(meshData.tris)) {
       meshData.tris.forEach(tri => {
         this.drawViewTriangeAction(view, color, lineWidth, tri.p[0][view.vX], tri.p[0][view.vY], tri.p[1][view.vX], tri.p[1][view.vY], tri.p[2][view.vX], tri.p[2][view.vY])
@@ -6652,7 +6649,7 @@ class Editor {
   }
 
   // DRAW GRAPHICS
-  refreshScreen = async () => { 
+  refreshScreen = async () => {
     this.graph.clearScreen(this.graph.screenCanvas, this.graph.screenCtx)
     this.graph.buffer.fill(0)         // CLEAR memoryCanvas
     this.graph.depthBuffer.fill(0)    // DELETE Depth Buffer
@@ -6661,7 +6658,7 @@ class Editor {
 
     await this.graph.renderScreen()
 
-    // RAJZOLJUK A KIVÁLASZTOTT HÁROMSZÖGET IS MÉG IDE
+    // MÉG IDE IS KIRAJZOLJUK A KIVÁLASZTOTT HÁROMSZÖGET
     if (this.mouse.selectedTri && Object.keys(this.mouse.selectedTri).length > 0) await this.graph.drawSelectedTri(this.mouse.selectedTri);
 
     this.graph.memoryCtx.putImageData(this.graph.screenData, 0, 0)
@@ -6720,12 +6717,12 @@ class Editor {
       for (let i = 0; i < selectedFrame.length; i++) {
         let mesh = selectedFrame[i];
 
-        let strucSelected = this.findMeshById(this.map.structure, mesh.id);      
+        let strucSelected = this.findMeshById(this.map.structure, mesh.id);
         if (!strucSelected) continue;
 
         if (strucSelected.visible == null) strucSelected.visible = 1;
         if (strucSelected.visible !== 0 && strucSelected.visible !== 1) strucSelected.visible = 1;
-        
+
         // JUMP MESH WHEN NOT VISIBLE
         if (strucSelected.visible == 0) {
           const hiddenIds = this.getAllMeshTreeIds(strucSelected);
@@ -6834,12 +6831,12 @@ class Editor {
               view.ctx.fillStyle = `#${light.color}`
               let distance = (light.distance * view.ratio) / 10
               let intensity = light.intensity / 2
-  
+
               // FILL
               let rgba = light.editcolor.replace("rgb", "rgba").replace(")", `, ${intensity})`);
               view.ctx.fillStyle = rgba
               view.ctx.beginPath(); view.ctx.arc(orX, orY, distance, 0, 2 * Math.PI); view.ctx.fill();
-  
+
               // OUTLINE
               if(light.id == this.mouse?.selectedLightData.id) {
                 view.ctx.lineWidth = 3; view.ctx.strokeStyle = 'white';
@@ -6919,7 +6916,7 @@ class Editor {
       // console.error("Hiba történt:", error);
     }
   }
-  
+
   async fetchDataFile(data, originaldata) {
     try {
       const response = await $.ajax({

@@ -62,8 +62,8 @@ export default class Sound {
         sound.setRolloffFactor(soundData.setRolloffFactor)
       }
 
-      const position = meshGroup.center 
-        ? meshGroup.center.clone() 
+      const position = meshGroup.center
+        ? meshGroup.center.clone()
         : new THREE.Vector3();
 
       phantom = new THREE.Object3D()
